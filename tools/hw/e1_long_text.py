@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Write MedGemma's frozen e1-long prompt as text for `medgemma_reference_probe --text`.
 
-Local GPU-lane helper, dropped with the other local files before the branch
-is offered. The probes take one user message; e1-long is the multi-turn
+Hardware-run helper. The probes take one user message; e1-long is the multi-turn
 conversation of tests/fixtures/long_conversation.txt. This renders the frozen
 case from tests/fixtures/medgemma-2-26b-a4b/eval_prompt_cases.json with
 Google's chat_template.jinja exactly as tools/medgemma_prompt_cases.py does,
@@ -12,7 +11,7 @@ engine's own rendering to), and writes the rendering without its leading
 `<bos>`: `--text` adds the BOS itself (tokenizer.ggml.add_bos_token is true
 in every MedGemma file).
 
-    python3 -I docs/medgemma-2-gpu-lane/e1_long_text.py \\
+    python3 -I tools/hw/e1_long_text.py \\
         --template OFFICIAL_DIR/chat_template.jinja --out e1-long.txt
 """
 from __future__ import annotations

@@ -1,9 +1,12 @@
-# Gemma 4 (31B, 31B QAT, 26B-A4B) external model extension: dense and
-# mixture-of-experts `gemma4` targets, the `gemma4-assistant` MTP drafter and
-# the vision sidecar.
+# MedGemma 2 26B-A4B external model extension. The engine is the vendored
+# gemma4 extension (see VENDORED.md): dense and mixture-of-experts `gemma4`
+# targets, the `gemma4-assistant` MTP drafter code (compiled, not reachable
+# from this provider) and the vision sidecar. The provider claims a model
+# directory holding the MedGemma 2 BF16 GGUF and its vision sidecar.
 
 # Host side: configuration, tokenizer, chat template, tool syntax, draft
-# policy, vision prompt and weight maps, artifact probe and registration.
+# policy, vision prompt and weight maps, artifact and model-directory probes
+# and registration.
 gufo_extension_target(
   NAME gufo_medgemma
   SOURCES
@@ -13,6 +16,7 @@ gufo_extension_target(
     draft_policy.cpp
     draft_vocab.cpp
     extension.cpp
+    model_dir.cpp
     probe.cpp
     text_contract.cpp
     tokenizer.cpp
@@ -213,6 +217,9 @@ _medgemma_test(medgemma_header "cpu;medgemma"
 # Its frozen eval prompts render as Google's official template renders them.
 _medgemma_test(medgemma_prompts "cpu;medgemma;chat_template"
   SOURCES tests/medgemma_prompts_test.cpp LINK_LIBRARIES gufo_medgemma)
+# The provider claims only a MedGemma 2 BF16 model directory.
+_medgemma_test(model_dir "cpu;medgemma"
+  SOURCES tests/model_dir_test.cpp LINK_LIBRARIES gufo_medgemma)
 
 foreach(name IN ITEMS attention_ops kernel_ops moe_ops projection_ops)
   _medgemma_test(${name} "hip;gpu;gfx1151"
@@ -291,3 +298,7 @@ _medgemma_tool(medgemma_gpu_probe
 
 install(FILES "${GUFO_EXTENSION_BUILD_ROOT}/LICENSE"
   DESTINATION share/licenses/gufo/extensions/medgemma)
+install(FILES
+    "${GUFO_EXTENSION_BUILD_ROOT}/LICENSES/gemma4.txt"
+    "${GUFO_EXTENSION_BUILD_ROOT}/LICENSES/gufo.txt"
+  DESTINATION share/licenses/gufo/extensions/medgemma/LICENSES)

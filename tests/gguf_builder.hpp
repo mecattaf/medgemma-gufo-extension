@@ -49,6 +49,10 @@ public:
     return reader_.get();
   }
   [[nodiscard]] const std::string& error() const { return error_; }
+  /// The serialized file, to write to disk.
+  [[nodiscard]] const std::vector<std::uint8_t>& bytes() const {
+    return bytes_;
+  }
 
 private:
   template<class T>

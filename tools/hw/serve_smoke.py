@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """E3 smoke requests (eval/prompts.json) against a running `gufo serve llm`.
 
-Local GPU-lane helper (dropped with the other local files before an offer).
+Hardware-run helper.
 Standard library only. Greedy (temperature 0). Writes one JSON object per
 request to OUT (JSON Lines) and prints a one-line summary per request.
 

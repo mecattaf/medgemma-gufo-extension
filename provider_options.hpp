@@ -13,9 +13,11 @@
 
 namespace gufo::models::medgemma {
 
-/// Applies the options `extension.json` declares to `options`; an option that
-/// was not given keeps Gemma's default. Throws std::invalid_argument for
-/// invalid values.
+/// Applies the provider options given on the command line to `options`; an
+/// option that was not given keeps Gemma's default. MedGemma 2 0.1.0
+/// declares no options in `extension.json`, so the host passes none and
+/// every default holds (prefill weights off, no draft calibration or trace).
+/// Throws std::invalid_argument for invalid values.
 inline void ApplyProviderOptions(const ext::ParsedOptions& given,
                                  ModelOptions& options) {
   using ext::FindOption;
@@ -32,12 +34,18 @@ inline void ApplyProviderOptions(const ext::ParsedOptions& given,
   }
 }
 
-/// The soft-token budget per image (`--image-tokens`, default 280). Throws
-/// std::invalid_argument for a budget the checkpoint does not support.
+/// MedGemma 2's soft-token budget per image: 1120, the default of Google's
+/// `processor_config.json` for the model.
+inline constexpr std::uint32_t kMedGemmaSoftTokens = 1120;
+static_assert(vision::IsSoftTokenBudget(kMedGemmaSoftTokens));
+
+/// The soft-token budget per image (`--image-tokens` when given, otherwise
+/// kMedGemmaSoftTokens). Throws std::invalid_argument for a budget the
+/// checkpoint does not support.
 [[nodiscard]] inline std::uint32_t ImageTokens(const ext::ParsedOptions& given) {
   const auto* tokens = ext::FindOption<std::int64_t>(given, "--image-tokens");
   if (tokens == nullptr) {
-    return vision::kDefaultSoftTokens;
+    return kMedGemmaSoftTokens;
   }
   if (*tokens <= 0 || *tokens > vision::kSoftTokenBudgets.back() ||
       !vision::IsSoftTokenBudget(static_cast<std::uint32_t>(*tokens))) {

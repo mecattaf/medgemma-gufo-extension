@@ -1,45 +1,45 @@
-#include <chrono>
 #include <gufo/ext/generated/medgemma_constants.hpp>
 #include <gufo/ext/registry.hpp>
 #include <gufo/ext/text.hpp>
 #include <memory>
+#include <string>
 
-#include "probe.hpp"
+#include "model_dir.hpp"
 #include "runner.hpp"
-#include "text_contract.hpp"
 
 namespace gufo::models::medgemma {
+namespace {
 
-int RunGemma4Bench(const ext::TextBenchOptions& options,
-                   const std::shared_ptr<const core::GgufReader>& reader,
-                   std::chrono::steady_clock::time_point load_start);
+// A MedGemma model directory resolves to its text GGUF and vision sidecar;
+// the vendored Gemma 4 runner then loads them unchanged.
+std::shared_ptr<ext::TextModelRunner> CreateMedGemmaRunner(
+    const ext::TextRunnerOptions& options, std::string* error) {
+  ext::TextRunnerOptions resolved;
+  if (!ResolveRunnerOptions(options, &resolved, error)) {
+    return nullptr;
+  }
+  return CreateGemma4TextRunner(resolved, error);
+}
 
-int RunGemma4Prompt(const ext::TextPromptOptions& options,
-                    const core::GgufReader& reader,
-                    std::chrono::steady_clock::time_point load_start);
-
-int RunGemma4Chat(const ext::TextPromptOptions& options,
-                  const core::GgufReader& reader,
-                  std::chrono::steady_clock::time_point load_start);
-
+}  // namespace
 }  // namespace gufo::models::medgemma
 
+// The provider claims model directories only (`probe`), never a GGUF path
+// (`probe_gguf`), so it does not compete with Gemma 4 for any file. A
+// directory always runs through the runner, so the prompt, chat and bench
+// drivers are not registered. Sampling defaults come from the runner.
 void medgemma_provider_register(gufo::ext::Registry& registry) {
-  namespace g4 = gufo::models::medgemma;
+  namespace mg = gufo::models::medgemma;
   registry.AddProvider(
-      gufo::ext::generated::extension_gemma4::kProvider_gemma4);
+      gufo::ext::generated::extension_medgemma::kProvider_medgemma2);
   registry.AddTextProvider({
-      .id = "gemma4",
-      .probe = &g4::ProbeGemma4,
-      .probe_gguf = &g4::ProbeGemma4Gguf,
-      .create = &g4::CreateGemma4TextRunner,
-      .bench_driver = &g4::RunGemma4Bench,
-      .prompt_driver = &g4::RunGemma4Prompt,
-      .chat_driver = &g4::RunGemma4Chat,
-      .sampling_defaults = &g4::ProbeSamplingDefaults,
-      .speculative_defaults = {{.backend = "mtp",
-                                .max_draft_tokens = 15,
-                                .min_draft_tokens = 1,
-                                .draft_policy = "calibrated"}},
+      .id = "medgemma2",
+      .probe = &mg::ProbeMedGemmaDir,
+      .probe_gguf = nullptr,
+      .create = &mg::CreateMedGemmaRunner,
+      .bench_driver = nullptr,
+      .prompt_driver = nullptr,
+      .chat_driver = nullptr,
+      .sampling_defaults = nullptr,
   });
 }

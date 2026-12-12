@@ -2,7 +2,7 @@
 """tools/compare_logits.py's metrics, computed in blocks of rows, plus the
 G3 top-1 listing and an optional per-layer residual comparison.
 
-Local GPU-lane helper (dropped with the other local files before an offer).
+Hardware-run helper.
 compare_logits.py holds several float64 copies of every common row at once,
 about 15 GB for the 1542-row conversation; this computes the same numbers
 (same read(), same formulas, KL(reference || candidate) in nats at
