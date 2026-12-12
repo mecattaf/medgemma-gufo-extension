@@ -85,6 +85,12 @@ private:
   fs::path root_;
 };
 
+gufo::ext::TextRunnerOptions Options(const std::string& model_path) {
+  gufo::ext::TextRunnerOptions options;
+  options.model_path = model_path;
+  return options;
+}
+
 bool Probe(const fs::path& path) {
   return mg::ProbeMedGemmaDir(path.string());
 }
@@ -181,7 +187,7 @@ void CheckSidecarsAreNotCounted(const Scratch& scratch) {
   Require(files.sidecar.empty() && files.sidecar_count == 2,
           "two sidecars leave the choice to the caller");
 
-  gufo::ext::TextRunnerOptions given{.model_path = dir.string()};
+  gufo::ext::TextRunnerOptions given = Options(dir.string());
   gufo::ext::TextRunnerOptions resolved;
   error.clear();
   Require(!mg::ResolveRunnerOptions(given, &resolved, &error) &&
@@ -200,8 +206,9 @@ void CheckRunnerOptions(const Scratch& scratch) {
   Write(dir / kText, TextHeader());
   Write(dir / kSidecar, SidecarHeader());
 
-  gufo::ext::TextRunnerOptions given{
-      .model_path = dir.string(), .max_context = 4096, .session_count = 2};
+  gufo::ext::TextRunnerOptions given = Options(dir.string());
+  given.max_context = 4096;
+  given.session_count = 2;
   gufo::ext::TextRunnerOptions resolved;
   std::string error;
   Require(mg::ResolveRunnerOptions(given, &resolved, &error),
@@ -223,7 +230,7 @@ void CheckRunnerOptions(const Scratch& scratch) {
           "explicit sidecar kept");
 
   // A file path (or a caller that already opened a reader) passes unchanged.
-  gufo::ext::TextRunnerOptions file{.model_path = (dir / kText).string()};
+  const gufo::ext::TextRunnerOptions file = Options((dir / kText).string());
   Require(mg::ResolveRunnerOptions(file, &resolved, &error) &&
               resolved.model_path == file.model_path &&
               resolved.reader == nullptr && resolved.vision_model_path.empty(),
@@ -233,14 +240,14 @@ void CheckRunnerOptions(const Scratch& scratch) {
   const auto gemma = scratch.Dir("runner-gemma4");
   Write(gemma / "gemma-4-26B-A4B-it-BF16.gguf",
         TextHeader("Gemma-4-26B-A4B-It"));
-  gufo::ext::TextRunnerOptions wrong{.model_path = gemma.string()};
+  const gufo::ext::TextRunnerOptions wrong = Options(gemma.string());
   error.clear();
   Require(!mg::ResolveRunnerOptions(wrong, &resolved, &error) &&
               error.find("not a MedGemma") != std::string::npos,
           "a Gemma 4 directory does not resolve");
 
-  gufo::ext::TextRunnerOptions empty{
-      .model_path = scratch.Dir("runner-empty").string()};
+  const gufo::ext::TextRunnerOptions empty =
+      Options(scratch.Dir("runner-empty").string());
   error.clear();
   Require(!mg::ResolveRunnerOptions(empty, &resolved, &error) &&
               !error.empty(),
