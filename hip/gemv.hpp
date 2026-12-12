@@ -1,12 +1,12 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_HPP_
 
 #include <hip/hip_runtime.h>
 
 #include <cstddef>
 #include <cstdint>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// 32 bits wide: the value crosses from GCC-built host code into clang-built
 /// HIP code, and clang assumes a narrower argument arrives zero-extended where
@@ -44,6 +44,6 @@ void ConvertBf16ToHalf(void* data, std::size_t count, std::uint32_t* overflow,
 void RepackQ8_0AsQ4K(const void* src, void* dst, std::uint32_t rows,
                      std::uint32_t cols, hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_HPP_

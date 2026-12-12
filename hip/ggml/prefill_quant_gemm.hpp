@@ -1,8 +1,8 @@
 // Excerpt of Gufo src/families/qwen/kernels/prefill_quant_gemm.hpp at upstream
 // 1c75887b (gufo-org/gufo): the paths Gemma 4 dispatches for the formats its
 // loader accepts, in the gemma4 extension namespace.
-#ifndef GUFO_MODELS_GEMMA4_HIP_GGML_PREFILL_QUANT_GEMM_HPP_
-#define GUFO_MODELS_GEMMA4_HIP_GGML_PREFILL_QUANT_GEMM_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_HIP_GGML_PREFILL_QUANT_GEMM_HPP_
+#define GUFO_MODELS_MEDGEMMA_HIP_GGML_PREFILL_QUANT_GEMM_HPP_
 #if defined(ENGINE_ENABLE_HIP)
 #include <hip/hip_bfloat16.h>
 #include <hip/hip_fp16.h>
@@ -19,7 +19,7 @@
 #include "hip/ggml/gemm.hpp"
 #include "hip/ggml/small_batch_gemm.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 using int32x4_t = __attribute__((__vector_size__(4 * sizeof(int)))) int;
 using int32x8_t = __attribute__((__vector_size__(8 * sizeof(int)))) int;
@@ -560,6 +560,6 @@ namespace detail {
                                                hipStream_t stream);
 }  // namespace detail
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 #endif
 #endif

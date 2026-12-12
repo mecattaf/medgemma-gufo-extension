@@ -8,7 +8,7 @@
 
 #include "vision/resize.hpp"
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 namespace {
 
 void HashU32(crypto::Sha256Hasher& hash, std::uint32_t value) {
@@ -181,4 +181,4 @@ Prompt Prepare(const Tokenizer& tokenizer,
   return prompt;
 }
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision

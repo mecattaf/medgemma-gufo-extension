@@ -17,7 +17,7 @@
 
 #include "hip/ggml/gemm.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 template<std::uint32_t WavesPerBlock>
 __launch_bounds__(WavesPerBlock * 32, 4) __global__
@@ -199,5 +199,5 @@ void LaunchGEMV(const void* A, core::GgmlType a_type, const float* x, float* y,
   }
 }
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 #endif

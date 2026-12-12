@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_CANDIDATES_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_CANDIDATES_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_CANDIDATES_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_CANDIDATES_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <gufo/ext/sampling.hpp>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// Logits ranked per row by LogitCandidates, and the most extra tokens whose
 /// logits it gathers beside them.
@@ -45,6 +45,6 @@ void LogitCandidates(const float* logits, std::uint32_t rows,
                      CandidateWork work, std::uint32_t* counts,
                      sampling::LogitCandidate* out, hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_CANDIDATES_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_CANDIDATES_HPP_

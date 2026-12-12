@@ -64,7 +64,7 @@
     "revision": "c099eb48e663fd284577b04978a94ffccb261841",
     "file": "gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
     "sha256": "ef728c8e0c337fd1067b947af006e38a9ef2419e56feced4fd29b4bf0636e30c",
-    "use": "header table only, as the known-good Gemma 4 26B-A4B in gemma4.medgemma_header"
+    "use": "header table only, as the known-good Gemma 4 26B-A4B in medgemma.medgemma_header"
   },
   "headerTables": "tests/fixtures/medgemma-2-26b-a4b/*.json and reference/*.json (tools/gguf_header_table.py); each source block names the resolve URL, the file's size and LFS SHA-256, and the header's byte range and SHA-256",
   "fixtures": {

@@ -1,10 +1,10 @@
-#ifndef GEMMA4_PROPOSAL_SAMPLER_HPP_
-#define GEMMA4_PROPOSAL_SAMPLER_HPP_
+#ifndef MEDGEMMA_PROPOSAL_SAMPLER_HPP_
+#define MEDGEMMA_PROPOSAL_SAMPLER_HPP_
 
 #include <gufo/ext/sampling.hpp>
 #include <utility>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// The sampler with top-p disabled, for speculative proposals: rejection
 /// sampling is exact for any proposal distribution. Built from the public
@@ -24,6 +24,6 @@ namespace gufo::models::gemma4 {
   return copy;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GEMMA4_PROPOSAL_SAMPLER_HPP_
+#endif  // MEDGEMMA_PROPOSAL_SAMPLER_HPP_

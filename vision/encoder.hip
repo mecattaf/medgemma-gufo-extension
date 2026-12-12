@@ -22,7 +22,7 @@
 #include "vision/prompt.hpp"
 #include "vision/weights.hpp"
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 namespace {
 /// GEMM operand format: binary16 activations (and the BF16 weights converted
 /// on upload, exact within its range), FP32 accumulation.
@@ -753,4 +753,4 @@ std::shared_ptr<const Encoder::Embedding> Encoder::Encode(
   return embedding;
 }
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision

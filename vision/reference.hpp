@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_VISION_REFERENCE_HPP_
-#define GUFO_MODELS_GEMMA4_VISION_REFERENCE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_VISION_REFERENCE_HPP_
+#define GUFO_MODELS_MEDGEMMA_VISION_REFERENCE_HPP_
 
 #include <functional>
 #include <gufo/ext/image.hpp>
@@ -9,7 +9,7 @@
 
 #include "vision/weights.hpp"
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 
 /// Scalar reference of the Gemma 4 vision tower and embedder
 /// (transformers `Gemma4VisionModel` + `Gemma4MultimodalEmbedder`; llama.cpp
@@ -33,6 +33,6 @@ private:
   const Weights& weights_;
 };
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision
 
-#endif  // GUFO_MODELS_GEMMA4_VISION_REFERENCE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_VISION_REFERENCE_HPP_

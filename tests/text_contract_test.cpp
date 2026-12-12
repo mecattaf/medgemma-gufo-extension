@@ -19,9 +19,9 @@
 #include "tests/check.hpp"
 #include "tool_syntax.hpp"
 
-namespace g4 = gufo::models::gemma4;
+namespace g4 = gufo::models::medgemma;
 namespace ext = gufo::ext;
-using gemma4_test::Require;
+using medgemma_test::Require;
 
 namespace {
 
@@ -47,7 +47,7 @@ const ext::ScannedToolArgument* Find(const ext::ScannedToolCall& call,
 
 void CheckDialect() {
   const auto dialect = g4::ToolDialect();
-  Require(dialect.id == g4::kToolDialectId && dialect.id == "gemma4",
+  Require(dialect.id == g4::kToolDialectId && dialect.id == "medgemma2",
           "dialect identity");
   Require(dialect.markers.size() == 1 && dialect.markers[0] == "<|tool_call>",
           "one call marker");
@@ -253,7 +253,7 @@ void CheckPrefillStops() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckDialect();
     CheckBuffered();
     CheckStreamed();

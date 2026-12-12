@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_TOKENIZER_HPP_
-#define GUFO_MODELS_GEMMA4_TOKENIZER_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_TOKENIZER_HPP_
+#define GUFO_MODELS_MEDGEMMA_TOKENIZER_HPP_
 
 #include <array>
 #include <cstddef>
@@ -20,7 +20,7 @@ namespace gufo::core {
 class GgufReader;
 }
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 using TokenId = std::int32_t;
 
@@ -148,6 +148,6 @@ private:
   bool add_bos_{false};
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_TOKENIZER_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_TOKENIZER_HPP_

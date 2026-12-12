@@ -1,6 +1,6 @@
 // Evaluates a token file on the GPU runtime and writes teacher-forced logits
 // for comparison with tools/gemma4/llama_logits and the CPU reference:
-//   gemma4_gpu_probe --model GGUF --tokens T.i32 --logits-out L.g4lg
+//   medgemma_gpu_probe --model GGUF --tokens T.i32 --logits-out L.g4lg
 //       [--chunk N]   (tokens per EvaluateAll call; default: all at once)
 //       [--first N --stride N]  (keep only these rows in the output)
 // or builds the sequence itself from a chat turn and a generated reply, and
@@ -26,8 +26,8 @@
 #include "engine.hpp"
 #include "tests/logit_file.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 int main(int argc, char** argv) {
   std::string model, tokens_path, logits_out, chat, tokens_out, taps_arg,
@@ -81,7 +81,7 @@ int main(int argc, char** argv) {
       return 2;
     }
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     Require(
         !model.empty() && (!tokens_path.empty() || !chat.empty()) &&
             (!logits_out.empty() || !taps_out.empty() || !tokens_out.empty()),
@@ -164,7 +164,7 @@ int main(int argc, char** argv) {
     }
     auto session = m->CreateSession(0, &error);
     Require(session != nullptr, error);
-    gemma4_test::LogitFile file;
+    medgemma_test::LogitFile file;
     file.vocab = m->VocabSize();
     const std::size_t step = chunk == 0 ? tokens.size() : chunk;
     for (std::size_t begin = 0; begin < tokens.size(); begin += step) {
@@ -184,7 +184,7 @@ int main(int argc, char** argv) {
     }
     const auto done = std::chrono::steady_clock::now();
     if (!logits_out.empty()) {
-      gemma4_test::WriteLogits(logits_out, file);
+      medgemma_test::WriteLogits(logits_out, file);
     }
     if (!taps_out.empty()) {
       m->SetTapSink({});

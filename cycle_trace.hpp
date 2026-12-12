@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_CYCLE_TRACE_HPP_
-#define GUFO_MODELS_GEMMA4_CYCLE_TRACE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_CYCLE_TRACE_HPP_
+#define GUFO_MODELS_MEDGEMMA_CYCLE_TRACE_HPP_
 
 #include <cstdint>
 #include <fstream>
@@ -8,7 +8,7 @@
 #include <string>
 #include <vector>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// One MTP verification cycle of one session: what the draft policy priced
 /// and expected, what verification accepted and how long each stage took.
@@ -130,6 +130,6 @@ private:
   std::ofstream out_;
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_CYCLE_TRACE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_CYCLE_TRACE_HPP_

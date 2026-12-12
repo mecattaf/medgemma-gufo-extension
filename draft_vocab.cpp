@@ -4,7 +4,7 @@
 #include <numeric>
 #include <string_view>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 namespace {
 
@@ -59,4 +59,4 @@ std::vector<TokenId> DraftHeadOrder(const Tokenizer& tokenizer) {
   return order;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

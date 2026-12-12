@@ -1,5 +1,5 @@
 #include <chrono>
-#include <gufo/ext/generated/gemma4_constants.hpp>
+#include <gufo/ext/generated/medgemma_constants.hpp>
 #include <gufo/ext/registry.hpp>
 #include <gufo/ext/text.hpp>
 #include <memory>
@@ -8,7 +8,7 @@
 #include "runner.hpp"
 #include "text_contract.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 int RunGemma4Bench(const ext::TextBenchOptions& options,
                    const std::shared_ptr<const core::GgufReader>& reader,
@@ -22,10 +22,10 @@ int RunGemma4Chat(const ext::TextPromptOptions& options,
                   const core::GgufReader& reader,
                   std::chrono::steady_clock::time_point load_start);
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-void gemma4_provider_register(gufo::ext::Registry& registry) {
-  namespace g4 = gufo::models::gemma4;
+void medgemma_provider_register(gufo::ext::Registry& registry) {
+  namespace g4 = gufo::models::medgemma;
   registry.AddProvider(
       gufo::ext::generated::extension_gemma4::kProvider_gemma4);
   registry.AddTextProvider({

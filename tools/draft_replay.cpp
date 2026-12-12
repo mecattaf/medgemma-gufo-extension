@@ -1,13 +1,13 @@
 // Offline replay of the Gemma 4 calibrated draft policy over --draft-trace
 // records, through the production DraftCalibration and CalibratedChain.
 //
-//   gemma4_draft_replay validate [--experts] [--min-drafts N] TRACE.jsonl
+//   medgemma_draft_replay validate [--experts] [--min-drafts N] TRACE.jsonl
 //     Rebuilds the shared calibration from the recorded observations and
 //     checks every recorded estimate, decision margin, stop decision, sibling
 //     estimate and expected token count of single-session cycles bit for
 //     bit. Exit 1 on any mismatch.
 //
-//   gemma4_draft_replay simulate [--experts] [--replicas N] [--seed S]
+//   medgemma_draft_replay simulate [--experts] [--replicas N] [--seed S]
 //                                TRACE.jsonl...
 //     Evaluates draft policies on complete chains: cycles of a run with
 //     --draft-policy fixed --draft-tokens 15 whose 15 drafter proposals were
@@ -42,7 +42,7 @@
 
 #include "draft_policy.hpp"
 
-namespace g4 = gufo::models::gemma4;
+namespace g4 = gufo::models::medgemma;
 using gufo::json::Value;
 
 namespace {
@@ -659,7 +659,7 @@ int Simulate(const Options& opt) {
 int main(int argc, char** argv) {
   try {
     if (argc < 3) {
-      std::cerr << "usage: gemma4_draft_replay validate|simulate [--experts] "
+      std::cerr << "usage: medgemma_draft_replay validate|simulate [--experts] "
                    "[--min-drafts N] [--replicas N] [--seed S] "
                    "[--decide-scale S] [--score-scale S] TRACE...\n";
       return 2;

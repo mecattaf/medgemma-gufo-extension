@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_MOE_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_MOE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_MOE_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_MOE_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -8,7 +8,7 @@
 
 #include "hip/wmma_gemv.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// Routed expert weight formats with decode and verification kernels.
 /// 32 bits wide: the value crosses from GCC-built host code into clang-built
@@ -222,6 +222,6 @@ struct MoeFinishArgs {
 };
 void MoeFinish(const MoeFinishArgs& args, hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_MOE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_MOE_HPP_

@@ -6,14 +6,14 @@
 #include "tests/gguf_builder.hpp"
 #include "weights.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::BoolArray;
-using gemma4_test::GgufImage;
-using gemma4_test::I32Array;
-using gemma4_test::Metadata;
-using gemma4_test::Require;
-using gemma4_test::Tensors;
-using gemma4_test::TensorSpec;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::BoolArray;
+using medgemma_test::GgufImage;
+using medgemma_test::I32Array;
+using medgemma_test::Metadata;
+using medgemma_test::Require;
+using medgemma_test::Tensors;
+using medgemma_test::TensorSpec;
 using gufo::core::GgmlType;
 
 namespace {
@@ -103,7 +103,7 @@ void CheckTarget() {
 
 void CheckRejections() {
   const Metadata valid = TargetMetadata();
-  const auto reject = [&](const std::string& key, gemma4_test::MetaValue value,
+  const auto reject = [&](const std::string& key, medgemma_test::MetaValue value,
                           const char* what) {
     Metadata wrong = valid;
     wrong[key] = std::move(value);
@@ -162,7 +162,7 @@ void CheckExpertConfig() {
               c->expert_ffn_size == 32,
           "expert metadata");
   Require(!Parse(TargetMetadata())->HasExperts(), "dense target has experts");
-  const auto reject = [&](const std::string& key, gemma4_test::MetaValue value,
+  const auto reject = [&](const std::string& key, medgemma_test::MetaValue value,
                           const char* what) {
     Metadata wrong = MoeMetadata();
     wrong[key] = std::move(value);
@@ -360,7 +360,7 @@ void CheckWeights() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckTarget();
     CheckRejections();
     CheckExpertConfig();

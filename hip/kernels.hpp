@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_KERNELS_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_KERNELS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_KERNELS_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_KERNELS_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -8,7 +8,7 @@
 
 #include "hip/wmma_gemv.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// x[r] *= scale; h[r] = rms(x[r]) * weight. Used for the scaled token
 /// embedding feeding the first attention norm.
@@ -242,6 +242,6 @@ struct CopyRun {
 void CopyRuns(const CopyRun* runs, std::uint32_t count, std::uint64_t longest,
               hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_KERNELS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_KERNELS_HPP_

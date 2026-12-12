@@ -7,7 +7,7 @@
 #include <utility>
 #include <variant>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 constexpr std::string_view kEscapedSpace = "\xE2\x96\x81";  // U+2581
@@ -617,4 +617,4 @@ std::string Tokenizer::Decode(std::span<const TokenId> tokens,
   return out;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

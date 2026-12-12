@@ -11,8 +11,8 @@ temperature 1) a block at a time, so it runs under a 16 GiB cap.
     python3 -I compare_blocks.py REF.g4lg CAND.g4lg [--trace R1.trace
         --taps GPU.taps] > result.json
 
---trace is gemma4_reference_probe --trace-out (u32 layers, tokens, hidden;
-then [layer][token][hidden] float32); --taps is gemma4_gpu_probe --taps-out
+--trace is medgemma_reference_probe --trace-out (u32 layers, tokens, hidden;
+then [layer][token][hidden] float32); --taps is medgemma_gpu_probe --taps-out
 with every layer tapped ([token][layer][hidden] float32). Both hold the
 residual after each layer's output scale.
 """

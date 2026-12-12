@@ -33,7 +33,7 @@
 #include "vision/encoder.hpp"
 #include "vision/prompt.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 using ext::TextRunnerToken;
@@ -336,7 +336,7 @@ public:
     return std::string(kToolDialectId);
   }
   [[nodiscard]] ReasoningMarkup ReasoningDelimiters() const override {
-    return gemma4::ReasoningDelimiters();
+    return medgemma::ReasoningDelimiters();
   }
   // The budget opens on the channel token; without a header length the
   // budget would cut the header, so Gemma then declares none.
@@ -1042,4 +1042,4 @@ std::shared_ptr<ext::TextModelRunner> CreateGemma4TextRunner(
   }
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

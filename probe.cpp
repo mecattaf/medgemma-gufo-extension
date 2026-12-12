@@ -4,7 +4,7 @@
 #include <string>
 #include <system_error>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 bool ProbeGemma4Gguf(const core::GgufReader& reader) {
   return reader.GetMetadataString("general.architecture").value_or("") ==
@@ -27,4 +27,4 @@ bool ProbeGemma4(std::string_view model_root) {
   }
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

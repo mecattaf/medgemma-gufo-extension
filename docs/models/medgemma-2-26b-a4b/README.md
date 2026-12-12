@@ -11,12 +11,12 @@ apply. That expectation is untested on a GPU (Status, below).
 [Evaluation plan](EVAL.md) · [identities](artifacts/model-identities.json)
 
 **Status.** Checked on the CPU only. The recorded GGUF headers of every file
-below bind (`gemma4.medgemma_header`). ggml-org's BF16 file and sidecar
+below bind (`medgemma.medgemma_header`). ggml-org's BF16 file and sidecar
 match Google's checkpoint byte for byte
 ([below](#checks-against-googles-files)). Its tokenizer, configuration and
 chat template match Google's files. The engine renders the frozen evaluation
-prompts as Google's template does (`gemma4.medgemma_prompts`).
-`gemma4.artifact` passes on the BF16 file. No MedGemma weights have been
+prompts as Google's template does (`medgemma.medgemma_prompts`).
+`medgemma.artifact` passes on the BF16 file. No MedGemma weights have been
 loaded on a GPU yet. Quality, image and speed numbers will follow the
 [evaluation plan](EVAL.md).
 
@@ -38,7 +38,7 @@ revision `81e8c820`, converted from Google's revision `7b3cfd24`):
 | `mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf` | 806 MB | vision sidecar, Q8_0 | | **No**: the encoder takes BF16 matrices |
 
 Norms, the router and the expert scales are F32 in every file. "By its
-header" means `gemma4.medgemma_header` binds the file's recorded metadata and
+header" means `medgemma.medgemma_header` binds the file's recorded metadata and
 tensor table, at the published file size, through `Config::FromGguf`,
 `ModelWeights::Bind` and the vision sidecar check; the payload was not read.
 SHA-256 of every file: [identities](artifacts/model-identities.json).
@@ -103,9 +103,9 @@ in the public GGUF files, plus digests and counts:
 | Configuration | `tools/medgemma_official_check.py`: 44 values of `config.json`, `generation_config.json` and `processor_config.json` against the GGUF keys. These cover layers, widths, heads, KV heads per layer, head sizes, the sliding pattern and window, 128 experts with top-8, the vocabulary, rope, epsilon, softcap, context, sampling and the vision tower. | 44 of 44 equal |
 | Tokenizer | The GGUF's 262,144 tokens and 514,906 merges against `tokenizer.json`, entry by entry, plus the BOS, EOS, PAD, UNK and MASK ids | Identical. Google's `tokenizer.json` is byte-identical to Gemma 4's (`cc8d3a0c`), the file the tokenizer goldens were made with. |
 | Tokenizer goldens | Hugging Face `tokenizers` 0.23.2 with Google's `tokenizer.json` on `tests/fixtures/tokenizer_goldens.json` | 19 of 19 equal the llama.cpp ids this engine is tested on; one entry is not valid UTF-8 |
-| Engine on the BF16 file | `gemma4.artifact` with `GUFO_GEMMA4_MODEL` set: binds all 658 tensors, checks the 26B-A4B dimensions, runs the tokenizer goldens through this engine's tokenizer, and checks one BOS per rendered prompt and the template | Passes |
+| Engine on the BF16 file | `medgemma.artifact` with `GUFO_MEDGEMMA_MODEL` set: binds all 658 tensors, checks the 26B-A4B dimensions, runs the tokenizer goldens through this engine's tokenizer, and checks one BOS per rendered prompt and the template | Passes |
 | Chat template | Google's `chat_template.jinja` against the GGUF's embedded template | Byte-identical (`ae53464b`), which is also Gemma 4 26B-A4B's template |
-| Frozen prompts | `gemma4.medgemma_prompts`: the 21 E1-E3 prompts of the [evaluation plan](EVAL.md), rendered by this engine and by Google's template | 21 of 21 identical |
+| Frozen prompts | `medgemma.medgemma_prompts`: the 21 E1-E3 prompts of the [evaluation plan](EVAL.md), rendered by this engine and by Google's template | 21 of 21 identical |
 
 Against Google's public Gemma 4 26B-A4B files, MedGemma's configuration
 differs only in these places:
@@ -174,7 +174,7 @@ values in the files' `general.sampling.*`. Thinking is off unless requested
 `mtp-gemma-4-26B-A4B-it.gguf` is expected to draft for it, as the
 [26B-A4B page](../gemma-4-26b-a4b/README.md#other-quants) describes for
 fine-tunes. That pairing is untested here: no drafter has been loaded with a
-MedGemma file, and `gemma4.artifact` reports the drafter as unchecked. EVAL.md
+MedGemma file, and `medgemma.artifact` reports the drafter as unchecked. EVAL.md
 G8 checks that greedy output with the drafter equals the target's alone and
 reports the acceptance rate.
 

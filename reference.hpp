@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_REFERENCE_HPP_
-#define GUFO_MODELS_GEMMA4_REFERENCE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_REFERENCE_HPP_
+#define GUFO_MODELS_MEDGEMMA_REFERENCE_HPP_
 
 #include <cstdint>
 #include <span>
@@ -8,7 +8,7 @@
 #include "tokenizer.hpp"
 #include "weights.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Scalar reference of the Gemma 4 graph (llama.cpp 391fac16
 /// `src/models/gemma4.cpp`). Weights are dequantized on the fly, every
@@ -79,6 +79,6 @@ private:
   std::vector<float> layer_trace_;
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_REFERENCE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_REFERENCE_HPP_

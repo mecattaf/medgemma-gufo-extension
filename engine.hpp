@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_ENGINE_HPP_
-#define GUFO_MODELS_GEMMA4_ENGINE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_ENGINE_HPP_
+#define GUFO_MODELS_MEDGEMMA_ENGINE_HPP_
 
 #include <array>
 #include <condition_variable>
@@ -28,7 +28,7 @@ namespace gufo::core {
 class GgufReader;
 }
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 struct ModelWeights;
 struct DraftWeights;
@@ -519,6 +519,6 @@ private:
   friend class ContinuationAdapter;
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_ENGINE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_ENGINE_HPP_

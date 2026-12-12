@@ -26,7 +26,7 @@
 
 #include "hip/moe.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 using v16h = __attribute__((__vector_size__(16 * sizeof(_Float16)))) _Float16;
@@ -1824,4 +1824,4 @@ bool LaunchRoutedHalfGemm(
   }
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

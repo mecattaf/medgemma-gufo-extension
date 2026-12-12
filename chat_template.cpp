@@ -15,7 +15,7 @@
 #include <utility>
 #include <vector>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 using ext::ChatMessage;
@@ -968,4 +968,4 @@ std::optional<RenderedPrompt> ChatTemplate::Render(
   return rendered;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

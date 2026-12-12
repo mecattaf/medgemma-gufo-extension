@@ -1,6 +1,6 @@
 // HIP vision encoder against the scalar reference on a small synthetic
 // image, after `gufo serve llm`'s load-time Upload: the weights upload once
-// and Encode reuses them. Reads the sidecar named by GUFO_GEMMA4_MMPROJ (31B
+// and Encode reuses them. Reads the sidecar named by GUFO_MEDGEMMA_MMPROJ (31B
 // or 26B-A4B); skips (77) without.
 #include <hip/hip_runtime_api.h>
 
@@ -17,8 +17,8 @@
 #include "vision/encoder.hpp"
 #include "vision/reference.hpp"
 
-namespace vision = gufo::models::gemma4::vision;
-using gemma4_test::Require;
+namespace vision = gufo::models::medgemma::vision;
+using medgemma_test::Require;
 
 namespace {
 // On Strix Halo the device heap is system memory, so the free figure also
@@ -33,12 +33,12 @@ std::size_t FreeDeviceBytes() {
 }  // namespace
 
 int main() {
-  const char* path = std::getenv("GUFO_GEMMA4_MMPROJ");
+  const char* path = std::getenv("GUFO_MEDGEMMA_MMPROJ");
   if (path == nullptr || *path == '\0') {
-    std::cerr << "SKIP: set GUFO_GEMMA4_MMPROJ\n";
+    std::cerr << "SKIP: set GUFO_MEDGEMMA_MMPROJ\n";
     return 77;
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     std::string error;
     const auto reader = gufo::core::GgufReader::OpenFile(path, &error);
     Require(reader != nullptr, error);

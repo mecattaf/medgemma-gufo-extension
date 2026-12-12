@@ -1,11 +1,11 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_ATTENTION_WMMA_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_ATTENTION_WMMA_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_ATTENTION_WMMA_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_ATTENTION_WMMA_HPP_
 
 #include <hip/hip_runtime.h>
 
 #include "hip/kernels.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// Prefill attention on the WMMA matrix cores (binary16 operands, FP32
 /// accumulation) for head_dim 256 and 512 with an even number of query heads
@@ -13,6 +13,6 @@ namespace gufo::models::gemma4::rocm {
 [[nodiscard]] bool LaunchWmmaPrefillAttention(const AttentionArgs& args,
                                               hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_ATTENTION_WMMA_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_ATTENTION_WMMA_HPP_

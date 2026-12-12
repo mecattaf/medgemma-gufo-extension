@@ -4,7 +4,7 @@
 #if defined(ENGINE_ENABLE_HIP)
 #include "hip/ggml/prefill_quant_gemm.hpp"
 
-namespace gufo::models::gemma4::ggml::detail {
+namespace gufo::models::medgemma::ggml::detail {
 
 bool TryLaunchQuantPrefillWave64(core::GgmlType type, const void* w,
                                  const void* x, float* y, std::size_t batch,
@@ -39,5 +39,5 @@ bool TryLaunchQuantPrefillWave64(core::GgmlType type, const void* w,
   }
 }
 
-}  // namespace gufo::models::gemma4::ggml::detail
+}  // namespace gufo::models::medgemma::ggml::detail
 #endif

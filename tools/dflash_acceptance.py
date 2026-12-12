@@ -2,13 +2,13 @@
 """Teacher-forced DFlash acceptance for Gemma 4 31B along Gufo transcripts.
 
 Usage (drafter: z-lab/gemma-4-31B-it-DFlash; transcripts and features from
-gemma4_gpu_probe --chat ... --generate N --tokens-out --taps 1,12,23,35,46,57
+medgemma_gpu_probe --chat ... --generate N --tokens-out --taps 1,12,23,35,46,57
 --taps-out, plus --logits-out --first PROMPT-1 for sampled mode):
   nix develop -c python3 tools/dflash_acceptance.py --upstream model.py \
     --draft DIR --gguf TARGET.gguf --tokens T.i32 --taps F.f32 --prompt-len N \
     --mode greedy|sampled [--logits L.g4lg] --embed-scale 73.3212
 
-Inputs come from gemma4_gpu_probe: the token sequence (prompt + reply), the
+Inputs come from medgemma_gpu_probe: the token sequence (prompt + reply), the
 residual features after the drafter's target layers, and (sampled mode) the
 target logits of the reply. The drafter is the unmodified upstream
 DFlashDraftModel (z-lab/dflash dflash/model.py); the target's tied embedding

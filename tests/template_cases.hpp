@@ -1,5 +1,5 @@
-#ifndef GUFO_TESTS_MODELS_GEMMA4_TEMPLATE_CASES_HPP_
-#define GUFO_TESTS_MODELS_GEMMA4_TEMPLATE_CASES_HPP_
+#ifndef GUFO_TESTS_MODELS_MEDGEMMA_TEMPLATE_CASES_HPP_
+#define GUFO_TESTS_MODELS_MEDGEMMA_TEMPLATE_CASES_HPP_
 
 #include <fstream>
 #include <gufo/ext/json.hpp>
@@ -12,13 +12,13 @@
 #include "chat_template.hpp"
 #include "tests/check.hpp"
 
-namespace gemma4_test {
+namespace medgemma_test {
 
 struct TemplateCase {
   std::string name;
   std::vector<gufo::ext::ChatMessage> messages;
   std::vector<gufo::ext::ChatTool> tools;
-  gufo::models::gemma4::ChatOptions options;
+  gufo::models::medgemma::ChatOptions options;
 };
 
 inline gufo::json::Value ReadJson(const std::string& path) {
@@ -117,6 +117,6 @@ inline std::vector<TemplateCase> LoadTemplateCases(const std::string& path) {
   return cases;
 }
 
-}  // namespace gemma4_test
+}  // namespace medgemma_test
 
-#endif  // GUFO_TESTS_MODELS_GEMMA4_TEMPLATE_CASES_HPP_
+#endif  // GUFO_TESTS_MODELS_MEDGEMMA_TEMPLATE_CASES_HPP_

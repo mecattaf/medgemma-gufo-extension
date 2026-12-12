@@ -26,7 +26,7 @@
 #include "vision/encoder.hpp"
 #include "vision/prompt.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 using Clock = std::chrono::steady_clock;
@@ -568,4 +568,4 @@ int RunGemma4Bench(const ext::TextBenchOptions& options,
   return 0;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

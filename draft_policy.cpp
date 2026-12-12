@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 // Costs on gfx1151 for the dense 31B family: drafter steps of the
@@ -268,4 +268,4 @@ bool CalibratedChain::IncludeSibling(std::uint32_t depth, std::uint32_t rows,
   return true;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

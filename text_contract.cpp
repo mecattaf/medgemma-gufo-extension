@@ -5,7 +5,7 @@
 #include "chat_template.hpp"
 #include "tool_syntax.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 void AddArguments(const json::Value& arguments,
@@ -117,4 +117,4 @@ std::size_t ImageContext::PrefillStop(std::size_t position, bool up) const {
   return position;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

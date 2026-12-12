@@ -18,7 +18,7 @@
 #include "continuation_hooks.hpp"
 #include "hip/executor.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 using cache::Rows;
 using cache::TransferResult;
@@ -982,4 +982,4 @@ bool ContinuationAdapter::Invalidate(cache::Slot& slot) noexcept {
     return false;
   }
 }
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

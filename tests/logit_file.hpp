@@ -1,5 +1,5 @@
-#ifndef GUFO_TESTS_MODELS_GEMMA4_LOGIT_FILE_HPP_
-#define GUFO_TESTS_MODELS_GEMMA4_LOGIT_FILE_HPP_
+#ifndef GUFO_TESTS_MODELS_MEDGEMMA_LOGIT_FILE_HPP_
+#define GUFO_TESTS_MODELS_MEDGEMMA_LOGIT_FILE_HPP_
 
 #include <cstdint>
 #include <fstream>
@@ -8,7 +8,7 @@
 
 #include "tests/check.hpp"
 
-namespace gemma4_test {
+namespace medgemma_test {
 
 /// Logit rows in the format of tools/gemma4/llama_logits.cpp.
 struct LogitFile {
@@ -38,6 +38,6 @@ inline void WriteTokens(const std::string& path,
   Require(out.good(), "cannot write " + path);
 }
 
-}  // namespace gemma4_test
+}  // namespace medgemma_test
 
-#endif  // GUFO_TESTS_MODELS_GEMMA4_LOGIT_FILE_HPP_
+#endif  // GUFO_TESTS_MODELS_MEDGEMMA_LOGIT_FILE_HPP_

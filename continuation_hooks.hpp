@@ -1,10 +1,10 @@
-#ifndef GUFO_MODELS_GEMMA4_CONTINUATION_HOOKS_HPP_
-#define GUFO_MODELS_GEMMA4_CONTINUATION_HOOKS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_CONTINUATION_HOOKS_HPP_
+#define GUFO_MODELS_MEDGEMMA_CONTINUATION_HOOKS_HPP_
 
 #include <cstdint>
 #include <span>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 // Installed only in sessions owned by the component-cache adapter; legacy
 // serving leaves the pointer null. Runs on the host, with the model mutex
 // held, before a forward or key move queues device work.
@@ -24,5 +24,5 @@ public:
   virtual ~ContinuationFences() = default;
   virtual void BeforeMutation(std::span<ContinuationHooks* const> writers) = 0;
 };
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 #endif

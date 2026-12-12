@@ -5,7 +5,7 @@
 #include <utility>
 #include <variant>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 constexpr std::string_view kTargetArchitecture = "gemma4";
@@ -322,4 +322,4 @@ std::optional<Config> Config::DraftFromGguf(const core::GgufReader& gguf,
   return c;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

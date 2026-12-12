@@ -1,11 +1,11 @@
 // Runs the scalar Gemma 4 reference on a prompt and writes its tokens and
 // logits for comparison with tools/gemma4/llama_logits and the GPU runtime.
-//   gemma4_reference_probe --model GGUF (--text TEXT | --chat MESSAGE)
+//   medgemma_reference_probe --model GGUF (--text TEXT | --chat MESSAGE)
 //       --tokens-out T.i32 --logits-out L.g4lg [--half-kv] [--chunk N]
 //       [--image-embd G4VE]
-// --image-embd places a G4VE file's encoder rows (gemma4_vision_probe
+// --image-embd places a G4VE file's encoder rows (medgemma_vision_probe
 // --output) on the prompt's run of image soft tokens (with --tokens-in, e.g.
-// gemma4_vision_generate_probe's tokens.i32); it needs a single chunk.
+// medgemma_vision_generate_probe's tokens.i32); it needs a single chunk.
 #include <algorithm>
 #include <chrono>
 #include <cstdlib>
@@ -20,8 +20,8 @@
 #include "tokenizer.hpp"
 #include "vision/prompt.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 int main(int argc, char** argv) {
   std::string model, text, chat, tokens_in, tokens_out, logits_out, trace_out,
@@ -63,7 +63,7 @@ int main(int argc, char** argv) {
       return 2;
     }
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     Require(!model.empty() && !tokens_out.empty() && !logits_out.empty() &&
                 (!text.empty()) + (!chat.empty()) + (!tokens_in.empty()) == 1,
             "usage: --model GGUF (--text T | --chat M | --tokens-in F) "
@@ -92,13 +92,13 @@ int main(int argc, char** argv) {
     } else {
       tokens = tokenizer->Encode(text, true, true);
     }
-    gemma4_test::WriteTokens(tokens_out, tokens);
+    medgemma_test::WriteTokens(tokens_out, tokens);
 
     g4::Reference reference(*weights,
                             q8        ? g4::Reference::Storage::kQ8Activations
                             : half_kv ? g4::Reference::Storage::kHalfKv
                                       : g4::Reference::Storage::kFloat32);
-    gemma4_test::LogitFile file;
+    medgemma_test::LogitFile file;
     file.vocab = weights->vocab_size;
     const std::size_t step = chunk == 0 ? tokens.size() : chunk;
     Require(trace_out.empty() || step == tokens.size(),
@@ -118,7 +118,7 @@ int main(int argc, char** argv) {
               static_cast<std::streamsize>(image_rows.size() * 4));
       Require(in.good(), "truncated --image-embd");
       const auto soft =
-          gufo::models::gemma4::vision::FindImageTokens(*tokenizer).soft;
+          gufo::models::medgemma::vision::FindImageTokens(*tokenizer).soft;
       const auto first = std::find(tokens.begin(), tokens.end(), soft);
       const auto end = std::find_if(first, tokens.end(),
                                     [&](g4::TokenId t) { return t != soft; });
@@ -144,7 +144,7 @@ int main(int argc, char** argv) {
     const double seconds =
         std::chrono::duration<double>(std::chrono::steady_clock::now() - start)
             .count();
-    gemma4_test::WriteLogits(logits_out, file);
+    medgemma_test::WriteLogits(logits_out, file);
     if (!trace_out.empty()) {
       std::ofstream t(trace_out, std::ios::binary);
       const std::uint32_t th[3] = {weights->config.num_layers,

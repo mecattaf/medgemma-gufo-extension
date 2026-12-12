@@ -13,13 +13,13 @@
 #include "sibling_verification.hpp"
 #include "tests/check.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
-gufo::models::gemma4::MtpCandidateLogits Candidates(float spread) {
-  gufo::models::gemma4::MtpCandidateLogits c;
+gufo::models::medgemma::MtpCandidateLogits Candidates(float spread) {
+  gufo::models::medgemma::MtpCandidateLogits c;
   c.size = 64;
   for (std::size_t i = 0; i < c.size; ++i) {
     c.ids[i] = static_cast<gufo::sampling::TokenId>(i);
@@ -255,7 +255,7 @@ void CheckSiblingFrequencies() {
     const auto p = sampler.Distribution(logits);
     for (const bool unfiltered : {false, true}) {
       const auto proposals =
-          unfiltered ? gufo::models::gemma4::WithoutTopP(sampler) : sampler;
+          unfiltered ? gufo::models::medgemma::WithoutTopP(sampler) : sampler;
       std::array<unsigned, 6> counts{};
       std::uint64_t sibling_rng = 7;
       unsigned siblings = 0;
@@ -296,7 +296,7 @@ void CheckSiblingFrequencies() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckNames();
     CheckSignal();
     CheckCalibration();

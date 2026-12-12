@@ -3,7 +3,7 @@
 // essentially exact, prefill (Q8_1 activations) must stay inside the
 // envelope measured at introduction, and session prefix extension and
 // snapshot restore past a sliding-ring wrap must be bitwise stable.
-// Requires GUFO_GEMMA4_MODEL; exits 77 without it.
+// Requires GUFO_MEDGEMMA_MODEL; exits 77 without it.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -24,8 +24,8 @@
 
 void LimitReportedDeviceFree(std::size_t bytes);
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
@@ -202,7 +202,7 @@ void CheckSpeculativeLogits(g4::Model& model,
 
 /// The fixture conversation: turns separated by "@@ user" / "@@ model".
 std::vector<g4::TokenId> ConversationTokens(const g4::Model& model) {
-  std::ifstream in(std::string(GUFO_GEMMA4_FIXTURES) +
+  std::ifstream in(std::string(GUFO_MEDGEMMA_FIXTURES) +
                    "/long_conversation.txt");
   Require(in.good(), "long_conversation.txt is missing");
   std::vector<gufo::ext::ChatMessage> messages;
@@ -249,13 +249,13 @@ std::vector<g4::TokenId> PromptTokens(const g4::Model& model,
 }  // namespace
 
 int main() {
-  const char* path = std::getenv("GUFO_GEMMA4_MODEL");
+  const char* path = std::getenv("GUFO_MEDGEMMA_MODEL");
   if (path == nullptr || *path == '\0') {
-    std::cout << "SKIP: GUFO_GEMMA4_MODEL is not set\n";
+    std::cout << "SKIP: GUFO_MEDGEMMA_MODEL is not set\n";
     return 77;
   }
-  const char* draft = std::getenv("GUFO_GEMMA4_MTP_MODEL");
-  return gemma4_test::Run([&] {
+  const char* draft = std::getenv("GUFO_MEDGEMMA_MTP_MODEL");
+  return medgemma_test::Run([&] {
     std::string error;
     g4::ModelOptions options;
     // A small prefill chunk keeps the sliding ring short (window + 256), so
@@ -667,7 +667,7 @@ int main() {
 
     if (draft == nullptr || *draft == '\0') {
       std::cout
-          << "note: GUFO_GEMMA4_MTP_MODEL not set; speculation unchecked\n";
+          << "note: GUFO_MEDGEMMA_MTP_MODEL not set; speculation unchecked\n";
       return;
     }
     options.mtp_model_path = draft;

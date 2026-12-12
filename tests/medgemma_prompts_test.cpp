@@ -14,12 +14,12 @@
 #include "tests/check.hpp"
 #include "tests/template_cases.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
-const std::string kDir = std::string(GUFO_GEMMA4_FIXTURES) + "/medgemma-2-26b-a4b";
+const std::string kDir = std::string(GUFO_MEDGEMMA_FIXTURES) + "/medgemma-2-26b-a4b";
 
 std::string Sha256(const std::string& text) {
   return gufo::crypto::Sha256Hex(std::span<const std::uint8_t>(
@@ -27,13 +27,13 @@ std::string Sha256(const std::string& text) {
 }
 
 void CheckRenders() {
-  const auto renders = gemma4_test::ReadJson(kDir + "/eval_prompt_renders.json");
+  const auto renders = medgemma_test::ReadJson(kDir + "/eval_prompt_renders.json");
   Require(renders.member_str("template_sha256") ==
               g4::ChatTemplate::GoogleTemplateSha256(),
           "renders were made with another template");
   const auto* expected = renders.find("cases");
   const auto cases =
-      gemma4_test::LoadTemplateCases(kDir + "/eval_prompt_cases.json");
+      medgemma_test::LoadTemplateCases(kDir + "/eval_prompt_cases.json");
   Require(cases.size() == expected->size() && cases.size() >= 20,
           "case/render count");
   for (const auto& c : cases) {
@@ -57,4 +57,4 @@ void CheckRenders() {
 
 }  // namespace
 
-int main() { return gemma4_test::Run(CheckRenders); }
+int main() { return medgemma_test::Run(CheckRenders); }

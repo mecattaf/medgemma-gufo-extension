@@ -8,8 +8,8 @@
 #include "chat_template.hpp"
 #include "tests/check.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 using gufo::sampling::JsonConstraint;
 
 namespace {
@@ -328,7 +328,7 @@ void CheckGrammar() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckValues();
     CheckRejections();
     CheckPartial();

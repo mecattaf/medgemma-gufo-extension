@@ -18,8 +18,8 @@
 #include "hip/kernels.hpp"
 #include "tests/check.hpp"
 
-namespace k = gufo::models::gemma4::rocm;
-using gemma4_test::Require;
+namespace k = gufo::models::medgemma::rocm;
+using medgemma_test::Require;
 
 namespace {
 
@@ -303,7 +303,7 @@ int main() {
     std::cout << "SKIP: no HIP device\n";
     return 77;
   }
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     std::mt19937 rng(20260926);
     constexpr std::uint32_t kNoLimit =
         std::numeric_limits<std::uint32_t>::max();

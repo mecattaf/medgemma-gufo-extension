@@ -7,10 +7,10 @@
 #include "tests/check.hpp"
 #include "tokenizer.hpp"
 
-namespace g4 = gufo::models::gemma4;
+namespace g4 = gufo::models::medgemma;
 using g4::TokenId;
 using g4::TokenType;
-using gemma4_test::Require;
+using medgemma_test::Require;
 
 namespace {
 
@@ -229,7 +229,7 @@ void CheckMalformed() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     const Fixture f = Build();
     CheckMerges(f);
     CheckNewlines(f);

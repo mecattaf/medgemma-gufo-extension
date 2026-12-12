@@ -4,7 +4,7 @@
 #include <gufo/ext/json.hpp>
 #include <stdexcept>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 json::Value Floats(const std::vector<float>& values) {
@@ -123,4 +123,4 @@ std::int64_t CycleTrace::Now() noexcept {
       .count();
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

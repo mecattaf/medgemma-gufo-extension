@@ -18,7 +18,7 @@
 #include "hip/kernels.hpp"
 #include "hip/moe.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 std::optional<ExpertFormat> PrefillFormat(core::GgmlType type) {
@@ -675,4 +675,4 @@ std::unique_ptr<DeviceModel> DeviceModel::Upload(
   return m;
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

@@ -1,7 +1,7 @@
 // Gemma 4 image prompts for model tests: a generated PNG and its prepared
 // prompt, spans and embeddings.
-#ifndef GUFO_TESTS_MODELS_GEMMA4_IMAGE_FIXTURE_HPP_
-#define GUFO_TESTS_MODELS_GEMMA4_IMAGE_FIXTURE_HPP_
+#ifndef GUFO_TESTS_MODELS_MEDGEMMA_IMAGE_FIXTURE_HPP_
+#define GUFO_TESTS_MODELS_MEDGEMMA_IMAGE_FIXTURE_HPP_
 
 #include <algorithm>
 #include <cstdint>
@@ -13,9 +13,9 @@
 #include "vision/encoder.hpp"
 #include "vision/prompt.hpp"
 
-namespace gemma4_test {
-namespace g4 = gufo::models::gemma4;
-namespace vision = gufo::models::gemma4::vision;
+namespace medgemma_test {
+namespace g4 = gufo::models::medgemma;
+namespace vision = gufo::models::medgemma::vision;
 
 /// The prompt builder decodes PNG/JPEG, so the fixture writes a small
 /// stored-deflate PNG of a nearly solid colour.
@@ -113,6 +113,6 @@ inline Prepared Prepare(const g4::Model& model, vision::Encoder& encoder,
   return p;
 }
 
-}  // namespace gemma4_test
+}  // namespace medgemma_test
 
 #endif

@@ -4,7 +4,7 @@
 #include <string>
 #include <vector>
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 
 Weights Weights::Resolve(const core::GgufReader& reader,
                          std::uint32_t output_width) {
@@ -96,4 +96,4 @@ Weights Weights::Resolve(const core::GgufReader& reader,
   return w;
 }
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision

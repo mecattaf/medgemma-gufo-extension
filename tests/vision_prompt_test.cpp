@@ -9,9 +9,9 @@
 #include "tests/check.hpp"
 #include "vision/prompt.hpp"
 
-namespace g4 = gufo::models::gemma4;
-namespace vision = gufo::models::gemma4::vision;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+namespace vision = gufo::models::medgemma::vision;
+using medgemma_test::Require;
 using gufo::ext::ChatMessage;
 using gufo::ext::ChatRole;
 using TokenType = g4::TokenType;
@@ -195,7 +195,7 @@ void CheckPrompt() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckSizing();
     CheckPrompt();
   });

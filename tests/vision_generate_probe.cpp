@@ -2,7 +2,7 @@
 // teacher-forced logits of every position from the image's closing token on,
 // for comparison with tools/gemma4/llama_vision.cpp on the same tokens.
 //
-//   gemma4_vision_generate_probe --model GGUF --mmproj GGUF --image FILE
+//   medgemma_vision_generate_probe --model GGUF --mmproj GGUF --image FILE
 //       [--question TEXT] [--tokens N] [--out-dir DIR] [--continuation I32]
 //       [--image-tokens N] [--embeddings G4VE]
 // --continuation teacher-forces a previous run's tokens.i32 instead of
@@ -28,9 +28,9 @@
 #include "vision/encoder.hpp"
 #include "vision/prompt.hpp"
 
-namespace g4 = gufo::models::gemma4;
-namespace vision = gufo::models::gemma4::vision;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+namespace vision = gufo::models::medgemma::vision;
+using medgemma_test::Require;
 
 namespace {
 
@@ -167,7 +167,7 @@ void Run(int argc, char** argv) {
   Require(fresh != nullptr, error);
   Require(fresh->Sync(std::span(tokens).first(first), spans, embed, &error),
           error);
-  gemma4_test::LogitFile file;
+  medgemma_test::LogitFile file;
   file.vocab = model->VocabSize();
   file.positions.push_back(static_cast<std::uint32_t>(first - 1));
   file.logits.assign(fresh->Logits().begin(), fresh->Logits().end());
@@ -178,8 +178,8 @@ void Run(int argc, char** argv) {
     file.positions.push_back(static_cast<std::uint32_t>(p));
   }
   file.logits.insert(file.logits.end(), rows.begin(), rows.end());
-  gemma4_test::WriteLogits(out_dir + "/gufo.g4lg", file);
-  gemma4_test::WriteTokens(out_dir + "/tokens.i32", tokens);
+  medgemma_test::WriteLogits(out_dir + "/gufo.g4lg", file);
+  medgemma_test::WriteTokens(out_dir + "/tokens.i32", tokens);
   for (std::size_t i = 0; i < prompt.images.size(); ++i) {
     const auto& pixels = prompt.images[i].pixels;
     std::ofstream out(out_dir + "/image" + std::to_string(i) + ".rgb",
@@ -194,5 +194,5 @@ void Run(int argc, char** argv) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  return gemma4_test::Run([&] { Run(argc, argv); });
+  return medgemma_test::Run([&] { Run(argc, argv); });
 }

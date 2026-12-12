@@ -5,7 +5,7 @@
 #include <gufo/ext/experimental/hip_utils.hpp>
 #include <stdexcept>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 constexpr unsigned kThreads = 256;
@@ -255,4 +255,4 @@ void LogitCandidates(const float* logits, std::uint32_t rows,
   HIP_CHECK(hipGetLastError());
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

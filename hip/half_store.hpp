@@ -1,11 +1,11 @@
 // Binary16 copies of FP32 results for the binary16 prefill GEMMs.
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_HALF_STORE_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_HALF_STORE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_HALF_STORE_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_HALF_STORE_HPP_
 
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// The FP32 value v rounded to binary16 (nearest), as NarrowActivations
 /// rounds a stored FP32 row. The empty asm pins v as an FP32 register:
@@ -17,6 +17,6 @@ __device__ __forceinline__ __half HalfOf(float v) {
   return __float2half(v);
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_HALF_STORE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_HALF_STORE_HPP_

@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_CHAT_TEMPLATE_HPP_
-#define GUFO_MODELS_GEMMA4_CHAT_TEMPLATE_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_CHAT_TEMPLATE_HPP_
+#define GUFO_MODELS_MEDGEMMA_CHAT_TEMPLATE_HPP_
 
 #include <cstddef>
 #include <gufo/ext/gguf_reader.hpp>
@@ -11,7 +11,7 @@
 #include <string_view>
 #include <vector>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 struct ChatOptions {
   bool add_generation_prompt{true};
@@ -108,6 +108,6 @@ inline constexpr std::string_view kImagePlaceholder = "<|image|>";
 /// String delimiter of the tool-call argument syntax.
 inline constexpr std::string_view kStringQuote = "<|\"|>";
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_CHAT_TEMPLATE_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_CHAT_TEMPLATE_HPP_

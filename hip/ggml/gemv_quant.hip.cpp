@@ -13,7 +13,7 @@
 #include "hip/ggml/gemm.hpp"
 #include "hip/ggml/quant_ops.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 template<std::uint32_t WavesPerBlock>
 __launch_bounds__(WavesPerBlock * 32, 4) __global__
@@ -146,5 +146,5 @@ void LaunchQ8KBlockGEMV(const void* A, core::GgmlType type, const float* x,
       <<<grid, kBlockThreads, 0, stream>>>(A, type, x, y, M, K);
 }
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 #endif  // defined(ENGINE_ENABLE_HIP)

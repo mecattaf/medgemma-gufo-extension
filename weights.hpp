@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_WEIGHTS_HPP_
-#define GUFO_MODELS_GEMMA4_WEIGHTS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_WEIGHTS_HPP_
+#define GUFO_MODELS_MEDGEMMA_WEIGHTS_HPP_
 
 #include <cstddef>
 #include <cstdint>
@@ -11,7 +11,7 @@
 
 #include "config.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Non-owning view of one GGUF tensor. `cols` (ne[0]) is the contiguous
 /// reduction dimension, `rows` (ne[1]) the output dimension and `experts`
@@ -103,6 +103,6 @@ struct DraftWeights {
       std::string* error_msg = nullptr);
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_WEIGHTS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_WEIGHTS_HPP_

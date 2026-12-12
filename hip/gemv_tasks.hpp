@@ -3,15 +3,15 @@
 // dequantized once and contracted with FP32 activations in a fixed FMA
 // order. Include only from translation units compiled with
 // -fno-fast-math -ffp-contract=off.
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_TASKS_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_TASKS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_TASKS_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_TASKS_HPP_
 
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
 
 #include <cstdint>
 
-namespace gufo::models::gemma4::rocm::gemv_tasks {
+namespace gufo::models::medgemma::rocm::gemv_tasks {
 
 __device__ __forceinline__ float Half(const std::uint8_t* p) {
   return __half2float(*reinterpret_cast<const __half*>(p));
@@ -360,6 +360,6 @@ __device__ __forceinline__ float TaskQ40(const std::uint8_t* group, int t,
   return Accumulate<16>(acc, w + 16, xv + 16);
 }
 
-}  // namespace gufo::models::gemma4::rocm::gemv_tasks
+}  // namespace gufo::models::medgemma::rocm::gemv_tasks
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_GEMV_TASKS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_GEMV_TASKS_HPP_

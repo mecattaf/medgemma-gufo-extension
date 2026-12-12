@@ -14,7 +14,7 @@
 #include "hip/half_store.hpp"
 #include "hip/wmma_pack.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 constexpr int kThreads = 256;
@@ -1965,4 +1965,4 @@ void CopyRuns(const CopyRun* runs, std::uint32_t count, std::uint64_t longest,
                    stream>>>(runs);
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

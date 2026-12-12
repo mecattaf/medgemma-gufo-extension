@@ -11,8 +11,8 @@
 
 #include "tests/check.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
@@ -98,7 +98,7 @@ void CheckFormat() {
 
 void CheckFile() {
   const auto path = std::filesystem::temp_directory_path() /
-                    ("gemma4_cycle_trace_" +
+                    ("medgemma_cycle_trace_" +
                      std::to_string(g4::CycleTrace::Now()) + ".jsonl");
   {
     g4::CycleTrace trace(path.string());
@@ -129,7 +129,7 @@ void CheckFile() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckFormat();
     CheckFile();
   });

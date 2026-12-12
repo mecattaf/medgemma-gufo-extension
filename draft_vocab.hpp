@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_DRAFT_VOCAB_HPP_
-#define GUFO_MODELS_GEMMA4_DRAFT_VOCAB_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_DRAFT_VOCAB_HPP_
+#define GUFO_MODELS_MEDGEMMA_DRAFT_VOCAB_HPP_
 
 #include <cstddef>
 #include <cstdint>
@@ -9,7 +9,7 @@
 
 #include "tokenizer.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Drafter head rows an eligible draft step scores. The `gemma4-assistant`
 /// head projects onto all 262,144 tokens: as Q4_K a 151 MB read, 0.65 ms on
@@ -122,6 +122,6 @@ private:
 /// with the first merges; every other token follows by id.
 [[nodiscard]] std::vector<TokenId> DraftHeadOrder(const Tokenizer& tokenizer);
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_DRAFT_VOCAB_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_DRAFT_VOCAB_HPP_

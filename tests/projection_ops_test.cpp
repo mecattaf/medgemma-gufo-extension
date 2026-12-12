@@ -29,14 +29,14 @@
 #include "hip/wmma_gemv.hpp"
 #include "tests/check.hpp"
 
-using gemma4_test::Require;
+using medgemma_test::Require;
 using gufo::core::GgmlType;
 
 namespace {
 
 struct Format {
   GgmlType type;
-  std::optional<gufo::models::gemma4::rocm::GemvFormat> gemv;
+  std::optional<gufo::models::medgemma::rocm::GemvFormat> gemv;
   std::size_t block;
   std::size_t bytes;
   std::vector<std::size_t> half_offsets;  ///< fp16 scale fields per block
@@ -96,7 +96,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
   // Decode reference rows.
   std::vector<float> gemv(kRows * m);
   for (std::size_t r = 0; r < kRows; ++r) {
-    gufo::models::gemma4::ggml::LaunchGEMV(dw, f.type, dx + r * k, dy + r * m,
+    gufo::models::medgemma::ggml::LaunchGEMV(dw, f.type, dx + r * k, dy + r * m,
                                            m, k, nullptr);
   }
   HIP_CHECK(hipDeviceSynchronize());
@@ -106,7 +106,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
   // including the double-stage pass at one row (drafter-mode decode).
   std::vector<float> batch(kRows * m);
   HIP_CHECK(hipMemset(dy, 0xFF, m * sizeof(float)));
-  if (gufo::models::gemma4::ggml::LaunchKQuantSmallBatchDoubleStage(
+  if (gufo::models::medgemma::ggml::LaunchKQuantSmallBatchDoubleStage(
           f.type, dw, dx, dy, 1, m, k, nullptr)) {
     HIP_CHECK(hipDeviceSynchronize());
     HIP_CHECK(hipMemcpy(batch.data(), dy, m * 4, hipMemcpyDeviceToHost));
@@ -115,7 +115,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
   }
   for (std::size_t width = 2; width <= 16; ++width) {
     HIP_CHECK(hipMemset(dy, 0xFF, width * m * sizeof(float)));
-    gufo::models::gemma4::ggml::LaunchBatchedQuantGEMMFp32(
+    gufo::models::medgemma::ggml::LaunchBatchedQuantGEMMFp32(
         f.type, dw, dx, dy, width, m, k, nullptr);
     HIP_CHECK(hipDeviceSynchronize());
     HIP_CHECK(
@@ -126,7 +126,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
     // Q8_0 past eight rows in one weight pass.
     if (f.type == GgmlType::kQ8_0 && width > 8) {
       HIP_CHECK(hipMemset(dy, 0xFF, width * m * sizeof(float)));
-      Require(gufo::models::gemma4::ggml::LaunchQ8_0SmallBatchWide(
+      Require(gufo::models::medgemma::ggml::LaunchQ8_0SmallBatchWide(
                   dw, dx, dy, width, m, k, nullptr),
               name + ": wide Q8_0 small batch rejected");
       HIP_CHECK(hipDeviceSynchronize());
@@ -139,7 +139,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
     // The double-stage configuration verification uses for Gemma shapes.
     {
       HIP_CHECK(hipMemset(dy, 0xFF, width * m * sizeof(float)));
-      if (gufo::models::gemma4::ggml::LaunchKQuantSmallBatchDoubleStage(
+      if (gufo::models::medgemma::ggml::LaunchKQuantSmallBatchDoubleStage(
               f.type, dw, dx, dy, width, m, k, nullptr)) {
         HIP_CHECK(hipDeviceSynchronize());
         HIP_CHECK(
@@ -174,7 +174,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
 
   // The Gemma autoregressive GEMV matches the FP64 dot (256-multiple widths).
   if (f.gemv && k % 256 == 0) {
-    namespace g4k = gufo::models::gemma4::rocm;
+    namespace g4k = gufo::models::medgemma::rocm;
     std::vector<float> one(2 * m);
     for (std::size_t r = 0; r < 2; ++r) {
       Require(g4k::LaunchKQuantGemv(*f.gemv, dw, dx + r * k, dy + r * m,
@@ -229,18 +229,18 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
                                   static_cast<std::uint32_t>(k), nullptr);
     });
     const double shared = time([&](std::uint8_t* wp) {
-      gufo::models::gemma4::ggml::LaunchGEMV(wp, f.type, dx, dy, m, k, nullptr);
+      gufo::models::medgemma::ggml::LaunchGEMV(wp, f.type, dx, dy, m, k, nullptr);
     });
     const double shared1 = time([&](std::uint8_t* wp) {
-      gufo::models::gemma4::ggml::LaunchBatchedQuantGEMMFp32(f.type, wp, dx, dy,
+      gufo::models::medgemma::ggml::LaunchBatchedQuantGEMMFp32(f.type, wp, dx, dy,
                                                              1, m, k, nullptr);
     });
     const double shared5 = time([&](std::uint8_t* wp) {
-      gufo::models::gemma4::ggml::LaunchBatchedQuantGEMMFp32(f.type, wp, dx, dy,
+      gufo::models::medgemma::ggml::LaunchBatchedQuantGEMMFp32(f.type, wp, dx, dy,
                                                              5, m, k, nullptr);
     });
     const double staged5 = time([&](std::uint8_t* wp) {
-      (void)gufo::models::gemma4::ggml::LaunchKQuantSmallBatchDoubleStage(
+      (void)gufo::models::medgemma::ggml::LaunchKQuantSmallBatchDoubleStage(
           f.type, wp, dx, dy, 5, m, k, nullptr);
     });
     std::cout << name << ": one row: Gemma GEMV " << gemma * 1e6
@@ -255,11 +255,11 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
 
   // Prefill W8A8 stays within Q8_1 activation rounding.
   void* dq = nullptr;
-  HIP_CHECK(hipMalloc(&dq, gufo::models::gemma4::ggml::QuantizedActivationBytes(
+  HIP_CHECK(hipMalloc(&dq, gufo::models::medgemma::ggml::QuantizedActivationBytes(
                                kPrefillRows, k)));
-  gufo::models::gemma4::ggml::LaunchQuantizeActivationQ8_1FromFp32(
+  gufo::models::medgemma::ggml::LaunchQuantizeActivationQ8_1FromFp32(
       dx, dq, kPrefillRows, k, nullptr);
-  gufo::models::gemma4::ggml::LaunchBatchedQuantGEMMPreQuantized(
+  gufo::models::medgemma::ggml::LaunchBatchedQuantGEMMPreQuantized(
       f.type, dw, dq, dy, kPrefillRows, m, k, nullptr);
   std::vector<float> prefill(kPrefillRows * m);
   HIP_CHECK(hipDeviceSynchronize());
@@ -287,7 +287,7 @@ void CheckShape(const Format& f, std::size_t m, std::size_t k,
 /// FP64 dot; the binary16 WMMA prefill GEMM stays within activation
 /// rounding.
 void CheckHalfShape(std::size_t m, std::size_t k, std::mt19937& rng) {
-  namespace g4k = gufo::models::gemma4::rocm;
+  namespace g4k = gufo::models::medgemma::rocm;
   const std::string name = "F16 " + std::to_string(m) + "x" + std::to_string(k);
   constexpr std::size_t kRows = g4k::kMaxHalfGemvRows;
   constexpr std::size_t kPrefillRows = 40;
@@ -354,7 +354,7 @@ void CheckHalfShape(std::size_t m, std::size_t k, std::mt19937& rng) {
     xh[i] = __float2half(x[i]);
   }
   auto* dxh = Device(xh.data(), xh.size());
-  Require(gufo::models::gemma4::rocm::UnquantizedF16Gemm(
+  Require(gufo::models::medgemma::rocm::UnquantizedF16Gemm(
               dw, dxh, dy, kPrefillRows, m, k, nullptr),
           name + ": binary16 prefill GEMM rejected the shape");
   std::vector<float> prefill(kPrefillRows * m);
@@ -414,7 +414,7 @@ void CheckHalfShape(std::size_t m, std::size_t k, std::mt19937& rng) {
 /// range, which the per-sub-block power-of-two scale must absorb.
 void CheckWmmaShape(const Format& f, std::uint32_t m, std::uint32_t k,
                     std::mt19937& rng) {
-  namespace g4k = gufo::models::gemma4::rocm;
+  namespace g4k = gufo::models::medgemma::rocm;
   const std::string name = std::string(f.name) + " WMMA " + std::to_string(m) +
                            "x" + std::to_string(k);
   constexpr std::uint32_t kRows = g4k::kWmmaGemvRows;
@@ -543,8 +543,8 @@ void CheckWmmaShape(const Format& f, std::uint32_t m, std::uint32_t k,
 /// equals the row-order GEMM bit for bit, for every plan and a narrow batch.
 void CheckGroupedHalfGemm(const Format& f, std::uint32_t m, std::uint32_t k,
                           std::mt19937& rng) {
-  namespace hg = gufo::models::gemma4::rocm;
-  namespace g4k = gufo::models::gemma4::rocm;
+  namespace hg = gufo::models::medgemma::rocm;
+  namespace g4k = gufo::models::medgemma::rocm;
   const std::string name =
       "Q8_0 grouped prefill " + std::to_string(m) + "x" + std::to_string(k);
   const auto w = RandomMatrix(f, m, k, rng);
@@ -614,8 +614,8 @@ void CheckGroupedHalfGemm(const Format& f, std::uint32_t m, std::uint32_t k,
 /// bit, in row order and grouped.
 void CheckGeGluHalfGemm(const Format& f, std::uint32_t m, std::uint32_t k,
                         std::uint32_t batch, std::mt19937& rng) {
-  namespace hg = gufo::models::gemma4::rocm;
-  namespace g4k = gufo::models::gemma4::rocm;
+  namespace hg = gufo::models::medgemma::rocm;
+  namespace g4k = gufo::models::medgemma::rocm;
   const std::string name = std::string(f.name) + " GeGLU prefill " +
                            std::to_string(m) + "x" + std::to_string(k) + ", " +
                            std::to_string(batch) + " rows";
@@ -705,7 +705,7 @@ void CheckBf16Conversion(std::mt19937& rng) {
   std::uint32_t* count = nullptr;
   HIP_CHECK(hipMalloc(&count, sizeof(std::uint32_t)));
   HIP_CHECK(hipMemset(count, 0, sizeof(std::uint32_t)));
-  gufo::models::gemma4::rocm::ConvertBf16ToHalf(data, bf16.size(), count,
+  gufo::models::medgemma::rocm::ConvertBf16ToHalf(data, bf16.size(), count,
                                                 nullptr);
   std::vector<std::uint16_t> got(bf16.size());
   std::uint32_t counted = 0;
@@ -750,7 +750,7 @@ void CheckRepack(std::mt19937& rng) {
   std::uint8_t* dsrc = Device(src.data(), src.size());
   std::uint8_t* ddst = nullptr;
   HIP_CHECK(hipMalloc(&ddst, q4_bytes));
-  gufo::models::gemma4::rocm::RepackQ8_0AsQ4K(dsrc, ddst, kRows, kCols,
+  gufo::models::medgemma::rocm::RepackQ8_0AsQ4K(dsrc, ddst, kRows, kCols,
                                               nullptr);
   HIP_CHECK(hipDeviceSynchronize());
   std::vector<std::uint8_t> dst(q4_bytes);
@@ -785,35 +785,35 @@ int main() {
     std::cout << "SKIP: no HIP device\n";
     return 77;
   }
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     std::mt19937 rng(11);
     const Format formats[] = {
         {GgmlType::kQ4_K,
-         gufo::models::gemma4::rocm::GemvFormat::kQ4_K,
+         gufo::models::medgemma::rocm::GemvFormat::kQ4_K,
          256,
          144,
          {0, 2},
          "Q4_K"},
         {GgmlType::kQ5_K,
-         gufo::models::gemma4::rocm::GemvFormat::kQ5_K,
+         gufo::models::medgemma::rocm::GemvFormat::kQ5_K,
          256,
          176,
          {0, 2},
          "Q5_K"},
         {GgmlType::kQ6_K,
-         gufo::models::gemma4::rocm::GemvFormat::kQ6_K,
+         gufo::models::medgemma::rocm::GemvFormat::kQ6_K,
          256,
          210,
          {208},
          "Q6_K"},
         {GgmlType::kQ8_0,
-         gufo::models::gemma4::rocm::GemvFormat::kQ8_0,
+         gufo::models::medgemma::rocm::GemvFormat::kQ8_0,
          32,
          34,
          {0},
          "Q8_0"},
         {GgmlType::kQ4_0,
-         gufo::models::gemma4::rocm::GemvFormat::kQ4_0,
+         gufo::models::medgemma::rocm::GemvFormat::kQ4_0,
          32,
          18,
          {0},
@@ -922,13 +922,13 @@ int main() {
       if (k >= 2048) {
         CheckWmmaShape(formats[3], m, k, rng);
       } else {
-        Require(!gufo::models::gemma4::rocm::WmmaGemvSupports(GgmlType::kQ8_0,
+        Require(!gufo::models::medgemma::rocm::WmmaGemvSupports(GgmlType::kQ8_0,
                                                               m, k),
                 "Q8_0 WMMA should decline " + std::to_string(m) + "x" +
                     std::to_string(k));
       }
     }
-    Require(!gufo::models::gemma4::rocm::WmmaGemvSupports(GgmlType::kQ8_0,
+    Require(!gufo::models::medgemma::rocm::WmmaGemvSupports(GgmlType::kQ8_0,
                                                           4096, 1024),
             "Q8_0 WMMA should decline 4096x1024");
     CheckBf16Conversion(rng);

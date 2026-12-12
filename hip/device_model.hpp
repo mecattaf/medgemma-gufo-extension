@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_DEVICE_MODEL_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_DEVICE_MODEL_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_DEVICE_MODEL_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_DEVICE_MODEL_HPP_
 
 #include <cstddef>
 #include <cstdint>
@@ -13,7 +13,7 @@
 #include "prefill_weights.hpp"
 #include "weights.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// One weight resident in device memory, still in its GGUF encoding.
 struct DeviceTensor {
@@ -151,6 +151,6 @@ private:
   bool half_prefill_{false};
 };
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_DEVICE_MODEL_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_DEVICE_MODEL_HPP_

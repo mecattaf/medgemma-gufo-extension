@@ -1,6 +1,6 @@
 // Model-backed host checks on the real Gemma 4 artifacts: metadata, tensor
 // binding, template pin and tokenizer parity with the recorded references.
-// Set GUFO_GEMMA4_MODEL (and optionally GUFO_GEMMA4_MTP_MODEL); without it
+// Set GUFO_MEDGEMMA_MODEL (and optionally GUFO_MEDGEMMA_MTP_MODEL); without it
 // the test exits 77, which is a skip and not a pass.
 #include <cstdlib>
 #include <gufo/ext/gguf_reader.hpp>
@@ -15,8 +15,8 @@
 #include "tokenizer.hpp"
 #include "weights.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
@@ -91,7 +91,7 @@ void CheckTokenizer(const g4::Tokenizer& tokenizer) {
   Require(eog == std::vector<g4::TokenId>({1, 50, 106}),
           "end-of-generation set {<eos>, <|tool_response>, <turn|>}");
 
-  const auto goldens = gemma4_test::ReadJson(std::string(GUFO_GEMMA4_FIXTURES) +
+  const auto goldens = medgemma_test::ReadJson(std::string(GUFO_MEDGEMMA_FIXTURES) +
                                              "/tokenizer_goldens.json");
   std::size_t checked = 0;
   for (const auto& entry : goldens.find("entries")->items()) {
@@ -131,8 +131,8 @@ void CheckTokenizer(const g4::Tokenizer& tokenizer) {
 /// Rendered golden prompts tokenize to stable ids; the prompt starts with a
 /// single BOS emitted by the template.
 void CheckRenderedPrompts(const g4::Tokenizer& tokenizer) {
-  const auto cases = gemma4_test::LoadTemplateCases(
-      std::string(GUFO_GEMMA4_FIXTURES) + "/template_cases.json");
+  const auto cases = medgemma_test::LoadTemplateCases(
+      std::string(GUFO_MEDGEMMA_FIXTURES) + "/template_cases.json");
   for (const auto& c : cases) {
     std::string error;
     std::vector<std::size_t> images;
@@ -164,12 +164,12 @@ void CheckDraft(const std::string& path, const g4::ModelWeights& target) {
 }  // namespace
 
 int main() {
-  const char* model = std::getenv("GUFO_GEMMA4_MODEL");
+  const char* model = std::getenv("GUFO_MEDGEMMA_MODEL");
   if (model == nullptr || *model == '\0') {
-    std::cout << "SKIP: GUFO_GEMMA4_MODEL is not set\n";
+    std::cout << "SKIP: GUFO_MEDGEMMA_MODEL is not set\n";
     return 77;
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     std::string error;
     const auto reader = gufo::core::GgufReader::OpenFile(model, &error);
     Require(reader != nullptr, error);
@@ -180,11 +180,11 @@ int main() {
     Require(tokenizer != nullptr, "tokenizer rejected: " + error);
     CheckTokenizer(*tokenizer);
     CheckRenderedPrompts(*tokenizer);
-    if (const char* draft = std::getenv("GUFO_GEMMA4_MTP_MODEL");
+    if (const char* draft = std::getenv("GUFO_MEDGEMMA_MTP_MODEL");
         draft != nullptr && *draft != '\0') {
       CheckDraft(draft, *weights);
     } else {
-      std::cout << "note: GUFO_GEMMA4_MTP_MODEL not set; drafter unchecked\n";
+      std::cout << "note: GUFO_MEDGEMMA_MTP_MODEL not set; drafter unchecked\n";
     }
   });
 }

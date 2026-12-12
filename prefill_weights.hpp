@@ -1,11 +1,11 @@
-#ifndef GUFO_MODELS_GEMMA4_PREFILL_WEIGHTS_HPP_
-#define GUFO_MODELS_GEMMA4_PREFILL_WEIGHTS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_PREFILL_WEIGHTS_HPP_
+#define GUFO_MODELS_MEDGEMMA_PREFILL_WEIGHTS_HPP_
 
 #include <cstdint>
 #include <stdexcept>
 #include <string_view>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Prefill copies of the dense projections, kept beside the GGUF weights
 /// that decode reads. Prefill results are bit-identical in every mode.
@@ -35,6 +35,6 @@ enum class PrefillWeights : std::uint32_t {
       "--prefill-weights must be off, compact or decoded");
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_PREFILL_WEIGHTS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_PREFILL_WEIGHTS_HPP_

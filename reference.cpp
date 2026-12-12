@@ -7,7 +7,7 @@
 #include <gufo/ext/experimental/ggml_dequant.hpp>
 #include <stdexcept>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 float RoundHalf(float x) {
@@ -417,4 +417,4 @@ void Reference::Forward(std::span<const TokenId> tokens,
   position_ += static_cast<std::uint32_t>(n);
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

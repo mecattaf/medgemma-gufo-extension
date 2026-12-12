@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_EXECUTOR_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_EXECUTOR_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_EXECUTOR_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_EXECUTOR_HPP_
 
 #include <hip/hip_runtime.h>
 #include <hipblas/hipblas.h>
@@ -17,13 +17,13 @@
 #include "hip/device_model.hpp"
 #include "hip/kernels.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 struct MtpCandidateLogits;
 class ContinuationHooks;
 class ContinuationFences;
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// A step's draft token, or none to end the chain before it; `last` keeps
 /// the token and ends the chain after it.
@@ -389,6 +389,6 @@ inline constexpr std::uint32_t kMaxDraftSessions = 8;
 [[nodiscard]] std::uint32_t RingSlots(const Config& config,
                                       std::uint32_t max_rows) noexcept;
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_EXECUTOR_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_EXECUTOR_HPP_

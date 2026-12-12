@@ -2,8 +2,8 @@
 // src/models/qwen38_flash_next/kernels/rocm/kernels.hpp: the binary16 dense
 // and routed GEMMs and the MTP candidate selection, in the gemma4 extension
 // namespace.
-#ifndef GUFO_MODELS_GEMMA4_HIP_HALF_GEMM_HPP_
-#define GUFO_MODELS_GEMMA4_HIP_HALF_GEMM_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_HIP_HALF_GEMM_HPP_
+#define GUFO_MODELS_MEDGEMMA_HIP_HALF_GEMM_HPP_
 
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
@@ -11,7 +11,7 @@
 #include <cstddef>
 #include <cstdint>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// GGUF type ids of the routed expert formats RoutedF16Gemm decodes.
 enum class WeightType : std::uint32_t {
@@ -103,6 +103,6 @@ void MtpTopCandidates(const float* logits, std::uint32_t* ids,
                       std::uint32_t* scratch_ids, float* scores,
                       std::uint32_t vocab, hipStream_t stream);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_HIP_HALF_GEMM_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_HIP_HALF_GEMM_HPP_

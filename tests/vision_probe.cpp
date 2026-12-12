@@ -1,8 +1,8 @@
 // Gemma 4 vision encoder probe.
 //
-//   gemma4_vision_probe --prepare IMAGE OUT.rgb [--tokens N]
+//   medgemma_vision_probe --prepare IMAGE OUT.rgb [--tokens N]
 //     decodes and resizes like the prompt builder; prints WIDTH HEIGHT.
-//   gemma4_vision_probe --mmproj F --image RGB W H [--no-reference] [--gpu]
+//   medgemma_vision_probe --mmproj F --image RGB W H [--no-reference] [--gpu]
 //                       [--compare G4VE] [--output G4VE] [--dump-dir DIR]
 //     runs the scalar reference and/or the HIP encoder on a raw RGB8 image
 //     (sides multiples of 48). With both, every GPU stage is compared with
@@ -24,13 +24,13 @@
 
 #include "vision/prompt.hpp"
 #include "vision/reference.hpp"
-#ifdef GUFO_GEMMA4_VISION_GPU
+#ifdef GUFO_MEDGEMMA_VISION_GPU
 #include <hip/hip_runtime.h>
 
 #include "vision/encoder.hpp"
 #endif
 
-namespace vision = gufo::models::gemma4::vision;
+namespace vision = gufo::models::medgemma::vision;
 
 namespace {
 
@@ -165,7 +165,7 @@ int Run(int argc, char** argv) {
     });
   }
   if (gpu) {
-#ifdef GUFO_GEMMA4_VISION_GPU
+#ifdef GUFO_MEDGEMMA_VISION_GPU
     vision::Encoder encoder(mmproj, projection_width);
     (void)encoder.Encode(image);  // uploads weights and warms up
     const auto start = std::chrono::steady_clock::now();

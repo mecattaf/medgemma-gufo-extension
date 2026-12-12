@@ -5,7 +5,7 @@
 #if defined(ENGINE_ENABLE_HIP)
 #include "hip/ggml/prefill_quant_gemm.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 __global__ void QuantizeActivationToQ8_1Kernel(const float* __restrict__ x,
                                                void* __restrict__ y,
@@ -821,7 +821,7 @@ void LaunchBatchedQuantGEMMFp32(core::GgmlType type, const void* w,
   const std::size_t num_blocks_x = (m + kWarpsPerBlock - 1) / kWarpsPerBlock;
   // opt-q4kxl: K-quant formats share one weight stream across the whole
   // draft block instead of re-reading it per token.
-  if (::gufo::models::gemma4::ggml::detail::IsNativeWmmaQuant(type)) {
+  if (::gufo::models::medgemma::ggml::detail::IsNativeWmmaQuant(type)) {
     // Exact width instantiations: a padded Batch would stage and multiply
     // activations that no output consumes.
     constexpr std::size_t kKWarpsPerBlock = kKQuantSmallBatchWarps;
@@ -894,5 +894,5 @@ void LaunchBatchedQuantGEMMFp32(core::GgmlType type, const void* w,
       <<<grid, block, 0, stream>>>(type, w, fp32_x, y, m, k);
 }
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 #endif  // defined(ENGINE_ENABLE_HIP)

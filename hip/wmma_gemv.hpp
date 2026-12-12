@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_GEMV_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_GEMV_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_GEMV_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_GEMV_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -7,7 +7,7 @@
 #include <cstdint>
 #include <gufo/ext/gguf_reader.hpp>
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// Width-invariant decode and verification projections on the matrix cores:
 /// Y[t][m] = W X[t] for 1 to kWmmaGemvRows FP32 activation rows and Q4_K,
@@ -74,6 +74,6 @@ struct WmmaPackOut {
                                   void* scratch, hipStream_t stream,
                                   bool packed = false, bool grouped = false);
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_GEMV_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_GEMV_HPP_

@@ -18,7 +18,7 @@
 #include "hip/half_store.hpp"
 #include "hip/wmma_pack.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 using namespace gemv_tasks;
@@ -1048,4 +1048,4 @@ void ScaleRouter(float* router, const float* scale, std::uint32_t experts,
       router, scale, hidden, count);
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

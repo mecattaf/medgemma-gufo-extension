@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_CONFIG_HPP_
-#define GUFO_MODELS_GEMMA4_CONFIG_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_CONFIG_HPP_
+#define GUFO_MODELS_MEDGEMMA_CONFIG_HPP_
 
 #include <cstdint>
 #include <gufo/ext/gguf_reader.hpp>
@@ -7,7 +7,7 @@
 #include <string>
 #include <vector>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Architecture parameters of a `gemma4` target or its `gemma4-assistant`
 /// MTP drafter. Every value is read from the file; the checks only bound what
@@ -86,6 +86,6 @@ struct Config {
       std::string* error_msg = nullptr);
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_CONFIG_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_CONFIG_HPP_

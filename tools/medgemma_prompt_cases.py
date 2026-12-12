@@ -11,7 +11,7 @@ arguments as mappings, bos_token "<bos>"), and writes:
 - tests/fixtures/medgemma-2-26b-a4b/eval_prompt_renders.json: SHA-256 and
   length of each rendering, and the template's SHA-256.
 
-`gemma4.medgemma_prompts` renders the same cases with this engine's
+`medgemma.medgemma_prompts` renders the same cases with this engine's
 ChatTemplate and compares. Only digests of the renderings are stored.
 
 Two prompts depend on the model's own output, which does not exist before a

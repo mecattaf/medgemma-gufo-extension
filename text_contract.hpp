@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_TEXT_CONTRACT_HPP_
-#define GUFO_MODELS_GEMMA4_TEXT_CONTRACT_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_TEXT_CONTRACT_HPP_
+#define GUFO_MODELS_MEDGEMMA_TEXT_CONTRACT_HPP_
 
 #include <cstddef>
 #include <gufo/ext/gguf_reader.hpp>
@@ -13,11 +13,11 @@
 
 #include "vision/prompt.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Identity of the registered `<|tool_call>call:NAME{...}<tool_call|>`
 /// dialect that the Gemma 4 runner selects.
-inline constexpr std::string_view kToolDialectId = "gemma4";
+inline constexpr std::string_view kToolDialectId = "medgemma2";
 
 /// `ToolDialect::scan_tool_calls`: appends every complete call block of
 /// `text` (from the first marker on), with its span, and with `partial` the
@@ -53,6 +53,6 @@ struct ImageContext final : ext::TextPromptContext {
                                         bool up) const override;
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_TEXT_CONTRACT_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_TEXT_CONTRACT_HPP_

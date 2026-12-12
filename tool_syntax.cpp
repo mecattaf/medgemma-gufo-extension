@@ -8,7 +8,7 @@
 #include <exception>
 #include <utility>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 constexpr std::string_view kQuote = "<|\"|>";
@@ -304,4 +304,4 @@ const sampling::JsonConstraint::ToolSyntax& ToolGrammarSyntax() {
   return syntax;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

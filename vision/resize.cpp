@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <vector>
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 namespace {
 
 double Cubic(double x) {
@@ -129,4 +129,4 @@ core::Image ResizeBicubic(const core::Image& image, std::uint32_t width,
   return resized;
 }
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision

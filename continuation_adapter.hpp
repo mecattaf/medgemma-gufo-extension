@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_CONTINUATION_ADAPTER_HPP_
-#define GUFO_MODELS_GEMMA4_CONTINUATION_ADAPTER_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_CONTINUATION_ADAPTER_HPP_
+#define GUFO_MODELS_MEDGEMMA_CONTINUATION_ADAPTER_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -15,7 +15,7 @@
 #include "engine.hpp"
 #include "hip/kernels.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 // One continuation's state, by component (ID = index + 1).
 enum class ContinuationPart : std::uint8_t {
@@ -158,5 +158,5 @@ private:
   // High priority, so on a hardware queue of its own.
   hipStream_t copy_stream_{};
 };
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 #endif

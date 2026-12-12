@@ -2,7 +2,7 @@
 // image, resumed sessions must stay inside the prefill envelope of fresh
 // ones (target_test.cpp), snapshots must restore bit for bit with their
 // images, and prefill chunks must not split an image. Requires
-// GUFO_GEMMA4_MODEL and GUFO_GEMMA4_MMPROJ; exits 77 without them.
+// GUFO_MEDGEMMA_MODEL and GUFO_MEDGEMMA_MMPROJ; exits 77 without them.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
@@ -18,10 +18,10 @@
 #include "vision/encoder.hpp"
 #include "vision/prompt.hpp"
 
-namespace g4 = gufo::models::gemma4;
-namespace vision = gufo::models::gemma4::vision;
-using gemma4_test::Prepared;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+namespace vision = gufo::models::medgemma::vision;
+using medgemma_test::Prepared;
+using medgemma_test::Require;
 
 namespace {
 
@@ -69,14 +69,14 @@ void RequireClose(const std::vector<float>& want, const std::vector<float>& got,
 }  // namespace
 
 int main() {
-  const char* model_path = std::getenv("GUFO_GEMMA4_MODEL");
-  const char* mmproj = std::getenv("GUFO_GEMMA4_MMPROJ");
+  const char* model_path = std::getenv("GUFO_MEDGEMMA_MODEL");
+  const char* mmproj = std::getenv("GUFO_MEDGEMMA_MMPROJ");
   if (model_path == nullptr || mmproj == nullptr || *model_path == '\0' ||
       *mmproj == '\0') {
-    std::cerr << "SKIP: set GUFO_GEMMA4_MODEL and GUFO_GEMMA4_MMPROJ\n";
+    std::cerr << "SKIP: set GUFO_MEDGEMMA_MODEL and GUFO_MEDGEMMA_MMPROJ\n";
     return 77;
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     std::string error;
     g4::ModelOptions options;
     options.max_context = kContext;
@@ -84,7 +84,7 @@ int main() {
     Require(model != nullptr, error);
     vision::Encoder encoder(mmproj, model->config().hidden_size);
     const auto prepare = [&](std::uint32_t seed) {
-      return gemma4_test::Prepare(
+      return medgemma_test::Prepare(
           *model, encoder, seed, "Which colour fills it? Answer with one word.",
           kContext, kSoftTokens);
     };

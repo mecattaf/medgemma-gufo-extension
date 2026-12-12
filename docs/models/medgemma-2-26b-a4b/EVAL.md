@@ -34,7 +34,7 @@ hash it read.
 **References.**
 
 - R1: this repository's scalar CPU reference over the same GGUF
-  (`gufo_gemma4_reference`, FP32 activations), the arbiter of the 26B-A4B
+  (`gufo_medgemma_reference`, FP32 activations), the arbiter of the 26B-A4B
   QUALITY page. Over the BF16 file it reads the BF16 weights directly, so it
   also covers the load-time binary16 rewrite.
 - R2: transformers 5.17.0, BF16, on Google's safetensors at `7b3cfd24`
@@ -50,9 +50,9 @@ hash it read.
 | Id | Check | Reference | Limit | Where |
 | --- | --- | --- | --- | --- |
 | G0 | BF16 values per tensor: count above 65504 (the load would fail), count and share below 2^-17 (rounded by the binary16 rewrite) | the BF16 GGUF's payload | none above 65504; the share below 2^-17 is reported | CPU, needs the file |
-| G1 | Headers of every file bind; the Q8_0 sidecar is rejected | recorded headers | pass | CPU, `gemma4.medgemma_header` (passes) |
+| G1 | Headers of every file bind; the Q8_0 sidecar is rejected | recorded headers | pass | CPU, `medgemma.medgemma_header` (passes) |
 | G2 | Chat template renders the 23 golden cases as the qualified template | `chat_template_hf_goldens.json` | 23 of 23 | CPU, `tools/template_compare.py` (23 of 23) |
-| G2b | Tokenizer: the GGUF's tokens and merges equal Google's `tokenizer.json`; `gemma4.artifact` passes on the BF16 file | official tokenizer; llama.cpp goldens | identical; pass | CPU, needs the files |
+| G2b | Tokenizer: the GGUF's tokens and merges equal Google's `tokenizer.json`; `medgemma.artifact` passes on the BF16 file | official tokenizer; llama.cpp goldens | identical; pass | CPU, needs the files |
 | G3 | GPU decode vs R1 on E1, BF16 and Q8_0 | R1 | mean KL ≤ 1e-4; top-1 identical apart from routing near-ties, each one listed | GPU |
 | G4 | GPU prefill vs R1 on E1; bulk prefill of the 1542-token conversation vs exact rows | R1 | mean KL ≤ 1e-3; bulk ≤ 0.06 | GPU |
 | G5 | Image E2 vs R1 fed the reference encoder's embeddings | R1 + `vision::Reference` | set from the first BF16 measurement at 1120, then frozen here (Gemma 4 UD-Q4_K_XL at 260 tokens: 0.029, as context only) | GPU |
@@ -69,7 +69,7 @@ show.
 Note, 2026-12-10: the CPU part of step 1 of the order below has run. No gate
 or limit changed. G0 passes: no value above 65504, and 0.029% of the
 rewritten values lie below 2^-17. G2b passes: tokens and merges are
-identical to Google's `tokenizer.json`, and `gemma4.artifact` passes on the
+identical to Google's `tokenizer.json`, and `medgemma.artifact` passes on the
 BF16 file. The byte comparison finds all 1014 tensors identical to Google's
 checkpoint. Results are on the [model card](README.md#checks-against-googles-files).
 "Lie below 2^-17" bounds the rounded values: one whose low mantissa bits are
@@ -97,16 +97,16 @@ happened yet:
   passed or failed. The value it measures at 1120 is then frozen here, in a
   dated note, as the limit for later runs and for the Q8_0 file.
 - G3 and G4 against R1 are computed per E1 prompt with
-  `gemma4_reference_probe` (R1, `--half-kv`), `gemma4_gpu_probe` on the same
+  `medgemma_reference_probe` (R1, `--half-kv`), `medgemma_gpu_probe` on the same
   tokens (`--chunk 1` for decode, one chunk for prefill) and
   `tools/compare_logits.py`. The five one-message prompts render their own
   tokens (`--chat`); the probes do not render a multi-turn conversation, so
   the 1542-token conversation's tokens are supplied (`--tokens-in`,
-  `--tokens`). `gemma4.target` is not the G3 arbiter: it compares only the
+  `--tokens`). `medgemma.target` is not the G3 arbiter: it compares only the
   22-token prompt, and it fails on any top-1 difference, where G3 lists
   routing near-ties.
 - The shipped image probes take one image per prompt
-  (`gemma4_vision_generate_probe --image`, `gemma4_reference_probe
+  (`medgemma_vision_generate_probe --image`, `medgemma_reference_probe
   --image-embd`), so the three-image E2 case at 70 cannot be measured against
   R1 with them. Until a probe takes several images, that case is reported as
   not measured; G5 is not narrowed by this note.

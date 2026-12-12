@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_PROVIDER_OPTIONS_HPP_
-#define GUFO_MODELS_GEMMA4_PROVIDER_OPTIONS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_PROVIDER_OPTIONS_HPP_
+#define GUFO_MODELS_MEDGEMMA_PROVIDER_OPTIONS_HPP_
 
 #include <cstdint>
 #include <gufo/ext/options.hpp>
@@ -11,7 +11,7 @@
 #include "prefill_weights.hpp"
 #include "vision/prompt.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// Applies the options `extension.json` declares to `options`; an option that
 /// was not given keeps Gemma's default. Throws std::invalid_argument for
@@ -47,6 +47,6 @@ inline void ApplyProviderOptions(const ext::ParsedOptions& given,
   return static_cast<std::uint32_t>(*tokens);
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_PROVIDER_OPTIONS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_PROVIDER_OPTIONS_HPP_

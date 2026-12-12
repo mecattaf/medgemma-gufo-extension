@@ -28,8 +28,8 @@
 #include "hip/moe.hpp"
 #include "tests/check.hpp"
 
-namespace g4k = gufo::models::gemma4::rocm;
-using gemma4_test::Require;
+namespace g4k = gufo::models::medgemma::rocm;
+using medgemma_test::Require;
 using gufo::core::GgmlType;
 
 namespace {
@@ -906,7 +906,7 @@ void CheckFinish(std::mt19937& rng) {
 /// over the FP32 rows rounded to binary16).
 void CheckRoutedPrefill(const Format& f, std::uint32_t m, std::uint32_t k,
                         bool gate_up, std::mt19937& rng) {
-  namespace hg = gufo::models::gemma4::rocm;
+  namespace hg = gufo::models::medgemma::rocm;
   // About 150 rows per expert: a full tile and a partly live one.
   constexpr std::uint32_t kTokens = 300;
   constexpr std::uint32_t kExpertsHere = 16;
@@ -1445,7 +1445,7 @@ int main() {
     std::cout << "SKIP: no HIP device\n";
     return 77;
   }
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     std::mt19937 rng(26);
     CheckRouting(rng);
     CheckNanRouting(rng);

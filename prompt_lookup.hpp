@@ -3,8 +3,8 @@
 // the agreement rule (`Find(..., agreed)`), which is prepared as an additive
 // ext-api change (core/prompt-lookup-agreement) but not part of the host API
 // yet. Replace with <gufo/ext/prompt_lookup.hpp> once it is.
-#ifndef GUFO_MODELS_GEMMA4_PROMPT_LOOKUP_HPP_
-#define GUFO_MODELS_GEMMA4_PROMPT_LOOKUP_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_PROMPT_LOOKUP_HPP_
+#define GUFO_MODELS_MEDGEMMA_PROMPT_LOOKUP_HPP_
 
 #include <algorithm>
 #include <concepts>
@@ -14,7 +14,7 @@
 #include <span>
 #include <vector>
 
-namespace gufo::models::gemma4::lookup {
+namespace gufo::models::medgemma::lookup {
 
 /// Prompt lookup: proposals copied from the session's own committed tokens.
 /// The drafter's context (committed tokens plus the cycle's chain so far)
@@ -367,6 +367,6 @@ private:
   std::size_t request_start_{kNoResume};
 };
 
-}  // namespace gufo::models::gemma4::lookup
+}  // namespace gufo::models::medgemma::lookup
 
-#endif  // GUFO_MODELS_GEMMA4_PROMPT_LOOKUP_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_PROMPT_LOOKUP_HPP_

@@ -1,5 +1,5 @@
-#ifndef GUFO_TESTS_MODELS_GEMMA4_GGUF_BUILDER_HPP_
-#define GUFO_TESTS_MODELS_GEMMA4_GGUF_BUILDER_HPP_
+#ifndef GUFO_TESTS_MODELS_MEDGEMMA_GGUF_BUILDER_HPP_
+#define GUFO_TESTS_MODELS_MEDGEMMA_GGUF_BUILDER_HPP_
 
 #include <cstdint>
 #include <cstring>
@@ -11,7 +11,7 @@
 #include <variant>
 #include <vector>
 
-namespace gemma4_test {
+namespace medgemma_test {
 
 struct BoolArray {
   std::vector<bool> values;
@@ -137,6 +137,6 @@ private:
   std::string error_;
 };
 
-}  // namespace gemma4_test
+}  // namespace medgemma_test
 
-#endif  // GUFO_TESTS_MODELS_GEMMA4_GGUF_BUILDER_HPP_
+#endif  // GUFO_TESTS_MODELS_MEDGEMMA_GGUF_BUILDER_HPP_

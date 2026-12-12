@@ -6,7 +6,7 @@
 #include <string>
 #include <utility>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 namespace {
 
 using core::GgmlType;
@@ -323,4 +323,4 @@ std::optional<DraftWeights> DraftWeights::Bind(const core::GgufReader& reader,
   return w;
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

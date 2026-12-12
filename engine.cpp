@@ -25,7 +25,7 @@
 #include "sibling_verification.hpp"
 #include "weights.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 static_assert(kDefaultDraftTokens == rocm::kMaxDraftTokens,
               "the default draft chain is the longest one");
@@ -2616,4 +2616,4 @@ bool Session::RestoreSnapshot(std::span<const std::uint8_t> payload,
   valid_ = true;
   return true;
 }
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma

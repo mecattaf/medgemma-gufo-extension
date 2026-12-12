@@ -1,8 +1,8 @@
 // Excerpt of Gufo src/families/qwen/kernels/small_batch_gemm.hpp at upstream
 // 1c75887b (gufo-org/gufo): the paths Gemma 4 dispatches for the formats its
 // loader accepts, in the gemma4 extension namespace.
-#ifndef GUFO_MODELS_GEMMA4_HIP_GGML_SMALL_BATCH_GEMM_HPP_
-#define GUFO_MODELS_GEMMA4_HIP_GGML_SMALL_BATCH_GEMM_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_HIP_GGML_SMALL_BATCH_GEMM_HPP_
+#define GUFO_MODELS_MEDGEMMA_HIP_GGML_SMALL_BATCH_GEMM_HPP_
 
 #include <hip/hip_runtime.h>
 
@@ -13,7 +13,7 @@
 
 #include "hip/ggml/quant_ops.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 // Bound weight byte offsets and activation/output element offsets before
 // selecting 32-bit device indexing. Division avoids overflow in the check.
@@ -347,6 +347,6 @@ __launch_bounds__(WavesPerBlock * 32, MinWaves) __global__
   }
 }
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 
-#endif  // GUFO_MODELS_GEMMA4_HIP_GGML_SMALL_BATCH_GEMM_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_HIP_GGML_SMALL_BATCH_GEMM_HPP_

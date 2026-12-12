@@ -9,7 +9,7 @@
 
 #include "vision/prompt.hpp"
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 namespace {
 
 std::vector<float> Widen(const core::GgufTensorInfo& tensor) {
@@ -256,4 +256,4 @@ std::vector<float> Reference::Encode(const core::Image& image,
   return embedding;
 }
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision

@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_DRAFT_POLICY_HPP_
-#define GUFO_MODELS_GEMMA4_DRAFT_POLICY_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_DRAFT_POLICY_HPP_
+#define GUFO_MODELS_MEDGEMMA_DRAFT_POLICY_HPP_
 
 #include <array>
 #include <cstddef>
@@ -8,7 +8,7 @@
 
 #include "mtp_sampling.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 /// How many MTP drafts a cycle verifies. Every policy decides from drafter
 /// outputs, verification outcomes and fixed costs, never request timings, so
@@ -143,6 +143,6 @@ private:
   Decision decision_;
 };
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_DRAFT_POLICY_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_DRAFT_POLICY_HPP_

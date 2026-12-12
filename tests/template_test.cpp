@@ -13,8 +13,8 @@
 #include "tests/check.hpp"
 #include "tests/template_cases.hpp"
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 
 namespace {
 
@@ -94,15 +94,15 @@ std::string WithJinjaThoughtNewlines(
 /// Every case must render byte-identically to the Jinja source, apart from
 /// the documented end of a replayed thought.
 void CheckGoldens() {
-  const auto goldens = gemma4_test::ReadJson(GUFO_CHAT_TEMPLATE_HF_GOLDENS);
+  const auto goldens = medgemma_test::ReadJson(GUFO_CHAT_TEMPLATE_HF_GOLDENS);
   const auto* gemma = goldens.find("gemma4");
   Require(gemma != nullptr, "goldens lack a gemma4 section");
   Require(gemma->member_str("template_sha256") ==
               g4::ChatTemplate::UnslothTemplateSha256(),
           "goldens were rendered from another template");
   const auto* expected = gemma->find("cases");
-  const auto cases = gemma4_test::LoadTemplateCases(
-      std::string(GUFO_GEMMA4_FIXTURES) + "/template_cases.json");
+  const auto cases = medgemma_test::LoadTemplateCases(
+      std::string(GUFO_MEDGEMMA_FIXTURES) + "/template_cases.json");
   Require(cases.size() == expected->size(), "case/golden count mismatch");
   for (const auto& c : cases) {
     std::string error;
@@ -483,7 +483,7 @@ void CheckSpelledSpecials() {
 }  // namespace
 
 int main() {
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     CheckGoldens();
     CheckOptions();
     CheckRejections();

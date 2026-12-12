@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_SIBLING_VERIFICATION_HPP_
-#define GUFO_MODELS_GEMMA4_SIBLING_VERIFICATION_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_SIBLING_VERIFICATION_HPP_
+#define GUFO_MODELS_MEDGEMMA_SIBLING_VERIFICATION_HPP_
 
 #include <algorithm>
 #include <cmath>
@@ -9,7 +9,7 @@
 
 #include "mtp_sampling.hpp"
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 struct SiblingVerification {
   sampling::TokenId token;
@@ -74,6 +74,6 @@ inline SiblingVerification VerifyWithSibling(
           false, false};
 }
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_SIBLING_VERIFICATION_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_SIBLING_VERIFICATION_HPP_

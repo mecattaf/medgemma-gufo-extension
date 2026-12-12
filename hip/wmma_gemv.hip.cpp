@@ -22,7 +22,7 @@
 #define ROTMUL 5
 #endif
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 using v16h = __attribute__((__vector_size__(16 * sizeof(_Float16)))) _Float16;
@@ -850,4 +850,4 @@ bool LaunchWmmaGemv(core::GgmlType type, const void* w, const float* x,
   return true;
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

@@ -23,7 +23,7 @@
 #include "hip/wmma_gemv.hpp"
 #include "mtp_sampling.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 constexpr std::size_t kAlign = 256;
@@ -1798,4 +1798,4 @@ void Executor::CopyLogits(std::size_t rows, std::vector<float>* out) const {
   out->assign(span.begin(), span.end());
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

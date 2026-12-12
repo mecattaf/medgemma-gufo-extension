@@ -1,11 +1,11 @@
-#ifndef GUFO_TESTS_MODELS_GEMMA4_CHECK_HPP_
-#define GUFO_TESTS_MODELS_GEMMA4_CHECK_HPP_
+#ifndef GUFO_TESTS_MODELS_MEDGEMMA_CHECK_HPP_
+#define GUFO_TESTS_MODELS_MEDGEMMA_CHECK_HPP_
 
 #include <iostream>
 #include <stdexcept>
 #include <string>
 
-namespace gemma4_test {
+namespace medgemma_test {
 
 /// Assertion that stays active in optimized builds.
 inline void Require(bool condition, const std::string& message) {
@@ -26,6 +26,6 @@ int Run(Fn&& fn) {
   return 0;
 }
 
-}  // namespace gemma4_test
+}  // namespace medgemma_test
 
-#endif  // GUFO_TESTS_MODELS_GEMMA4_CHECK_HPP_
+#endif  // GUFO_TESTS_MODELS_MEDGEMMA_CHECK_HPP_

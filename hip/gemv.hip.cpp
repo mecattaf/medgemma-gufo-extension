@@ -21,7 +21,7 @@
 
 #include "hip/gemv_tasks.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 namespace {
 
 using namespace gemv_tasks;
@@ -564,4 +564,4 @@ void RepackQ8_0AsQ4K(const void* src, void* dst, std::uint32_t rows,
       subs);
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm

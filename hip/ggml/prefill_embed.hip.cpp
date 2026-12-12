@@ -14,7 +14,7 @@
 #include "hip/ggml/quant_ops.hpp"
 #include "hip/ggml/token.hpp"
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 // Quant block layouts and the quant helpers come from hip/ggml/quant_ops.hpp.
 __global__ void BatchedEmbeddingLookupKernel(
@@ -66,5 +66,5 @@ void LaunchBatchedEmbeddingLookup(const void* table, core::GgmlType type,
                                  stream>>>(table, type, token_ids, out_hidden,
                                            batch_size, hidden_size);
 }
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 #endif  // defined(ENGINE_ENABLE_HIP)

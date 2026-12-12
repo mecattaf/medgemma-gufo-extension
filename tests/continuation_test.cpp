@@ -3,14 +3,14 @@
 // after the session wrapped its ring, reproduces the logits and greedy
 // continuation of the session it came from.
 //
-// With GUFO_GEMMA4_MTP_MODEL, greedy MTP cycles after a restore also draft and
+// With GUFO_MEDGEMMA_MTP_MODEL, greedy MTP cycles after a restore also draft and
 // accept exactly as before it: the drafter reads the restored hidden state.
 //
 // A checkpoint holds up to kContinuationImages image records; a session with
 // more is not captured. A completion waited after its slot is destroyed
 // returns the result the slot settled.
 //
-// Requires GUFO_GEMMA4_MODEL; exits 77 without it.
+// Requires GUFO_MEDGEMMA_MODEL; exits 77 without it.
 #include <algorithm>
 #include <atomic>
 #include <cmath>
@@ -35,9 +35,9 @@
 #include "tests/image_fixture.hpp"
 #include "vision/encoder.hpp"
 
-namespace g4 = gufo::models::gemma4;
+namespace g4 = gufo::models::medgemma;
 namespace cache = gufo::cache;
-using gemma4_test::Require;
+using medgemma_test::Require;
 
 namespace {
 class RecordingGuard final : public cache::MutationGuard {
@@ -239,12 +239,12 @@ std::vector<g4::TokenId> LongPrompt(const g4::Model& model,
 }  // namespace
 
 int main() {
-  const char* path = std::getenv("GUFO_GEMMA4_MODEL");
+  const char* path = std::getenv("GUFO_MEDGEMMA_MODEL");
   if (path == nullptr || *path == '\0') {
-    std::cout << "SKIP: GUFO_GEMMA4_MODEL is not set\n";
+    std::cout << "SKIP: GUFO_MEDGEMMA_MODEL is not set\n";
     return 77;
   }
-  return gemma4_test::Run([&] {
+  return medgemma_test::Run([&] {
     std::string error;
     g4::ModelOptions options;
     // A small prefill chunk keeps the ring short (window + 256 slots), so
@@ -404,11 +404,11 @@ int main() {
     // the restored session keeps the image when the prompt grows past it,
     // and evaluates from it again when the image changes, exactly as the
     // session it came from does.
-    if (const char* mmproj = std::getenv("GUFO_GEMMA4_MMPROJ");
+    if (const char* mmproj = std::getenv("GUFO_MEDGEMMA_MMPROJ");
         mmproj != nullptr && *mmproj != '\0') {
       g4::vision::Encoder encoder(mmproj, model->config().hidden_size);
       const auto prepare = [&](std::uint32_t seed) {
-        return gemma4_test::Prepare(
+        return medgemma_test::Prepare(
             *model, encoder, seed,
             "Which colour fills it? Answer with one word.", options.max_context,
             70);
@@ -441,7 +441,7 @@ int main() {
       const auto more = model->Tokenize(" Please answer briefly.");
       longer.insert(longer.end() - 1, more.begin(), more.end());
       const auto same = [&](const std::vector<g4::TokenId>& prompt,
-                            const gemma4_test::Prepared& images,
+                            const medgemma_test::Prepared& images,
                             const char* what) {
         Require(original.Sync(prompt, images.spans, images.embed(), &error) &&
                     restored.Sync(prompt, images.spans, images.embed(), &error),
@@ -558,7 +558,7 @@ int main() {
     std::cout << "continuation: " << n << "-token checkpoint, ring " << ring
               << ", 6 greedy tokens match after both restores\n";
 
-    const char* draft = std::getenv("GUFO_GEMMA4_MTP_MODEL");
+    const char* draft = std::getenv("GUFO_MEDGEMMA_MTP_MODEL");
     if (draft == nullptr || *draft == '\0')
       return;
     model.reset();

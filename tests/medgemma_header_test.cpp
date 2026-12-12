@@ -43,15 +43,15 @@
 #include <sys/mman.h>
 #endif
 
-namespace g4 = gufo::models::gemma4;
-using gemma4_test::Require;
+namespace g4 = gufo::models::medgemma;
+using medgemma_test::Require;
 using gufo::core::GgmlType;
 using gufo::json::Value;
 
 namespace {
 
 const std::string kFixtures =
-    std::string(GUFO_GEMMA4_FIXTURES) + "/medgemma-2-26b-a4b/";
+    std::string(GUFO_MEDGEMMA_FIXTURES) + "/medgemma-2-26b-a4b/";
 
 /// Google's canonical Gemma 4 chat template (2026-07-09), which ggml-org's
 /// conversion embeds; Gemma 4 26B-A4B-it ships the same bytes.
@@ -469,7 +469,7 @@ int main() {
     std::cout << "SKIP: " << reason << '\n';
     return 77;
   }
-  return gemma4_test::Run([] {
+  return medgemma_test::Run([] {
     // The control: the Gemma 4 file this engine is documented to run.
     CheckText({"reference/gemma-4-26B-A4B-it-UD-Q4_K_XL.json", GgmlType::kQ8_0,
                GgmlType::kQ4_K, GgmlType::kQ5_1, GgmlType::kQ8_0,

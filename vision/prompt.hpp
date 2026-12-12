@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_VISION_PROMPT_HPP_
-#define GUFO_MODELS_GEMMA4_VISION_PROMPT_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_VISION_PROMPT_HPP_
+#define GUFO_MODELS_MEDGEMMA_VISION_PROMPT_HPP_
 
 #include <array>
 #include <cstddef>
@@ -12,7 +12,7 @@
 #include "chat_template.hpp"
 #include "tokenizer.hpp"
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 
 inline constexpr std::uint32_t kPatchSize = 16;
 /// Average-pooling kernel over the patch grid; one soft token per 3x3.
@@ -95,6 +95,6 @@ struct Prompt {
                              std::uint32_t max_context,
                              std::uint32_t soft_tokens = kDefaultSoftTokens);
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision
 
-#endif  // GUFO_MODELS_GEMMA4_VISION_PROMPT_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_VISION_PROMPT_HPP_

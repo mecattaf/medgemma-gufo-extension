@@ -1,11 +1,11 @@
-#ifndef GUFO_MODELS_GEMMA4_VISION_WEIGHTS_HPP_
-#define GUFO_MODELS_GEMMA4_VISION_WEIGHTS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_VISION_WEIGHTS_HPP_
+#define GUFO_MODELS_MEDGEMMA_VISION_WEIGHTS_HPP_
 
 #include <array>
 #include <cstdint>
 #include <gufo/ext/gguf_reader.hpp>
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 
 inline constexpr std::uint32_t kHidden = 1152;
 inline constexpr std::uint32_t kHeads = 16;
@@ -53,6 +53,6 @@ struct Weights {
                                        std::uint32_t output_width);
 };
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision
 
-#endif  // GUFO_MODELS_GEMMA4_VISION_WEIGHTS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_VISION_WEIGHTS_HPP_

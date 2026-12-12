@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_TOOL_SYNTAX_HPP_
-#define GUFO_MODELS_GEMMA4_TOOL_SYNTAX_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_TOOL_SYNTAX_HPP_
+#define GUFO_MODELS_MEDGEMMA_TOOL_SYNTAX_HPP_
 
 #include <gufo/ext/json.hpp>
 #include <gufo/ext/sampling.hpp>
@@ -8,7 +8,7 @@
 #include <string_view>
 #include <utility>
 
-namespace gufo::models::gemma4 {
+namespace gufo::models::medgemma {
 
 struct ToolCall {
   std::string name;
@@ -48,6 +48,6 @@ struct PartialToolCall {
 /// channel does not end it.
 [[nodiscard]] const sampling::JsonConstraint::ToolSyntax& ToolGrammarSyntax();
 
-}  // namespace gufo::models::gemma4
+}  // namespace gufo::models::medgemma
 
-#endif  // GUFO_MODELS_GEMMA4_TOOL_SYNTAX_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_TOOL_SYNTAX_HPP_

@@ -1,5 +1,5 @@
-#ifndef GUFO_MODELS_GEMMA4_VISION_ENCODER_HPP_
-#define GUFO_MODELS_GEMMA4_VISION_ENCODER_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_VISION_ENCODER_HPP_
+#define GUFO_MODELS_MEDGEMMA_VISION_ENCODER_HPP_
 
 #include <cstdint>
 #include <filesystem>
@@ -10,7 +10,7 @@
 #include <string>
 #include <string_view>
 
-namespace gufo::models::gemma4::vision {
+namespace gufo::models::medgemma::vision {
 
 /// Gemma 4 vision tower and embedder on the GPU: BF16 weights and GEMM
 /// inputs, FP32 accumulation and residual stream. It follows
@@ -67,6 +67,6 @@ private:
   std::unique_ptr<Impl> impl_;
 };
 
-}  // namespace gufo::models::gemma4::vision
+}  // namespace gufo::models::medgemma::vision
 
-#endif  // GUFO_MODELS_GEMMA4_VISION_ENCODER_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_VISION_ENCODER_HPP_

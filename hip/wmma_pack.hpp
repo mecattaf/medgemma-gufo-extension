@@ -1,8 +1,8 @@
 // The activation pack of the WMMA verification projections (wmma_gemv.hpp),
 // shared by their PackKernel and by the kernels that produce an input and
 // pack it in place of a separate launch.
-#ifndef GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_PACK_HPP_
-#define GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_PACK_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_PACK_HPP_
+#define GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_PACK_HPP_
 
 #include <hip/hip_fp16.h>
 #include <hip/hip_runtime.h>
@@ -12,7 +12,7 @@
 
 #include "hip/wmma_gemv.hpp"
 
-namespace gufo::models::gemma4::rocm {
+namespace gufo::models::medgemma::rocm {
 
 /// Packs the 32 values at `src` as block b of row t of a width-k pack: the
 /// scale 2^e putting their maximum in [2^13, 2^14), x 2^e as binary16 hi +
@@ -82,6 +82,6 @@ __device__ inline void PackStaged(const float* stage, std::uint32_t blocks,
   }
 }
 
-}  // namespace gufo::models::gemma4::rocm
+}  // namespace gufo::models::medgemma::rocm
 
-#endif  // GUFO_MODELS_GEMMA4_KERNELS_ROCM_WMMA_PACK_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_KERNELS_ROCM_WMMA_PACK_HPP_

@@ -2,8 +2,8 @@
 // 1c75887b (gufo-org/gufo): the paths Gemma 4 dispatches for the formats its
 // loader accepts, in the gemma4 extension namespace.
 // Gemma 4 additions from the fork's feat/gemma (83b764b4) are applied.
-#ifndef GUFO_MODELS_GEMMA4_HIP_GGML_QUANT_OPS_HPP_
-#define GUFO_MODELS_GEMMA4_HIP_GGML_QUANT_OPS_HPP_
+#ifndef GUFO_MODELS_MEDGEMMA_HIP_GGML_QUANT_OPS_HPP_
+#define GUFO_MODELS_MEDGEMMA_HIP_GGML_QUANT_OPS_HPP_
 
 #include <cstddef>
 #include <cstdint>
@@ -15,7 +15,7 @@
 
 #include <cmath>
 
-namespace gufo::models::gemma4::ggml {
+namespace gufo::models::medgemma::ggml {
 
 // Shared quantized block layouts + quant row-dot helpers for the decode and
 // prefill GPU paths, matching the CPU oracles in ggml_dequant.cpp.
@@ -463,8 +463,8 @@ __device__ __forceinline__ float QuantWarpBlockDot(
   return sumf;
 }
 
-}  // namespace gufo::models::gemma4::ggml
+}  // namespace gufo::models::medgemma::ggml
 
 #endif  // defined(ENGINE_ENABLE_HIP)
 
-#endif  // GUFO_MODELS_GEMMA4_HIP_GGML_QUANT_OPS_HPP_
+#endif  // GUFO_MODELS_MEDGEMMA_HIP_GGML_QUANT_OPS_HPP_
