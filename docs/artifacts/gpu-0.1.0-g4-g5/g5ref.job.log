@@ -1,0 +1,3 @@
+job med2-g5-ref2 start 2026-12-13T06:44:36Z lane=cpu payload=<kit>/payloads/med2-g5-ref2.sh max=3600 need=4GiB wait=3600s
+waiting: both cpu slots busy (06:44:36Z)
+admitted: slot=cpu need=4GiB running cpu jobs=8GiB device share=28GiB at 06:50:57Z

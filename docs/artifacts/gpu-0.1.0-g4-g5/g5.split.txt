@@ -1,0 +1,6 @@
+G5 rows by origin (positions of the GPU logits file: 1115..1162; R1 logits cover all 1163 positions)
+prefill rows (1115..1130, the text after the image, computed in the one 1131-row prefill forward): 16 rows, mean KL 1.3488e-01, max 7.7781e-01
+decode rows (1131..1162, one token per forward): 32 rows, mean KL 1.2139e-04, max 1.7519e-03
+all 48 rows: mean KL 4.504109e-02
+largest rows (KL, position): (0.0720, 1124) (0.0821, 1125) (0.2914, 1121) (0.4088, 1123) (0.5113, 1122) (0.7778, 1115)
+R1 argmax at positions 1130..1161 equals the 32 tokens the GPU generated greedily: 32 / 32

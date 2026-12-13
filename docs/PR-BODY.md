@@ -77,20 +77,28 @@ Until filled, every Q8_0 device result is `not run`.
   1120 soft tokens) complete with finish `stop`; 52.53 GiB peak GPU-visible memory, 1.45 GiB
   server RSS, about 28 tokens/s decode and 0.14 s / 1.60 s time to first token (text / image),
   one measurement under CPU load. The engine's four GPU kernel tests pass.
-- **G4 fails on one prompt (BF16, 0.1.0); the limit is not loosened.** One-call prefill against
-  R1: 1.9e-05 and 7.4e-05 on two prompts (limit 1e-3), **1.06e-02 on `e1-chads`**. The excess sits
-  on two adjacent rows (KL 0.060 and 0.285; mean of the other 31 rows 1.7e-04), with the top-1
-  token equal to R1's on every row; decode of the same tokens matches at 3.6e-07. The per-layer
-  cause is not measured; a routing near-tie is assumed, not shown. State for 0.2.0: <!-- Q-G4 on
-  e1-chads for Q8_0, and whether rows 23 and 24 show the same pattern -->
-- **A fix to the vendored engine (0.1.0).** The BF16 file keeps its tied vocabulary head in BF16
-  on the device; the batched and prefill GEMMs skip BF16, so logits of any multi-row forward were
-  left unwritten. Rows now take the one-row BF16 GEMV each (`VENDORED.md` section 9). This path is
-  taken only for BF16 weights, not for Q8_0.
-- **Not run.** For both releases: the `gufo prompt` route, transformers reference R2, E4 task
-  agreement, MTP, multi-image, volumes, `e1-long`, the other ten E3 smoke requests, clinical
-  accuracy. For 0.2.0 additionally: Q4_K_M and Q6_K, the Q8_0 sidecar, and every Q8_0 device
-  result not filled in above. For 0.1.0: G5 image parity, repeated speed medians on an idle host.
+- **G4 fails on one prompt (BF16, 0.1.0); the limit is not loosened.** One-call prefill against R1: 1.9e-05
+  and 7.4e-05 on two prompts (limit 1e-3), **1.06e-02 on `e1-chads`**. The excess sits on two
+  adjacent rows (KL 0.060 and 0.285; mean of the other 31 rows 1.7e-04), with the top-1 token equal
+  to R1's on every row; decode of the same tokens matches at 3.6e-07. Prefill above 16 rows uses
+  the engine's binary16-activation GEMMs, decode the FP32-activation projections. Measured after
+  the tag (`docs/QUALITY.md`, "G4 on e1-chads"): that noise tips a router near-tie in layer 2 for
+  row 23 (experts 66 and 85, margin 1.9e-4), and row 24 follows; a CPU replay of every device layer
+  from its own input reproduces the device output, so it is not a code defect. State for 0.2.0:
+  <!-- Q-G4 on e1-chads for Q8_0, and whether rows 23 and 24 show the same pattern -->
+- **A fix to the vendored engine (0.1.0).** The BF16 file keeps its tied vocabulary head in BF16 on the
+  device; the batched and prefill GEMMs skip BF16, so logits of any multi-row forward were left
+  unwritten (single-session decode was unaffected). Rows now take the one-row BF16 GEMV each
+  (`VENDORED.md` section 9). Found and fixed on the device; all numbers above are from the fixed
+  build. This path is taken only for BF16 weights, not for Q8_0.
+- **Measured after the tag** (same build, `docs/QUALITY.md`): G5 at 1120 on the sample chest X-ray,
+  reported as the first BF16 run and frozen as the limit: mean KL 4.504e-02 over 48 rows, top-1
+  47/48 (the 16 prompt rows of the one-call prefill 1.35e-01, the 32 decoded rows 1.2e-04); the
+  `gufo prompt` route completes.
+- **Not run.** For both releases: two of the five E1 prompts and the 1542-token conversation, the
+  other ten E3 smoke requests, transformers reference R2, E4 task agreement, MTP, multi-image,
+  volumes, clinical accuracy. For 0.2.0 additionally: Q4_K_M and Q6_K, the Q8_0 sidecar, and every
+  Q8_0 device result not filled in above. For 0.1.0: repeated speed medians on an idle host.
 - **Host change.** None needed.
 
 This PR requests the registry's normal exact-source review; no reviewed-listing status is claimed.

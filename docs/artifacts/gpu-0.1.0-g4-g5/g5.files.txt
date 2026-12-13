@@ -1,0 +1,15 @@
+.:
+total 19720
+-rw-r--r-- 1 user group  7672320 Dec 13 03:57 cxr.rgb
+drwxr-xr-x 2 user group     4096 Dec 13 07:05 gen
+-rw-r--r-- 1 user group        0 Dec 13 03:57 prepare.err
+-rw-r--r-- 1 user group       10 Dec 13 03:57 prepare.txt
+-rw-r--r-- 1 user group        0 Dec 13 03:57 ref-encoder.log
+-rw-r--r-- 1 user group 12503056 Dec 13 04:11 ref.g4ve
+-rw-r--r-- 1 user group     1128 Dec 13 04:11 time-ref-encoder.txt
+
+./gen:
+total 56660
+-rw-r--r-- 1 user group 50331856 Dec 13 07:05 gufo.g4lg
+-rw-r--r-- 1 user group  7672320 Dec 13 07:05 image0.rgb
+-rw-r--r-- 1 user group     4652 Dec 13 07:05 tokens.i32

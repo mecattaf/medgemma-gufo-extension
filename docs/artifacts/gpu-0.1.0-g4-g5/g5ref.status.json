@@ -1,0 +1,10 @@
+{
+ "step": "med2-g5-ref2",
+ "rc": 0,
+ "started": "2026-12-13T06:44:36Z",
+ "ended": "2026-12-13T07:02:50Z",
+ "peak_gtt": 17235968,
+ "min_avail_kib": 117243188,
+ "contention": false,
+ "note": "payload finished"
+}

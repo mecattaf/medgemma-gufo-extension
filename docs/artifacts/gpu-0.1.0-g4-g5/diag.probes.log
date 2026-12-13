@@ -1,0 +1,7 @@
+load 808.19 s
+<run>/r1/e1-chads.i32 chunk 0: 33 tokens in 2.66955 s
+<run>/r1/e1-chads.i32 chunk 0: 33 tokens in 0.596012 s
+<run>/r1/e1-chads.i32 chunk 16: 33 tokens in 0.819867 s
+<run>/r1/e1-chads.i32 chunk 8: 33 tokens in 0.731116 s
+<run>/r1/e1-mi-types.i32 chunk 16: 33 tokens in 0.724802 s
+PASS

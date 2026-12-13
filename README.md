@@ -74,9 +74,9 @@ gufo prompt --model <dir> -c 131072 --temperature 0 -n 128 -p "Describe pneumoni
 gufo serve llm --model <dir> --context 131072
 ```
 
-Only the `gufo serve llm` route was run on the device, on the BF16 form, in 0.1.0 (see
-[docs/QUALITY.md](docs/QUALITY.md)); `gufo prompt` uses the same runner but has not been run.
-The Q8_0 form has no device result in this file.
+Both routes were run on the device with the BF16 form: `gufo serve llm` with a text and an image
+request, and `gufo prompt` with one text prompt. The Q8_0 form was run through `gufo serve llm`
+with a text and an image request (see [docs/QUALITY.md](docs/QUALITY.md)).
 
 The server speaks the OpenAI chat completion API. A text request:
 
@@ -118,6 +118,11 @@ sidecar would.
   are rewritten to binary16 at upload and the embedding stays BF16 (the check of that rewrite is
   in the model card). Q8_0 blocks are uploaded as stored.
 - The Q8_0 form is served with the BF16 vision sidecar; the Q8_0 sidecar is not supported.
+- A forward of more than 16 rows (prompt prefill) feeds the projections binary16 activations;
+  decode keeps FP32 activations. In this mixture-of-experts model that difference can tip a
+  router near-tie, so a prompt prefilled in one forward may route a few tokens through other
+  experts than an FP32 reference does. G4 fails on one of three prompts for that reason; the
+  measurement is in [docs/QUALITY.md](docs/QUALITY.md#g4-on-e1-chads).
 - Volumes as 70-token slices, multi-image prompts and audio are not supported or not tested.
 
 ## Relation to the gemma4 extension

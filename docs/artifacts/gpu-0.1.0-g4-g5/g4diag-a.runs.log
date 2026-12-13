@@ -1,0 +1,4 @@
+== r1fp32 start 05:57:47
+== r1fp32 rc=0 end 05:57:54 33 tokens in 7.36406 s
+== r1half start 05:57:54
+== r1half rc=0 end 05:58:03 33 tokens in 8.50045 s (binary16 projection inputs)
