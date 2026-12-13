@@ -44,11 +44,11 @@ Reference R1-Q8: the extension's scalar CPU reference over the same Q8_0 file. B
 | Q-S1 decode tokens/s, median of three, idle host (limit 36.0) | **48.5** (pass) | 28.1 (one run, CPU load) | `medq8-gpu-2-speed-20261213T072421Z` |
 | Q-G9 GPU-visible memory after load / peak, context 131,072 | 29.88 / 30.46 GiB | 51.96 / 52.53 GiB | `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
 | Q-G9 time to first token text / image, image prefill | 0.074 s / 1.48 s, 814 tokens/s | 0.14 s / 1.60 s, 746 tokens/s | `medq8-gpu-2-speed-20261213T072421Z` |
-| Q-G5 image parity at 1120 vs R1-Q8 (limit 4.505e-02, frozen from BF16) | G5_PR | 4.504e-02 (reported, frozen) | G5_PR_OUT |
+| Q-G5 image parity at 1120 vs R1-Q8 (limit 4.505e-02, frozen from BF16) | **2.10e-02** (pass); top-1 47/48; decoded rows 1.2e-04 | 4.504e-02 (reported, frozen) | `medq8-gpu-3-image-parity-20261213T072510Z`, `medq8-g5-reference-20261213T073311Z` |
 | Kernel tripwires | 4 of 4 pass | 4 of 4 | `medq8-gpu-1-serve-parity-20261213T071100Z/ops` |
 | Q-X1 R1-Q8 vs R1-BF16 (information) | mean KL 3.98e-02, 3.33e-02, 1.36e-01 | n/a | `medq8-r1-e1-20261213T062641Z` |
 | Q-X2 llama.cpp CPU vs R1-Q8 (information) | mean KL 6.93e-02, 3.46e-02, 9.21e-02 | n/a | `medq8-llama-e1-20261213T065059Z` |
-| Install by URL from the tagged commit into an empty store, one text request | URL_PR | pass | URL_PR_OUT |
+| Install by URL from the tagged commit into an empty store, one text request | filled in the registry PR (run after tagging) | pass | registry PR |
 
 ## Disclosures
 

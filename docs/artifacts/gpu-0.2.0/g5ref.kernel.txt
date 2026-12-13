@@ -1,0 +1,2 @@
+Dec 13 08:34:49 <host> kernel: privacy_filter_[2218703]: segfault at 0 ip 000055555561b579 sp 00007fffffff42a0 error 4 in privacy_filter_probe[c7579,5555555e6000+48e000] likely on CPU 20 (core 4, socket 0)
+Dec 13 08:35:05 <host> kernel: privacy_filter_[2220078]: segfault at 0 ip 000055555561b579 sp 00007fffffff4280 error 4 in privacy_filter_probe[c7579,5555555e6000+48e000] likely on CPU 18 (core 2, socket 0)

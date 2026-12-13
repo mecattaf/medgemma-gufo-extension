@@ -1,0 +1,10 @@
+{
+ "step": "medq8-g5-reference",
+ "rc": 0,
+ "started": "2026-12-13T07:33:11Z",
+ "ended": "2026-12-13T07:39:16Z",
+ "peak_gtt": 15780048896,
+ "min_avail_kib": 102895752,
+ "contention": false,
+ "note": "payload finished"
+}

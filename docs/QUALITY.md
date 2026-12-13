@@ -224,7 +224,12 @@ Output directories (one per GPU-kit job):
   0.1.0's.
 - `medq8-g3diag-20261213T071610Z` (CPU): the routing analysis of the Q-G3 and Q-G4 misses (below).
 - `medq8-llama-e1-20261213T065059Z` (CPU): Q-X2.
-- G5_DIRS
+- `medq8-g5-encoder-20261213T071111Z` (CPU): the scalar reference vision encoder's rows for the
+  sample chest X-ray at 1120 (the BF16 sidecar, as for BF16).
+- `medq8-gpu-3-image-parity-20261213T072510Z`: Q-G5, GPU part (HIP encoder, image prompt, greedy
+  generation and teacher-forced logits).
+- `medq8-g5-reference-20261213T073311Z` (CPU): Q-G5, R1-Q8 over the 1163 tokens of the GPU image
+  prompt with the reference encoder's rows, and the comparison.
 
 ## Gates, 0.2.0
 
@@ -236,7 +241,7 @@ Output directories (one per GPU-kit job):
 | Q-IMG | one image request through `gufo serve llm` (CC0 chest X-ray at 1120), after one text request | none | both HTTP 200 with finish `stop`; image prompt 1131 tokens as on BF16; the answer describes a chest X-ray; no raw control strings | pass | **pass**: `s01-chat` HTTP 200, `stop`, 26 prompt and 27 generated tokens; `s09-image-1120` HTTP 200, `stop`, 1131 prompt and 104 generated tokens, "This is a posterior-anterior (PA) chest X-ray. ..."; no raw control strings; served id `medgemma-2-26B-A4B-it-Q8_0` | `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
 | Q-S1 | decode tokens/s after the first token, 0.1.0's text speed request, median of three, host idle | none | **>= 36.0 tokens/s** (1.28 x 28.1); expected 44 to 46 | 28.1 (one run, under CPU load) | **pass: 48.5** (runs 44.1, 48.5, 48.6; server-reported 44.9, 49.4, 49.5) | `medq8-gpu-2-speed-20261213T072421Z/serve` |
 | Q-G9 | prefill tokens/s (image prompt), time to first token text and image, GPU-visible memory after load and peak, server VmHWM, load to ready | none | reported beside BF16 | see the table below | see the table below | `medq8-gpu-2-speed-20261213T072421Z`, `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
-| Q-G5 | image parity at 1120 against R1-Q8 fed the reference encoder's rows | R1-Q8 + `vision::Reference` | mean KL <= 4.505e-02 (the BF16 value, frozen) | 4.504e-02 (reported, then frozen) | G5_RESULT | G5_OUT |
+| Q-G5 | image parity at 1120 against R1-Q8 fed the reference encoder's rows | R1-Q8 + `vision::Reference` | mean KL <= 4.505e-02 (the BF16 value, frozen) | 4.504e-02 (reported, then frozen) | **pass: 2.100e-02** over the 48 stored rows, max 0.522, top-1 47/48; prompt rows after the image (one-call prefill) 6.276e-02, decoded rows 1.207e-04; R1-Q8's argmax equals all 32 generated tokens. Encoder: worst-row cosine 0.999806, relative RMS 2.617e-03 (the same sidecar and image as BF16, same figures). See "Q-G5" below | `medq8-gpu-3-image-parity-20261213T072510Z`, `medq8-g5-reference-20261213T073311Z` |
 | Q-X1 | R1-Q8 against R1-BF16 on the same tokens (what quantization costs) | none | reported; plausibility band: ggml-org's published 0.0748 | n/a | information: mean KL(BF16 \|\| Q8_0) 3.984e-02, 3.334e-02, 1.364e-01; greedy ids equal 19/22, 32/33, 29/33 | `medq8-r1-e1-20261213T062641Z` and 0.1.0's R1 |
 | Q-X2 | llama.cpp CPU teacher-forced logits on the same file and tokens against R1-Q8 | none | reported, no limit | n/a | information: mean KL 6.93e-02, 3.46e-02, 9.21e-02; top-1 18/22, 31/33, 30/33 | `medq8-llama-e1-20261213T065059Z` |
 | Kernels | the engine's four GPU kernel tripwire tests | none | pass | 4 of 4 | **4 of 4 pass** | `medq8-gpu-1-serve-parity-20261213T071100Z/ops` |
@@ -277,6 +282,26 @@ margin 1.9e-04 tipped by the binary16 activations of the prefill GEMMs; decode p
 3.6e-07). The Q8_0 file has its own router margins, and its smallest one on `e1-chads` (2.1e-05)
 is about ten times narrower, so it is tipped by the decode path's FP32 rounding differences as
 well. The per-row pattern is not the same as BF16's (rows 24, 18, 21 here; 23 and 24 there).
+
+### Q-G5 on the sample chest X-ray
+
+Same method and image as the BF16 G5 above (`artifacts/gpu-0.2.0/g5ref.g5-compare.json`,
+`g5ref.g5-split.txt`, `g5.g5.log`): the HIP encoder's rows match the scalar reference encoder's
+(worst-row cosine 0.999806, relative RMS 2.617e-03, as for BF16, since the sidecar is the same
+file); the GPU prefilled the 1131-token image prompt in 460.6 ms and generated 32 tokens greedily
+("This is a posterior-anterior (PA) chest X-ray. ..."); R1-Q8, fed the reference encoder's rows at
+the image positions, ran the 1163 tokens in 362 s.
+
+| Rows | How computed | Q8_0 mean KL (max) | BF16 mean KL (max) |
+| --- | --- | --- | --- |
+| all 48 stored rows (positions 1115 to 1162) | | **2.100e-02** (0.522) | 4.504e-02 (0.778) |
+| 16 prompt rows after the image | the one 1131-row binary16-activation prefill | 6.276e-02 (0.522) | 1.349e-01 (0.778) |
+| 32 decoded rows | one row per forward | 1.207e-04 (1.13e-03) | 1.21e-04 (1.75e-03) |
+
+The limit is the frozen BF16 value 4.505e-02; Q8_0 passes it. Top-1 differs on one prompt row
+(position 1125: R1-Q8 token 1 by a margin of 2.69, the GPU token 107), as BF16 differed on one
+(position 1122). As for BF16, the excess sits in the prefill rows; its per-layer cause was not
+measured.
 
 ## Memory and speed, 0.2.0
 

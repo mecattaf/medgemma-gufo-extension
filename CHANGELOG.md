@@ -20,7 +20,8 @@ Adds the Q8_0 form of MedGemma 2 26B-A4B-it beside BF16. BF16 is unchanged.
   host; BF16 28.1) in 30.46 GiB of GPU-visible memory at peak (BF16 52.53); a text and an image
   request through `gufo serve llm` complete. Parity against the CPU reference on the Q8_0 file
   passes on two of three prompts in decode and in prefill and fails on `e1-chads` in both (a
-  router near-tie, measured; limits unchanged).
+  router near-tie, measured; limits unchanged). Image parity on the sample chest X-ray passes
+  (mean KL 2.1e-02 against the limit 4.505e-02 frozen from BF16).
 
 ## 0.1.0
 

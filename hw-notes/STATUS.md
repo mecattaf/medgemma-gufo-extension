@@ -16,7 +16,7 @@ Sources, tests and manifest are identical between 6d170ed and the q8 head (only 
 | Q-S1 idle speed | measured | 48.49 tok/s median (44.05, 48.49, 48.59): PASS (>= 36.0); probe 47.15 | medq8-gpu-2-speed-20261213T072421Z |
 | Q-G9 memory | measured | GTT after load 29.88 GiB, peak 30.46 GiB, VmHWM 1.46 GiB | gpu-1 serve |
 | Q-G5 encoder reference rows | cpu-tested | ref.g4ve written (12:51 wall, 3.2 GB RSS) | medq8-g5-encoder-20261213T071111Z |
-| Q-G5 GPU + reference | see QUALITY | | medq8-gpu-3-image-parity-*, medq8-g5-reference-* |
+| Q-G5 GPU + reference | measured | 2.100e-02 over 48 rows (limit 4.505e-02): PASS; prefill rows 6.276e-02, decode rows 1.207e-04; top-1 47/48 | medq8-gpu-3-image-parity-20261213T072510Z, medq8-g5-reference-20261213T073311Z; split $W/medgemma-q8.gpu/diag/g5-split.txt |
 
 Payloads added: `medq8-g3diag.sh` (CPU lane, runs the follow-up's g4diag binary copied to `$W/medgemma-q8.gpu/diag/`,
 sha256 3e44c6c9..., source sha256 equal to docs/artifacts/gpu-0.1.0-g4-g5/tools/g4diag.cpp) and `medq8-g3analyze.py`.
