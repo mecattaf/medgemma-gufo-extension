@@ -1,0 +1,92 @@
+{
+ "schema": "gemma4.medgemma-eval-prompt-renders.v1",
+ "source": "google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e chat_template.jinja",
+ "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+ "renderer": "jinja2 3.1.6 sandboxed, trim_blocks, lstrip_blocks",
+ "cases": {
+  "e1-genoa": {
+   "rendered_sha256": "df0df8c80f769f0757c262cad600a070c1284e9ef70d47d0f3489011a9013b09",
+   "rendered_bytes": 110
+  },
+  "e1-long": {
+   "rendered_sha256": "5c4d4d0104fcc2b3435d62148aefecd7d9821642c96af7907ac40b548a2e31bd",
+   "rendered_bytes": 7539
+  },
+  "e1-mi-types": {
+   "rendered_sha256": "f21b782bce6907afd5fe660f42cb63406a96ae01fa5f42be5c05054ce6724708",
+   "rendered_bytes": 165
+  },
+  "e1-chads": {
+   "rendered_sha256": "10c06197129b3af971b456ff0aa74459348f4ebad51962bfc1ad15e1dd60644f",
+   "rendered_bytes": 141
+  },
+  "e1-anion-gap": {
+   "rendered_sha256": "040ebccfef7c6258a3c1f71f6eaed18c43d8a55de25c2f831beeaead8b41eb16",
+   "rendered_bytes": 162
+  },
+  "e1-pubmed-style": {
+   "rendered_sha256": "991c71a78cbfd5d84e39267ad5c5e60d3fc2aef7b5eb8320a53312d0c06e76a7",
+   "rendered_bytes": 214
+  },
+  "e2-cxr-1120": {
+   "rendered_sha256": "0f829802588b994b4a1e3e0d6b379ed795deb36fcf2b2cadf6eb692ba6efdca4",
+   "rendered_bytes": 95
+  },
+  "e2-cxr-280": {
+   "rendered_sha256": "0f829802588b994b4a1e3e0d6b379ed795deb36fcf2b2cadf6eb692ba6efdca4",
+   "rendered_bytes": 95
+  },
+  "e2-cxr-70x3": {
+   "rendered_sha256": "33d1dbf4063388a82eadc5ed4eda2972444c8e6ea029d5a928155d84483df2f8",
+   "rendered_bytes": 169
+  },
+  "s01-chat": {
+   "rendered_sha256": "cc3831a5cb4419bd504076aab3401b3f53e6c183c4ac325adbdcae53cce9c1ea",
+   "rendered_bytes": 116
+  },
+  "s02-chat-system": {
+   "rendered_sha256": "90c3982587474b4de437ad66bddf584f38c020ee87d11128681594ae55960bfe",
+   "rendered_bytes": 197
+  },
+  "s03-thinking": {
+   "rendered_sha256": "0d0338485c6b7544679595f675d59525b66319feb742ef1fed81408c22c77a18",
+   "rendered_bytes": 142
+  },
+  "s04-thinking-budget": {
+   "rendered_sha256": "08aa42e75112ef48abd38fe28017cbf2c3376a84501bf95aba04e13eff5ff31e",
+   "rendered_bytes": 93
+  },
+  "s05-tool-fhir": {
+   "rendered_sha256": "cef3263192bcf49a9436fc3c5b93d144e577ec61353dcb3a823ddd3e63334f89",
+   "rendered_bytes": 468
+  },
+  "s06-tool-result": {
+   "rendered_sha256": "3f85ea641621dea93b9edb3426897353884949b360cd24b70aaae8313292e945",
+   "rendered_bytes": 772
+  },
+  "s07-json": {
+   "rendered_sha256": "247cbab6d532f93ec4783909740dd740ebf0cd614ac125c30c8ef224844ab971",
+   "rendered_bytes": 160
+  },
+  "s08-multiturn": {
+   "rendered_sha256": "1c884d2c367b865300a1a3c2b58ac593736f4ba68dc4b465b930586dbc777ec6",
+   "rendered_bytes": 93
+  },
+  "s09-image-1120": {
+   "rendered_sha256": "0f829802588b994b4a1e3e0d6b379ed795deb36fcf2b2cadf6eb692ba6efdca4",
+   "rendered_bytes": 95
+  },
+  "s10-image-70": {
+   "rendered_sha256": "53520d621968d80fe349ad4f05b2b8528503f01b96748f4f50d4ab177b630ab4",
+   "rendered_bytes": 102
+  },
+  "s11-stop": {
+   "rendered_sha256": "c4a615ed1ac19993da1a407ed3f9633264c59d6287c06906a04c2f2bcc37e4ef",
+   "rendered_bytes": 97
+  },
+  "s12-long-output": {
+   "rendered_sha256": "6a82bb6bd03b59280bc230355d2274200b9df16b2b08a7f43b9ff6a508cfb1f9",
+   "rendered_bytes": 141
+  }
+ }
+}

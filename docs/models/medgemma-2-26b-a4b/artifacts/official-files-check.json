@@ -1,0 +1,631 @@
+{
+ "schema": "gemma4.medgemma-official-check.v1",
+ "run": {
+  "date": "2026-12-10",
+  "host": "x86-64 CPU host, no GPU; Python 3.13, tokenizers 0.23.2",
+  "tool": "tools/medgemma_official_check.py",
+  "official": "google/medgemma-2-26B-A4B-it@7b3cfd24a9016d61812993108993b225c840f38e (gated; read locally, not committed)",
+  "gguf": "ggml-org/medgemma-2-26B-A4B-it-GGUF@81e8c820099d82ce84cdc907dcc9618f9749e976 medgemma-2-26B-A4B-it-BF16.gguf, mmproj-medgemma-2-26B-A4B-it-BF16.gguf"
+ },
+ "official_files_sha256": {
+  "config.json": "fc19d1cc21f109712e35840e80e824030070fba24e74756d375ae218a65ed7e8",
+  "generation_config.json": "098fa7dccb5c1cc397998b9ec6110e6ecf4863301b9d9ed3de46cdd5578a1ff8",
+  "processor_config.json": "8abe3a25412c8cc353b1eec6b333423f0e1d6f114b709dfe9981d81bcab1fefb",
+  "tokenizer_config.json": "e1362ea24e613159d88c857b109c03d0f4e9e5134d3f6dbdc46a2a45caa8becf",
+  "tokenizer.json": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+ },
+ "config": {
+  "checks": 44,
+  "equal": 44,
+  "rows": [
+   {
+    "check": "num_hidden_layers / block_count",
+    "official": 30,
+    "gguf": 30,
+    "equal": true
+   },
+   {
+    "check": "hidden_size / embedding_length",
+    "official": 2816,
+    "gguf": 2816,
+    "equal": true
+   },
+   {
+    "check": "intermediate_size / feed_forward_length",
+    "official": 2112,
+    "gguf": 2112,
+    "equal": true
+   },
+   {
+    "check": "num_attention_heads / attention.head_count",
+    "official": 16,
+    "gguf": 16,
+    "equal": true
+   },
+   {
+    "check": "KV heads per layer (num_key_value_heads, num_global_key_value_heads, layer_types) / attention.head_count_kv",
+    "official": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2
+    ],
+    "gguf": [
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2,
+     8,
+     8,
+     8,
+     8,
+     8,
+     2
+    ],
+    "equal": true
+   },
+   {
+    "check": "global_head_dim / attention.key_length",
+    "official": 512,
+    "gguf": 512,
+    "equal": true
+   },
+   {
+    "check": "global_head_dim / attention.value_length",
+    "official": 512,
+    "gguf": 512,
+    "equal": true
+   },
+   {
+    "check": "head_dim / attention.key_length_swa",
+    "official": 256,
+    "gguf": 256,
+    "equal": true
+   },
+   {
+    "check": "head_dim / attention.value_length_swa",
+    "official": 256,
+    "gguf": 256,
+    "equal": true
+   },
+   {
+    "check": "per_layer_config of full-attention layers agrees with global_head_dim and num_global_key_value_heads",
+    "official": [
+     [
+      512,
+      2
+     ]
+    ],
+    "gguf": [
+     [
+      512,
+      2
+     ]
+    ],
+    "equal": true
+   },
+   {
+    "check": "layer_types / attention.sliding_window_pattern",
+    "official": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "gguf": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false,
+     true,
+     true,
+     true,
+     true,
+     true,
+     false
+    ],
+    "equal": true
+   },
+   {
+    "check": "sliding_window / attention.sliding_window",
+    "official": 1024,
+    "gguf": 1024,
+    "equal": true
+   },
+   {
+    "check": "num_experts / expert_count",
+    "official": 128,
+    "gguf": 128,
+    "equal": true
+   },
+   {
+    "check": "top_k_experts / expert_used_count",
+    "official": 8,
+    "gguf": 8,
+    "equal": true
+   },
+   {
+    "check": "moe_intermediate_size / expert_feed_forward_length",
+    "official": 704,
+    "gguf": 704,
+    "equal": true
+   },
+   {
+    "check": "vocab_size / tokenizer.ggml.tokens count",
+    "official": 262144,
+    "gguf": 262144,
+    "equal": true
+   },
+   {
+    "check": "vocab_size / token_embd rows",
+    "official": 262144,
+    "gguf": 262144,
+    "equal": true
+   },
+   {
+    "check": "tie_word_embeddings / no output.weight",
+    "official": true,
+    "gguf": true,
+    "equal": true
+   },
+   {
+    "check": "attention_k_eq_v / no attn_v on full-attention layers",
+    "official": true,
+    "gguf": true,
+    "equal": true
+   },
+   {
+    "check": "rms_norm_eps (as f32) / attention.layer_norm_rms_epsilon",
+    "official": 9.999999974752427e-07,
+    "gguf": 9.999999974752427e-07,
+    "equal": true
+   },
+   {
+    "check": "final_logit_softcapping / final_logit_softcapping",
+    "official": 30.0,
+    "gguf": 30.0,
+    "equal": true
+   },
+   {
+    "check": "rope full_attention rope_theta / rope.freq_base",
+    "official": 1000000.0,
+    "gguf": 1000000.0,
+    "equal": true
+   },
+   {
+    "check": "rope sliding_attention rope_theta / rope.freq_base_swa",
+    "official": 10000.0,
+    "gguf": 10000.0,
+    "equal": true
+   },
+   {
+    "check": "global_head_dim / rope.dimension_count (converter: full head, proportional rope in rope_freqs)",
+    "official": 512,
+    "gguf": 512,
+    "equal": true
+   },
+   {
+    "check": "head_dim x sliding partial_rotary_factor (default 1.0) / rope.dimension_count_swa",
+    "official": 256,
+    "gguf": 256,
+    "equal": true
+   },
+   {
+    "check": "max_position_embeddings / context_length",
+    "official": 262144,
+    "gguf": 262144,
+    "equal": true
+   },
+   {
+    "check": "num_kv_shared_layers / attention.shared_kv_layers",
+    "official": 0,
+    "gguf": 0,
+    "equal": true
+   },
+   {
+    "check": "hidden_size_per_layer_input / embedding_length_per_layer_input",
+    "official": 0,
+    "gguf": 0,
+    "equal": true
+   },
+   {
+    "check": "bos_token_id / tokenizer.ggml.bos_token_id",
+    "official": 2,
+    "gguf": 2,
+    "equal": true
+   },
+   {
+    "check": "text eos_token_id / tokenizer.ggml.eos_token_id",
+    "official": 1,
+    "gguf": 1,
+    "equal": true
+   },
+   {
+    "check": "pad_token_id / tokenizer.ggml.padding_token_id",
+    "official": 0,
+    "gguf": 0,
+    "equal": true
+   },
+   {
+    "check": "generation top_k / general.sampling.top_k",
+    "official": 64,
+    "gguf": 64,
+    "equal": true
+   },
+   {
+    "check": "generation top_p (as f32) / general.sampling.top_p",
+    "official": 0.949999988079071,
+    "gguf": 0.949999988079071,
+    "equal": true
+   },
+   {
+    "check": "generation temperature / general.sampling.temp",
+    "official": 1.0,
+    "gguf": 1.0,
+    "equal": true
+   },
+   {
+    "check": "vision hidden_size / clip.vision.embedding_length",
+    "official": 1152,
+    "gguf": 1152,
+    "equal": true
+   },
+   {
+    "check": "vision intermediate_size / clip.vision.feed_forward_length",
+    "official": 4304,
+    "gguf": 4304,
+    "equal": true
+   },
+   {
+    "check": "vision num_hidden_layers / clip.vision.block_count",
+    "official": 27,
+    "gguf": 27,
+    "equal": true
+   },
+   {
+    "check": "vision num_attention_heads / clip.vision.attention.head_count",
+    "official": 16,
+    "gguf": 16,
+    "equal": true
+   },
+   {
+    "check": "vision patch_size / clip.vision.patch_size",
+    "official": 16,
+    "gguf": 16,
+    "equal": true
+   },
+   {
+    "check": "vision rms_norm_eps (as f32) / clip.vision.attention.layer_norm_epsilon",
+    "official": 9.999999974752427e-07,
+    "gguf": 9.999999974752427e-07,
+    "equal": true
+   },
+   {
+    "check": "text hidden_size / clip.vision.projection_dim",
+    "official": 2816,
+    "gguf": 2816,
+    "equal": true
+   },
+   {
+    "check": "processor image_mean / clip.vision.image_mean",
+    "official": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gguf": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "equal": true
+   },
+   {
+    "check": "processor image_std / clip.vision.image_std",
+    "official": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "gguf": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "equal": true
+   },
+   {
+    "check": "vision hidden_activation gelu_pytorch_tanh / clip.use_gelu",
+    "official": true,
+    "gguf": true,
+    "equal": true
+   }
+  ]
+ },
+ "generation_eos_ids": {
+  "1": "<eos>",
+  "106": "<turn|>",
+  "50": "<|tool_response>"
+ },
+ "tokenizer": {
+  "tokenizer_model": "BPE",
+  "official_entries": 262144,
+  "gguf_tokens": 262144,
+  "tokens_equal": true,
+  "token_differences": 0,
+  "first_token_differences": [],
+  "official_merges": 514906,
+  "gguf_merges": 514906,
+  "merges_equal": true,
+  "merge_differences": 0,
+  "gguf_token_types": {
+   "control": 17,
+   "normal": 261864,
+   "user_defined": 7,
+   "byte": 256
+  },
+  "special_added_tokens": 24,
+  "special_added_tokens_typed_in_gguf": {
+   "control": 17,
+   "user_defined": 7
+  },
+  "special_ids": {
+   "bos": {
+    "id": 2,
+    "official_token": "<bos>",
+    "gguf_token": "<bos>"
+   },
+   "eos": {
+    "id": 1,
+    "official_token": "<eos>",
+    "gguf_token": "<eos>"
+   },
+   "unknown": {
+    "id": 3,
+    "official_token": "<unk>",
+    "gguf_token": "<unk>"
+   },
+   "padding": {
+    "id": 0,
+    "official_token": "<pad>",
+    "gguf_token": "<pad>"
+   },
+   "mask": {
+    "id": 4,
+    "official_token": "<mask>",
+    "gguf_token": "<mask>"
+   }
+  },
+  "unk_token": "<unk>",
+  "byte_fallback": true
+ },
+ "tokenizer_goldens": {
+  "run": true,
+  "tokenizers": "0.23.2",
+  "goldens_tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "equal": 19,
+  "differs": 0,
+  "not_applicable": 1,
+  "entries": [
+   {
+    "name": "ascii",
+    "result": "equal",
+    "ids": 8,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "spaces",
+    "result": "equal",
+    "ids": 12,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "leading_trailing_space",
+    "result": "equal",
+    "ids": 4,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "newlines",
+    "result": "equal",
+    "ids": 11,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "crlf",
+    "result": "equal",
+    "ids": 6,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "only_newlines",
+    "result": "equal",
+    "ids": 1,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "code",
+    "result": "equal",
+    "ids": 32,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "numbers",
+    "result": "equal",
+    "ids": 38,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "punctuation",
+    "result": "equal",
+    "ids": 14,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "italian",
+    "result": "equal",
+    "ids": 17,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "cjk",
+    "result": "equal",
+    "ids": 11,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "emoji",
+    "result": "equal",
+    "ids": 11,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "rare_unicode",
+    "result": "equal",
+    "ids": 18,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "special_markup",
+    "result": "equal",
+    "ids": 15,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "tool_markup",
+    "result": "equal",
+    "ids": 18,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "near_special",
+    "result": "equal",
+    "ids": 15,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "byte_like",
+    "result": "equal",
+    "ids": 11,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "invalid_utf8",
+    "result": "not applicable: invalid UTF-8"
+   },
+   {
+    "name": "zero_width",
+    "result": "equal",
+    "ids": 7,
+    "recorded_hf": "agrees"
+   },
+   {
+    "name": "long_line",
+    "result": "equal",
+    "ids": 4601,
+    "recorded_hf": "agrees"
+   }
+  ]
+ },
+ "chat_template": {
+  "official_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "gguf_embedded_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "equal": true,
+  "qualified_as": "Google canonical Gemma 4 (qualified on this branch)"
+ },
+ "result": "pass",
+ "provenance": "tools/medgemma_official_check.py wrote every field except run and this one, which were added afterwards. The config rows hold official configuration values; each equals a key of the public GGUF files."
+}

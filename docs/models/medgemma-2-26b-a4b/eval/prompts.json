@@ -1,0 +1,177 @@
+{
+  "schema": "gemma4.medgemma-eval-prompts.v1",
+  "frozen": "2026-12-10, before any MedGemma run on this engine",
+  "note": "Written for this evaluation; no patient data. Image inputs are referenced by URL and SHA-256, not copied.",
+  "images": {
+    "cxr": {
+      "url": "https://storage.googleapis.com/hai-cd3-foundations-public-vault-entry/med_gemma/colab_example/cxr/chest_xray_pa_3-8-2010.png",
+      "sha256": "a43431b089a6dfab031c10eceef6c821e4f326913bf9015f73f4a1f0446d2be1",
+      "bytes": 4198015,
+      "size": [
+        2412,
+        1956
+      ],
+      "format": "PNG, 8-bit RGBA",
+      "attribution": "Stillwaterising, CC0, via Wikimedia Commons (as the model card attributes it)"
+    }
+  },
+  "E1_text_parity": [
+    {
+      "id": "e1-genoa",
+      "source": "tests/target_test.cpp (the 22-token chat prompt of the 26B-A4B QUALITY page)",
+      "user": "Write one sentence about the sea near Genoa."
+    },
+    {
+      "id": "e1-long",
+      "source": "tests/fixtures/long_conversation.txt (1542-token conversation), sha256 430e9c72882712f55d8655d41dafdeb873afb80b006360966af1471c5dfe2e52"
+    },
+    {
+      "id": "e1-mi-types",
+      "user": "Explain the difference between a type 1 and a type 2 myocardial infarction in two short paragraphs."
+    },
+    {
+      "id": "e1-chads",
+      "user": "List the components of the CHA2DS2-VASc score and the points each one adds."
+    },
+    {
+      "id": "e1-anion-gap",
+      "user": "What does a high anion gap metabolic acidosis suggest? Name five common causes in one line each."
+    },
+    {
+      "id": "e1-pubmed-style",
+      "user": "Does regular aerobic exercise lower resting blood pressure in adults with hypertension? Answer yes, no or maybe, then give one sentence of evidence."
+    }
+  ],
+  "E2_image_parity": [
+    {
+      "id": "e2-cxr-1120",
+      "image": "cxr",
+      "image_tokens": 1120,
+      "user": "Describe this X-ray.",
+      "teacher_forced_positions": 96
+    },
+    {
+      "id": "e2-cxr-280",
+      "image": "cxr",
+      "image_tokens": 280,
+      "user": "Describe this X-ray.",
+      "teacher_forced_positions": 96
+    },
+    {
+      "id": "e2-cxr-70x3",
+      "image": "cxr",
+      "image_count": 3,
+      "image_tokens": 70,
+      "user": "These are three views of the same image. Is anything different between them?",
+      "teacher_forced_positions": 96
+    }
+  ],
+  "E3_smoke": [
+    {
+      "id": "s01-chat",
+      "user": "Hello! In one sentence, what can you help me with?"
+    },
+    {
+      "id": "s02-chat-system",
+      "system": "You are a concise medical knowledge assistant for developers.",
+      "user": "What is the normal adult range for serum sodium?"
+    },
+    {
+      "id": "s03-thinking",
+      "thinking": true,
+      "user": "A drug has a half-life of 6 hours. What fraction remains after 24 hours?"
+    },
+    {
+      "id": "s04-thinking-budget",
+      "thinking": true,
+      "reasoning_budget": 64,
+      "user": "Is 2027 a prime number?"
+    },
+    {
+      "id": "s05-tool-fhir",
+      "tools": [
+        "search_fhir"
+      ],
+      "user": "Find the most recent HbA1c observation for patient 123."
+    },
+    {
+      "id": "s06-tool-result",
+      "tools": [
+        "search_fhir"
+      ],
+      "user": "Find the most recent HbA1c observation for patient 123.",
+      "tool_result": "{\"resourceType\":\"Observation\",\"code\":\"4548-4\",\"valueQuantity\":{\"value\":7.2,\"unit\":\"%\"},\"effectiveDateTime\":\"2026-11-02\"}"
+    },
+    {
+      "id": "s07-json",
+      "user": "Return a JSON object with keys drug and dose_mg for: amoxicillin 500 mg. Output only the JSON."
+    },
+    {
+      "id": "s08-multiturn",
+      "turns": [
+        "What is metformin used for?",
+        "What is its most common side effect?"
+      ]
+    },
+    {
+      "id": "s09-image-1120",
+      "image": "cxr",
+      "image_tokens": 1120,
+      "user": "Describe this X-ray."
+    },
+    {
+      "id": "s10-image-70",
+      "image": "cxr",
+      "image_tokens": 70,
+      "user": "What kind of image is this?"
+    },
+    {
+      "id": "s11-stop",
+      "user": "Reply with exactly the word OK.",
+      "expect": "ends with <turn|> or <eos>, no trailing text"
+    },
+    {
+      "id": "s12-long-output",
+      "user": "Write a 300-word overview of how chest radiographs are read systematically.",
+      "max_tokens": 1024
+    }
+  ],
+  "tools": {
+    "search_fhir": {
+      "type": "function",
+      "function": {
+        "name": "search_fhir",
+        "description": "Search FHIR resources of a patient.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "resource_type": {
+              "type": "string"
+            },
+            "patient": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            },
+            "sort": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "resource_type",
+            "patient"
+          ]
+        }
+      }
+    }
+  },
+  "E4_task_selection": {
+    "datasets": [
+      "MedQA-USMLE 4-option, test split (jind11/MedQA)",
+      "PubMedQA pqa_labeled (pubmedqa/pubmedqa)"
+    ],
+    "rule": "Pin each dataset to a revision before use; order items by sha256('medgemma-2-eval-2026-12-10' + ':' + dataset + ':' + item id) and take the first 50 of each. Greedy, thinking off, the answer letter (MedQA) or yes/no/maybe (PubMedQA) parsed from the first line.",
+    "licences": "not checked yet; check before fetching (assumed permissive, not verified)"
+  }
+}

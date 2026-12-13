@@ -1,0 +1,10 @@
+{
+ "step": "med2-r1-e1",
+ "rc": 0,
+ "started": "2026-12-13T00:11:18Z",
+ "ended": "2026-12-13T01:32:21Z",
+ "peak_gtt": 11434905600,
+ "min_avail_kib": 81996012,
+ "contention": false,
+ "note": "payload finished"
+}

@@ -1,0 +1,1 @@
+s09-image-1120: finish=stop checks={"finish_reason": "stop", "stopped": true, "raw_control_in_content": []} answer='This is a posterior-anterior (PA) chest X-ray. The image shows the lungs, heart, and surrounding structures. The lungs appear clear, with no obvious consolidati'

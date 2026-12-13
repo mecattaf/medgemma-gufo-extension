@@ -1,0 +1,6 @@
+e1-genoa decode rows=22 mean_kl=1.717e-05 max_kl=1.836e-04 top1=22/22 nonfinite=0 top1_differences=[]
+e1-genoa prefill rows=22 mean_kl=1.914e-05 max_kl=1.678e-04 top1=22/22 nonfinite=0 top1_differences=[]
+e1-mi-types decode rows=33 mean_kl=3.586e-07 max_kl=3.936e-06 top1=33/33 nonfinite=0 top1_differences=[]
+e1-mi-types prefill rows=33 mean_kl=7.353e-05 max_kl=9.135e-04 top1=33/33 nonfinite=0 top1_differences=[]
+e1-chads decode rows=33 mean_kl=3.636e-07 max_kl=2.502e-06 top1=33/33 nonfinite=0 top1_differences=[]
+e1-chads prefill rows=33 mean_kl=1.062e-02 max_kl=2.847e-01 top1=33/33 nonfinite=0 top1_differences=[]
