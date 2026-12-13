@@ -455,7 +455,7 @@ int RunGemma4Bench(const ext::TextBenchOptions& options,
   {
     const auto pattern = model->Tokenize(
         "The quick brown fox jumps over the lazy dog. "
-        "Strix Halo executes this deterministic benchmark sequence. ");
+        "The GPU executes this deterministic benchmark sequence. ");
     tokens.resize(required_context);
     tokens[0] = model->tokenizer().BosToken();
     for (std::size_t i = 1; i < tokens.size(); ++i) {

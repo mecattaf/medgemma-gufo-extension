@@ -129,3 +129,9 @@ Upstream's `.github/workflows/release.yml`, `flake.nix`, `flake.lock`,
 `docs/models/gemma-4-31b-qat/` and `docs/models/gemma-4-26b-a4b/` are not part
 of this extension. Upstream's `LICENSE` is kept as `LICENSES/gemma4.txt`; the
 root `LICENSE` is this extension's own.
+
+## 8. Wording
+
+Two comments or messages naming a hardware product (`drivers.cpp` benchmark
+text, `tests/vision_encoder_test.cpp` comment) are reworded to say "the GPU" and
+"an APU". No behaviour changes.

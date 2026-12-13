@@ -21,7 +21,7 @@ namespace vision = gufo::models::medgemma::vision;
 using medgemma_test::Require;
 
 namespace {
-// On Strix Halo the device heap is system memory, so the free figure also
+// On an APU the device heap is system memory, so the free figure also
 // moves with unrelated host allocations; compare it within this slack.
 constexpr std::size_t kSlackBytes = std::size_t{64} << 20;
 
