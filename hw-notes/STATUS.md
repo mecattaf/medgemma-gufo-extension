@@ -1,0 +1,50 @@
+# STATUS (hardware agent working file)
+
+Working file: it names compute-host paths. It belongs under a top-level `hw-notes/` directory that the filer deletes
+before tagging; it is never published. Labels: written / compiled / cpu-tested / reference-captured / not run.
+
+Source head the payloads were written against: `304ba1857186e225e94a576485c772fa981c95c2` (main). Payload copies: branch `hw`,
+`tools/hw/payloads/` (head recorded in the results file). Compute host paths: staged payloads `gpu-kit/payloads/med2-*.sh`,
+run files `/var/tmp/extension-tests/medgemma-gufo-extension.gpu/{r1,gpu,img,serve}`.
+
+| Item | written | compiled | cpu-tested | reference-captured | Kit output directory |
+|---|---|---|---|---|---|
+| `med2-r1-e1.sh` | yes | n/a | `bash -n` ok; started and ran as a kit CPU job | see section R1 below | see R1 below |
+| `med2-gpu-1-load.sh` | yes | n/a | `bash -n` ok | n/a | not run |
+| `med2-gpu-2-parity.sh` | yes | n/a | `bash -n` ok | n/a | not run |
+| `med2-gpu-3-serve.sh` | yes | n/a | `bash -n` ok; the embedded Python only parsed by `bash -n` as a heredoc | n/a | not run |
+| `med2-gpu-4-image-parity.sh` | yes | n/a | `bash -n` ok | n/a | not run |
+| probes `medgemma_{reference,gpu,vision,vision_generate}_probe` | yes (engine) | yes (med-engine, HIP gfx1151) | 13/13 CPU ctest | n/a | n/a |
+| sample image | n/a | n/a | n/a | fetched | `.gpu/img/cxr-pa.png` |
+
+Nothing in this file ran on the GPU. Untested payload details to watch when they first run: the module install inside
+`med2-gpu-1-load.sh` (needs the SDK route and a build under the kit; pre-install per RECIPES.md section 3 to avoid that), the
+`--tokens 1120` option of `medgemma_vision_probe --prepare`, and `gufo serve llm` readiness via `/v1/models`.
+
+## Sample image
+
+On the storage host one plain HTTPS GET of the URL in `prompts.json` gave 4,198,015 bytes with sha256
+`a43431b089a6dfab031c10eceef6c821e4f326913bf9015f73f4a1f0446d2be1` (both match). Copied to
+`.gpu/img/cxr-pa.png` on compute-host (hash re-checked there). Not added to the repo. Fallback `cup-512.png` not needed.
+
+## R1 (reference capture)
+
+Probe: `medgemma_reference_probe --half-kv` (scalar CPU, FP32 activations) over the BF16 GGUF, run as a kit CPU job
+(`LANE=cpu`, max 5400 s, need 24 GiB). Kit output directory (compute-host):
+
+- Job A, ids `e1-genoa e1-mi-types`: `/var/tmp/extension-tests/gpu-kit/out/med2-r1-e1-20261213T001118Z` (status rc 0, ended 01:32Z; `overlap` present: the GPU lane was busy at some point,
+  which does not affect R1). **reference-captured** for both.
+  - `e1-genoa`: 22 tokens (88 B), 4080 s (cold NFS: the storage host disk was saturated, 1-8 MB/s).
+  - `e1-mi-types`: 33 tokens (132 B), 251 s (file in the compute-host page cache).
+  - Files in `/var/tmp/extension-tests/medgemma-gufo-extension.gpu/r1/`: `<id>.i32`, `<id>.g4lg`, `<id>.trace` for both ids.
+    sha256 of the token files: `e1-genoa.i32` 7ddd561c2bb806332ec51ae4bb58fdbac226fee43bcfbf888dd59515c7d23193,
+    `e1-mi-types.i32` aae19111b591bc3878eba8bebb34a9116873720174858142ac3ae5c66f31d6b1.
+  - BF16 sha256 the run read (`bf16.sha256` in the kit directory): `e20d7cb85f94c773193719512fd0618dd260b81ff84cbec2075497ea2efb1eb5`
+    (equals the pinned hash).
+- Job B, ids `e1-chads e1-anion-gap e1-pubmed-style`: `/var/tmp/extension-tests/gpu-kit/out/med2-r1-e1-20261213T013232Z`. **Not complete when this file was written** (started 01:40Z; the host
+  load average was about 45 from other units' builds, so the 24-thread probe ran slowly; `e1-chads` had run 32 minutes). Check
+  `/var/tmp/extension-tests/gpu-kit/out/med2-r1-e1-20261213T013232Z/r1.log` and `status.json`; the files `<id>.{i32,g4lg,trace}` appear in `.gpu/r1/` as each id finishes. If the kit killed it
+  at its 5400 s limit, rerun with `IDS="<missing ids>"`; the compute-host page cache keeps the model file, so a rerun is quick unless the cache was evicted.
+- Not captured: `e1-long` (not requested tonight; `IDS=e1-long` runs it from `tools/hw/e1-long.i32`).
+- A cold read of the 50.5 GB file is the dominant cost when the storage host disk is busy: warm the cache with one sequential
+  `dd if=<file> of=/dev/null bs=16M` on compute-host before a GPU launch (done once tonight; it reached 51 GB in 3320 s at about 15 MB/s).

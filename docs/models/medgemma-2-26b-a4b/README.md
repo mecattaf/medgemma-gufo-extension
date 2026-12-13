@@ -2,11 +2,9 @@
 
 Google's [MedGemma 2 26B-A4B IT](https://huggingface.co/google/medgemma-2-26B-A4B-it)
 is a post-trained Gemma 4 26B-A4B: its model card states "no modifications to
-the Gemma 4 base architecture". This engine is expected to serve it as it
-serves the [26B-A4B](../gemma-4-26b-a4b/README.md), with no MedGemma-specific
-engine code: the provider selects the GGUF by `general.architecture = gemma4`,
-and every mode, option and serving feature described there is expected to
-apply. That expectation is untested on a GPU (Status, below).
+the Gemma 4 base architecture". The `medgemma` extension serves it with the
+Gemma 4 engine it vendors, selecting the GGUF by `general.architecture =
+gemma4` and a MedGemma `general.name`.
 
 [Evaluation plan](EVAL.md) · [identities](artifacts/model-identities.json)
 
@@ -16,9 +14,9 @@ match Google's checkpoint byte for byte
 ([below](#checks-against-googles-files)). Its tokenizer, configuration and
 chat template match Google's files. The engine renders the frozen evaluation
 prompts as Google's template does (`medgemma.medgemma_prompts`).
-`medgemma.artifact` passes on the BF16 file. No MedGemma weights have been
-loaded on a GPU yet. Quality, image and speed numbers will follow the
-[evaluation plan](EVAL.md).
+`medgemma.artifact` passes on the BF16 file. No result on this page comes from
+a GPU run; the GPU gates in [EVAL.md](EVAL.md) are recorded in
+[QUALITY.md](../../QUALITY.md) as they are run.
 
 ## Files
 
@@ -43,17 +41,11 @@ tensor table, at the published file size, through `Config::FromGguf`,
 `ModelWeights::Bind` and the vision sidecar check; the payload was not read.
 SHA-256 of every file: [identities](artifacts/model-identities.json).
 
-**Planned precision: BF16**, with the BF16 sidecar. The
-[evaluation plan](EVAL.md) qualifies it first, and it is the file this
-page's contributor plans to serve. Neither has happened yet: no MedGemma file
-has been loaded on a GPU. Q8_0 is the half-memory alternative.
+**Served precision: BF16**, with the BF16 sidecar. This extension serves only
+the BF16 pair; the other files in the table are listed because their headers
+were checked, and are not accepted by the extension's directory probe.
 
-Unsloth also converts MedGemma 2
-([`unsloth/medgemma-2-26B-A4B-it-GGUF`](https://huggingface.co/unsloth/medgemma-2-26B-A4B-it-GGUF),
-revision `355d36e8`), including UD-Q4_K_XL, UD-Q6_K_XL and UD-Q8_K_XL, the
-formats this engine's [26B-A4B page](../gemma-4-26b-a4b/README.md) qualifies
-for Gemma 4. They are untested here: no header of theirs was recorded or
-bound.
+Unsloth also converts MedGemma 2 (`unsloth/medgemma-2-26B-A4B-it-GGUF`, revision `355d36e8`). Their headers were not recorded or bound here.
 
 **BF16 is the highest precision this engine loads.** ggml-org's conversion
 log shows every BF16 matrix of the checkpoint copied as BF16 and every norm,
@@ -124,59 +116,34 @@ differs only in `transformers_version`.
 ## Images
 
 MedGemma 2 was trained and evaluated with 1120 soft tokens per 2D image and
-70 per slice of a CT or MRI volume; its card recommends 70 or 140 per slice
-for volumes and whole-slide images. This engine's default is Gemma 4's 280,
-so pass the budget:
-
-- 2D images (chest X-ray, dermatology, fundus, ECG, single pathology
-  patches): `--image-tokens 1120`.
-- Volumes as ordered slices: `--image-tokens 70` or `140`. The card's CT
-  preprocessing (three Hounsfield-unit windows as RGB) is the caller's.
-
-The budget is read once, when the model is loaded, and applies to every
-request that process serves; a request cannot choose its own. One server
-therefore cannot serve chest X-rays at 1120 and CT slices at 70. Mixed 2D and
-volume use needs two launches, each holding its own copy of the weights
-(47.0 GiB in BF16, 25.0 GiB in Q8_0; [Memory](#memory)), or one compromise
-budget for both.
-
-A 1120-token image costs four times a 280-token one in context and prefill.
-Put images before the text, as the card does.
+70 per slice of a CT or MRI volume. The `medgemma` extension fixes the image
+budget at 1120 soft tokens (the default in Google's `processor_config.json`)
+and declares no options, so a request cannot change it. That suits 2D images
+(chest X-ray, dermatology, fundus, ECG, single pathology patches). Volumes as
+slices at 70 or 140 tokens are not supported. A 1120-token image costs four
+times a 280-token one in context and prefill. Put images before the text, as
+Google's card does.
 
 ## Load and run
 
+Put `medgemma-2-26B-A4B-it-BF16.gguf` and `mmproj-medgemma-2-26B-A4B-it-BF16.gguf`
+in one directory (see [WEIGHTS.md](../../WEIGHTS.md)), then:
+
 ```sh
-nix develop -c hf download ggml-org/medgemma-2-26B-A4B-it-GGUF \
-  --revision 81e8c820099d82ce84cdc907dcc9618f9749e976 \
-  --include medgemma-2-26B-A4B-it-BF16.gguf \
-  mmproj-medgemma-2-26B-A4B-it-BF16.gguf \
-  --local-dir models/medgemma-2-26b-a4b
-nix build
-MODEL=models/medgemma-2-26b-a4b/medgemma-2-26B-A4B-it-BF16.gguf
-MMPROJ=models/medgemma-2-26b-a4b/mmproj-medgemma-2-26B-A4B-it-BF16.gguf
-./result/bin/gufo prompt --model "$MODEL" --mmproj "$MMPROJ" \
-  --image-tokens 1120 --image chest-xray.png -p "Describe this X-ray."
-./result/bin/gufo serve llm --model "$MODEL" --mmproj "$MMPROJ" \
-  --image-tokens 1120 --context 131072
+gufo prompt --model <dir> -c 131072 --temperature 0 -n 128 -p "Describe pneumonia in two sentences."
+gufo serve llm --model <dir> --context 131072
 ```
 
-Swap in the Q8_0 file for half the memory ([Memory](#memory)).
-A decoded token reads about 3.8 billion parameters, 7.6 GB in BF16 and 4.0
-GB in Q8_0. If decode is bound by memory traffic, BF16 therefore decodes at
-about half the speed of Q8_0. That is an estimate from bytes read per token,
-not a measurement; EVAL.md G9 measures both files.
+A decoded token reads about 3.8 billion parameters, 7.6 GB in BF16. If decode
+is bound by memory traffic, that bounds its speed; it is an estimate from
+bytes read per token, not a measurement. EVAL.md G9 measures it.
 
 Sampling defaults are Gemma's (temperature 1.0, top-p 0.95, top-k 64), the
 values in the files' `general.sampling.*`. Thinking is off unless requested
 (`<|think|>` in the system prompt, or the request's reasoning options).
 
-**MTP.** There is no MedGemma drafter. The base model's
-`mtp-gemma-4-26B-A4B-it.gguf` is expected to draft for it, as the
-[26B-A4B page](../gemma-4-26b-a4b/README.md#other-quants) describes for
-fine-tunes. That pairing is untested here: no drafter has been loaded with a
-MedGemma file, and `medgemma.artifact` reports the drafter as unchecked. EVAL.md
-G8 checks that greedy output with the drafter equals the target's alone and
-reports the acceptance rate.
+**MTP.** There is no MedGemma drafter, and the extension exposes no drafting.
+The engine's drafter code is carried and unreachable. EVAL.md G8 is not run.
 
 ## Memory
 
@@ -191,7 +158,7 @@ therefore sizes for `--context 131072`, as the example above uses. The files'
 `context_length` of 262144 is the architecture's limit, beyond Google's
 validation.
 
-| Item | BF16 | Q8_0 |
+| Item | BF16 | Q8_0 (not served) |
 | --- | ---: | ---: |
 | Text weights (tensor payload; BF16 projections and experts become binary16 in place, same size) | 47.02 GiB | 25.00 GiB |
 | of which experts / projections / embedding / F32 norms, router and scales | 42.54 / 3.06 / 1.37 / 0.04 GiB | |

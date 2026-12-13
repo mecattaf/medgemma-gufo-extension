@@ -296,7 +296,10 @@ _medgemma_tool(medgemma_gpu_probe
   SOURCES tests/gpu_probe.cpp
   LINK_LIBRARIES gufo_medgemma_hip gufo_medgemma gufo_ext_hip)
 
-install(FILES "${GUFO_EXTENSION_BUILD_ROOT}/LICENSE"
+install(FILES
+    "${GUFO_EXTENSION_BUILD_ROOT}/LICENSE"
+    "${GUFO_EXTENSION_BUILD_ROOT}/NOTICE"
+    "${GUFO_EXTENSION_BUILD_ROOT}/THIRD_PARTY_NOTICES.md"
   DESTINATION share/licenses/gufo/extensions/medgemma)
 install(FILES
     "${GUFO_EXTENSION_BUILD_ROOT}/LICENSES/gemma4.txt"

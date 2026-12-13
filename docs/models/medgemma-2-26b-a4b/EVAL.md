@@ -18,7 +18,7 @@ hash it read.
 **Inputs** ([eval/prompts.json](eval/prompts.json), SHA-256
 `99f9ce16beb00367e7e942f1885910a910902b27738444b774f8ac4b5548e52b`):
 
-- E1, text parity: the 26B-A4B page's 22-token chat prompt, its 1542-token
+- E1, text parity: the gemma4 extension's 26B-A4B quality page's 22-token chat prompt, its 1542-token
   conversation (`tests/fixtures/long_conversation.txt`) and four medical
   prompts.
 - E2, image parity: the card's CC0 chest X-ray (2412 × 1956, by URL and
@@ -33,8 +33,8 @@ hash it read.
 
 **References.**
 
-- R1: this repository's scalar CPU reference over the same GGUF
-  (`gufo_medgemma_reference`, FP32 activations), the arbiter of the 26B-A4B
+- R1: this extension's scalar CPU reference over the same GGUF
+  (`gufo_medgemma_reference`, FP32 activations), the arbiter of the gemma4 extension's 26B-A4B
   QUALITY page. Over the BF16 file it reads the BF16 weights directly, so it
   also covers the load-time binary16 rewrite.
 - R2: transformers 5.17.0, BF16, on Google's safetensors at `7b3cfd24`
@@ -42,7 +42,7 @@ hash it read.
 - R3: ggml-org's published KL of its quants against the BF16 file (Q8_0
   0.0748, Q6_K 0.1031, Q4_K_M 0.1678 on PubMedQA and MedQA), as a
   plausibility band only.
-- llama.cpp is not a reference: the 26B-A4B page measures its Q8_1
+- llama.cpp is not a reference: the gemma4 extension's 26B-A4B quality page measures its Q8_1
   activations at KL 0.42 on text.
 
 ## Gates
@@ -61,7 +61,7 @@ hash it read.
 | G8 | MTP with the base model's drafter: greedy IDs identical with and without it; acceptance | target-only decoding | identical; acceptance reported | GPU |
 | G9 | Speed and memory: decode tok/s after the first token, time to first token, peak device memory; median of three, BF16 and Q8_0 | none | reported, no comparison with other models' figures | GPU |
 
-G3 and G4 use the 26B-A4B page's limits. Decode at FP32 activations has
+G3 and G4 use the gemma4 extension's 26B-A4B quality page's limits. Decode at FP32 activations has
 matched R1 there to 1e-6 order (UD-Q8_K_XL: mean KL 8.8e-7), so a G3 miss
 beyond the near-tie band would point at a difference the headers do not
 show.
@@ -83,7 +83,7 @@ Note, 2026-12-10, after review; no gate or limit changed:
   on agentic tool use (MedAgentBench, AgentEHR, ClinSeek-Bench, MedCalc-Bench
   Verified), grounded clinical QA, EHR question answering (EHRQA,
   EHRNoteQA) and clinical summarization. None of those is a gate here.
-- G4 keeps the 26B-A4B page's prefill limit, mean KL ≤ 1e-3. That page
+- G4 keeps the gemma4 extension's 26B-A4B quality page's prefill limit, mean KL ≤ 1e-3. That page
   records that another fine-tune's Q4_K_M and Q6_K files exceed it (0.013 and
   0.0026). If MedGemma's BF16 or Q8_0 file misses it, the miss is reported as
   a failure with its per-layer cause, as that page does, and the limit is not

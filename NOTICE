@@ -1,0 +1,15 @@
+The engine in this extension derives from gemma4-gufo-extension at
+5a6a986e480a8bc79c46a46a7f641b2c66d7fc4f (0.3.0), MIT, Copyright (c) 2026
+Francesco Moca. Its LICENSE is retained as LICENSES/gemma4.txt and the notice of
+the Gufo kernel sources it copies as LICENSES/gufo.txt. The original copied Gufo
+kernel source revisions remain in each file header. The namespace, targets, test
+names and tool dialect id are renamed (gufo::models::medgemma, gufo_medgemma*,
+medgemma.*, "medgemma2") so both extensions can load in one process. The
+differences from the donor are listed in VENDORED.md.
+
+Gufo public headers are linked from an external SDK checkout at build time. Gufo
+is MIT, Copyright (c) 2026 gufo contributors.
+
+The MedGemma weights are not part of this repository and are not redistributed.
+They are provided by Google under the Health AI Developer Foundations terms:
+https://developers.google.com/health-ai-developer-foundations/terms
