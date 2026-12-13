@@ -72,3 +72,24 @@ Probe: `medgemma_reference_probe --half-kv` (scalar CPU, FP32 activations) over 
   (VENDORED.md section 8).
 - R1 prompts available for the GPU parity step: `e1-genoa` and `e1-mi-types` (files in `.gpu/r1/`). `e1-chads.i32` exists but its
   `.g4lg` and `.trace` are not there yet (job B unfinished when checked): parity on `e1-chads` is not possible until they appear.
+
+## Hardware run (hardware agent, 2026-12-13 from 03:25 CET)
+
+- Weights warm (03:27-03:44): `cat` of both GGUFs, 993 s, but only 7.5 GB of the 47 GB stayed in the page cache
+  (cache pressure from other units). Every launch reads the file over NFS again: 536 s for the first parity load.
+- R1 job B (`gpu-kit/out/med2-r1-e1-20261213T013232Z`): `e1-chads` finished at 02:43Z (33 tokens, 3788 s, thrashing
+  on NFS). Stopped by this agent at 02:43Z during `e1-anion-gap` (it could not finish before its 5400 s limit and
+  competed for the storage host disk). R1 present: `e1-genoa`, `e1-mi-types`, `e1-chads`. Not captured: `e1-anion-gap`,
+  `e1-pubmed-style`, `e1-long`.
+- `med2-gpu-1-load` (`...-20261213T023131Z`): withdrawn before it was admitted; the serve step covers the load and
+  the directory route with the same single load.
+- Parity run 1, `gpu-kit/out/med2-gpu-2-parity-20261213T024544Z` (head 15d2a17 probe, engine 3e02d01): rc 0, load
+  535.7 s, peak GTT 52,549,361,664 B, probe RSS 739,392 KiB. G3 decode: e1-genoa mean KL 1.717e-05 (max 1.836e-04)
+  22/22; e1-mi-types 3.586e-07 (3.936e-06) 33/33; e1-chads 3.636e-07 (2.502e-06) 33/33. G4 prefill: logits rows past
+  the first were zeros: the BF16 tied vocabulary head was never computed for more than one row (batched GEMMs skip
+  BF16). Fixed in b35218e (`Executor::Project`: one BF16 GEMV per row). Decode (one row) is unchanged by the fix.
+- Rebuilt at b35218e (all targets, build.lock), CPU encoder for G5 run off-lane (`.gpu/img/g5/ref.g4ve`, 14:41 wall,
+  RSS 2.6 GB, ref.lock). Fresh module store `medgemma-gufo-extension.modules-1797132065` installed from b35218e
+  (digest e9eae333...), `diagnose` lists provider medgemma2 available; `modules-1` now points to it.
+- Device queue: the supervisor reordered the queue (by family device time since 04:45); the combined job
+  `med2-gpu-5-serve-parity` (serve, then parity at b35218e) was relaunched at 03:44:18Z.
