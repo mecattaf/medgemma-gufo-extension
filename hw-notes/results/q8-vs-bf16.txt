@@ -1,0 +1,5 @@
+Q-X1: R1-Q8 (Q8_0 file) against R1-BF16 (0.1.0 capture) on the same tokens; KL(BF16 || Q8_0) in nats, full vocabulary, temperature 1
+e1-genoa rows=22 mean_kl=3.9835e-02 max_kl=2.2924e-01 (at position 16) greedy_ids_equal=19/22 tv_mean=7.6634e-02 max_abs_logit_diff=6.196 nonfinite=0
+e1-mi-types rows=33 mean_kl=3.3341e-02 max_kl=3.1691e-01 (at position 27) greedy_ids_equal=32/33 tv_mean=5.8830e-02 max_abs_logit_diff=8.016 nonfinite=0
+e1-chads rows=33 mean_kl=1.3636e-01 max_kl=2.7002e+00 (at position 24) greedy_ids_equal=29/33 tv_mean=9.4395e-02 max_abs_logit_diff=7.901 nonfinite=0
+reference points: ggml-org published KL 0.0748 for Q8_0 vs BF16 (plausibility band only)
