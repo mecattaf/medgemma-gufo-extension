@@ -1,10 +1,14 @@
 // The medgemma2 provider claims only a directory holding one MedGemma 2
 // 26B-A4B BF16 text GGUF (mmproj-*.gguf sidecars are not counted), and
 // resolves it to the text GGUF and its sidecar for the vendored runner.
-// Header-only GGUFs built in memory; no weights.
+// Header-only GGUFs built in memory; no weights. With GUFO_MEDGEMMA_MODEL
+// naming the BF16 GGUF of a real model directory, that directory is checked
+// too (headers only).
 
 #include <cstdint>
+#include <cstdlib>
 #include <filesystem>
+#include <iostream>
 #include <fstream>
 #include <random>
 #include <string>
@@ -254,6 +258,28 @@ void CheckRunnerOptions(const Scratch& scratch) {
           "an empty directory does not resolve");
 }
 
+// The directory holding a real MedGemma 2 BF16 GGUF (and, in ggml-org's
+// layout, its sidecar and non-GGUF files) is claimed and resolves to it.
+void CheckModelDirectory(const fs::path& model) {
+  const auto dir = model.parent_path();
+  Require(Probe(dir), "claims " + dir.string());
+  Require(!Probe(model), "does not claim the GGUF path itself");
+  mg::ModelDirectory files;
+  std::string error;
+  Require(mg::ResolveModelDirectory(dir, &files, &error), "resolves: " + error);
+  Require(fs::equivalent(files.text, model), "resolves to the model file");
+  const auto given = Options(dir.string());
+  gufo::ext::TextRunnerOptions resolved;
+  Require(files.sidecar_count > 1 ||
+              mg::ResolveRunnerOptions(given, &resolved, &error),
+          "runner options resolve: " + error);
+  std::cout << "model directory " << dir.string() << ": text "
+            << files.text.filename().string() << ", sidecar "
+            << (files.sidecar.empty() ? std::string("none")
+                                      : files.sidecar.filename().string())
+            << '\n';
+}
+
 }  // namespace
 
 int main() {
@@ -263,5 +289,9 @@ int main() {
     CheckRejects(scratch);
     CheckSidecarsAreNotCounted(scratch);
     CheckRunnerOptions(scratch);
+    if (const char* model = std::getenv("GUFO_MEDGEMMA_MODEL");
+        model != nullptr && *model != '\0') {
+      CheckModelDirectory(model);
+    }
   });
 }
