@@ -108,6 +108,7 @@ def main() -> int:
     ap.add_argument("--ids", required=True)
     ap.add_argument("--image")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default="medgemma-2-26B-A4B-it-Q8_0")
     ap.add_argument("--max-tokens", type=int, default=1024)
     args = ap.parse_args()
     spec = json.load(open(args.prompts))
@@ -120,7 +121,7 @@ def main() -> int:
     with open(args.out, "a") as out:
         for cid in args.ids.split(","):
             case = cases[cid]
-            body: dict = {"model": "medgemma", "temperature": 0,
+            body: dict = {"model": args.model, "temperature": 0,
                           "max_tokens": case.get("max_tokens", args.max_tokens)}
             messages: list[dict] = []
             if case.get("system"):
