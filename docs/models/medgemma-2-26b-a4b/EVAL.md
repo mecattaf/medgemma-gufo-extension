@@ -111,6 +111,35 @@ happened yet:
   R1 with them. Until a probe takes several images, that case is reported as
   not measured; G5 is not narrowed by this note.
 
+## Note, 2026-12-13 (release 0.2.0, Q8_0)
+
+No existing gate or limit changes. This note adds two gates and names two comparisons, all for
+the Q8_0 text file (`medgemma-2-26B-A4B-it-Q8_0.gguf`, served with the BF16 sidecar; the Q8_0
+sidecar is not supported). It is written before any Q8_0 device result.
+
+- **R1 for the Q8_0 file** is this extension's scalar CPU reference over the Q8_0 file
+  (`medgemma_reference_probe --half-kv`, FP32 activations, exact Q8_0 dequantization), as the
+  R1 entry above already says for "the same GGUF". It is called R1-Q8 below; R1 over the BF16
+  file is R1-BF16. G3 and G4 for the Q8_0 file use the limits in the table above against R1-Q8,
+  on the same three E1 prompts and token files as BF16. G3 and G4 are not renamed.
+- **Q-S1, speed gate (new).** Decode tokens per second after the first token, measured with the
+  0.1.0 text speed request through `gufo serve llm`, median of three, on an idle host (no
+  overlapping job). Limit: at least 36.0 tokens/s (1.28 times the BF16 figure of 28.1). Expected
+  44 to 46, taken from the gemma4 extension's figure of 46.0 for its UD-Q8_K_XL file. Below 36.0
+  the cause is found before 0.2.0 is filed. The BF16 figure was one run under CPU load, so this
+  limit is against a conservative baseline.
+- **Q-IMG, image request (new).** One image request through `gufo serve llm` (the CC0 chest X-ray
+  at 1120 soft tokens), after one text request, on the Q8_0 text file with the BF16 sidecar. Pass
+  means both requests return HTTP 200 with finish `stop`, the image prompt is 1131 tokens as on
+  BF16, the answer describes a chest X-ray, and no raw control string appears.
+- **Q-X1 (information, no limit).** R1-Q8 against R1-BF16 on the same tokens: what quantization
+  costs. ggml-org's published Q8_0 KL of 0.0748 (R3) is the plausibility band.
+- **Q-X2 (information, no limit).** llama.cpp CPU teacher-forced logits on the same Q8_0 file
+  and tokens against R1-Q8. llama.cpp remains not a reference and not a gate, for the reason
+  stated under References.
+- G5 on the Q8_0 file uses the value frozen from the BF16 measurement if one was frozen;
+  otherwise it is not run.
+
 ## Order
 
 1. CPU, once Google's files and the BF16 GGUF are available: G0, G2b, and

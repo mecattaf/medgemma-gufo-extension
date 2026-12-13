@@ -1,6 +1,6 @@
 # Quality and measurements
 
-Status: 0.1.0. GPU evidence recorded on 2026-12-13. A cell reading `not run` means the check has
+Status: 0.1.0 (BF16, measured) and 0.2.0 (adds Q8_0, see the last section, no device result yet). GPU evidence for 0.1.0 recorded on 2026-12-13. A cell reading `not run` means the check has
 not been run; nothing in this file is estimated into a result. The gates and their limits are
 the frozen ones in [models/medgemma-2-26b-a4b/EVAL.md](models/medgemma-2-26b-a4b/EVAL.md); a limit
 never moves to accept a result, and a missed gate is reported with its measured numbers.
@@ -107,8 +107,76 @@ rings 2.20, scratch 0.85).
 - The other ten E3 smoke requests (G6): thinking, tool calls, JSON, multi-turn, stop strings, long
   output, 70-token images.
 - Transformers reference R2 (about 52 GB of RAM) and E4 task agreement (G7).
-- Q8_0 file (not served by this extension).
+- Q8_0 file: not served by 0.1.0; for 0.2.0 see the section below.
 - MTP (no drafter; the engine's drafter code is unreachable).
 - Multi-image prompts and volumes (70-token slices).
 - Repeated speed measurements on an idle host.
 - Clinical accuracy and safety behaviour: not covered at all.
+
+# 0.2.0: Q8_0 form
+
+Release 0.2.0 serves the Q8_0 text file with the BF16 sidecar. Every cell in the Q8_0 column
+reads `not run` until a device run fills it; nothing below is estimated into a result. The BF16
+column is copied from the 0.1.0 results above. The new gates Q-S1 and Q-IMG, and the information
+items Q-X1 and Q-X2, are defined in the note of 2026-12-13 in
+[EVAL.md](models/medgemma-2-26b-a4b/EVAL.md). Reference for Q8_0 is R1-Q8, the scalar CPU
+reference over the Q8_0 file; llama.cpp is not a gate (it is information only, Q-X2).
+
+## Gates, 0.2.0
+
+| Id | Check | Reference | Limit | BF16 (0.1.0) | Q8_0 |
+| --- | --- | --- | --- | --- | --- |
+| Q-G1 | Q8_0 header binds; directory with Q8_0 text and BF16 sidecar is claimed; Q8_0 sidecar rejected; Q4_K_M and Q6_K text not claimed | CPU tests | pass | pass (BF16 only) | not run |
+| Q-G3 | GPU decode (`--chunk 1`), three prompts | R1-Q8 | mean KL <= 1e-4 per prompt; greedy ids identical apart from routing near-ties, each listed | 1.717e-05, 3.586e-07, 3.636e-07; 22/22, 33/33, 33/33 | not run |
+| Q-G4 | GPU one-call prefill, three prompts | R1-Q8 | mean KL <= 1e-3 per prompt; greedy ids reported | 1.914e-05, 7.353e-05, **1.062e-02 (failed)**; 22/22, 33/33, 33/33 | not run |
+| Q-IMG | one image request through `gufo serve llm` (CC0 chest X-ray at 1120), after one text request | none | both HTTP 200 with finish `stop`; image prompt 1131 tokens as on BF16; the answer describes a chest X-ray; no raw control strings | pass | not run |
+| Q-S1 | decode tokens/s after the first token, 0.1.0's text speed request, median of three, host idle | none | **>= 36.0 tokens/s** (1.28 x 28.1); expected 44 to 46 | 28.1 (one run, under CPU load) | not run |
+| Q-G9 | prefill tokens/s (image prompt), time to first token text and image, GPU-visible memory after load and peak, server VmHWM, load to ready | none | reported beside BF16 | see the table below | not run |
+| Q-G5 | image parity at 1120 against R1-Q8 fed the reference encoder's rows | R1-Q8 + `vision::Reference` | the BF16 value, if one was frozen; otherwise not run | not run | not run |
+| Q-X1 | R1-Q8 against R1-BF16 on the same tokens (what quantization costs) | none | reported; plausibility band: ggml-org's published 0.0748 | n/a | not run |
+| Q-X2 | llama.cpp CPU teacher-forced logits on the same file and tokens against R1-Q8 | none | reported, no limit | n/a | not run |
+
+The limits are written before any Q8_0 result and do not move. A missed gate is reported as
+failed with its numbers, as 0.1.0 did for G4 on `e1-chads`; if Q-G4 misses on `e1-chads` again,
+this section says whether the pattern (rows 23 and 24) is the same. Q-S1 is the one gate whose
+miss stops the release until its cause is found.
+
+## Memory and speed, 0.2.0
+
+| Quantity | BF16 (0.1.0, measured) | Q8_0 |
+| --- | --- | --- |
+| Decode, text (after the first token) | 28.1 tokens/s (one run, under CPU load) | not run |
+| Prefill rate reported by the server, image prompt | 746 tokens/s | not run |
+| Time to first token, text | 0.14 s | not run |
+| Time to first token, image at 1120 | 1.60 s | not run |
+| GPU-visible memory after load, context 131,072 | 51.96 GiB | not run |
+| Peak GPU-visible memory | 52.53 GiB | not run |
+| Server peak resident memory (VmHWM) | 1.45 GiB | not run |
+| Load to ready | 490 s (cold, network) | not run |
+
+For Q8_0 the arithmetic estimate at context 131,072 is about 30.5 GiB (weights 25.0, BF16
+sidecar 1.11, KV and rings 2.20, scratch 0.85, plus 1.3 GiB for the amount by which the BF16
+measurement exceeded its own estimate). That is arithmetic, not a measurement.
+
+## Not run, 0.2.0
+
+- Q4_K_M and Q6_K files (not claimed by the extension).
+- The Q8_0 vision sidecar (not supported).
+- MTP (see the drafter paragraph below).
+- Transformers reference R2.
+- E4 task agreement.
+- Multi-image prompts.
+- `e1-long`, the 1542-token conversation.
+- Clinical accuracy and safety behaviour: not covered at all.
+- Every Q8_0 device result in the tables above, until a device run fills them.
+
+## Drafter
+
+No drafter file exists for MedGemma 2 26B-A4B: neither `ggml-org/medgemma-2-26B-A4B-it-GGUF` at
+the pinned revision nor `unsloth/medgemma-2-26B-A4B-it-GGUF` lists an `mtp-*.gguf` (file lists read
+2026-12-13). The engine this extension vendors drafts with a `gemma4-assistant` GGUF, and its
+documentation says fine-tunes can draft with the base model's drafter at an acceptance that depends
+on how far the fine-tune moved; the loader only requires the same vocabulary and target width,
+which MedGemma keeps. That code is carried in this extension, compiled and unreachable (there is no
+drafter option and `speculative` is empty). Whether Gemma 4's drafter is accepted often enough on
+MedGemma to be worth exposing is unmeasured; 0.2.0 does nothing about it.

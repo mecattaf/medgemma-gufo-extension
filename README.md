@@ -2,28 +2,54 @@
 
 A [Gufo](https://github.com/gufo-org/gufo) extension that serves Google's
 [MedGemma 2 26B-A4B-it](https://huggingface.co/google/medgemma-2-26B-A4B-it) with text and
-image input on an AMD gfx1151 GPU (HIP), at BF16.
+image input on an AMD gfx1151 GPU (HIP), in two forms: BF16 and Q8_0.
 
 This is an independent port. It is not affiliated with or endorsed by Google. It is not a
 medical device and makes no clinical claim: Google's model card says the outputs are not
 intended to directly inform clinical diagnosis, patient management or treatment decisions.
 
-> **Status.** Version 0.1.0. Everything here is labelled written, compiled, cpu-tested,
+> **Status.** Version 0.2.0 (0.1.0 served BF16 only; 0.2.0 adds Q8_0). Everything here is labelled written, compiled, cpu-tested,
 > measured or assumed. The GPU results are in [docs/QUALITY.md](docs/QUALITY.md); a cell that
-> reads `not run` has not been run. Only Linux x86-64 with gfx1151 and Gufo 0.41.0
+> reads `not run` has not been run. No device result for the Q8_0 form is recorded in this
+> file. Only Linux x86-64 with gfx1151 and Gufo 0.41.0
 > (extension API 0.3.76) is targeted.
+
+## Two forms
+
+| Form | Model id | Text file | Sidecar |
+| --- | --- | --- | --- |
+| BF16 (exact weights) | `medgemma-2-26B-A4B-it` | `medgemma-2-26B-A4B-it-BF16.gguf` | `mmproj-medgemma-2-26B-A4B-it-BF16.gguf` |
+| Q8_0 (daily use) | `medgemma-2-26B-A4B-it-Q8_0` | `medgemma-2-26B-A4B-it-Q8_0.gguf` | `mmproj-medgemma-2-26B-A4B-it-BF16.gguf` |
+
+Both are served by one provider, `medgemma2`, with one artifact key,
+`manifest:medgemma-2-26B-A4B-it`, because both are the same kind of artifact: a model directory.
+The id a loaded model reports is the file's `general.name` for BF16 and `general.name` followed
+by `-Q8_0` for Q8_0.
+
+**Which to choose.** Use Q8_0 for daily use: BF16 is the exact-weights form, but it is slower
+than is useful in daily work (28.1 tokens/s decode in the 0.1.0 measurement), and Q8_0 holds
+about half the weight bytes. Q8_0 is ggml-org's quantization of the BF16 file, not Google's
+bytes (see [docs/WEIGHTS.md](docs/WEIGHTS.md)). Keep BF16 when you need the weights exactly as
+Google published them. The Q8_0 speed is expected, not measured here: see
+[docs/QUALITY.md](docs/QUALITY.md).
 
 ## The model directory
 
-The extension takes a directory, not a file. It must hold exactly:
+The extension takes a directory, not a file. Pass it as `--model <dir>`. It must hold exactly one
+text GGUF and one vision sidecar.
 
-- `medgemma-2-26B-A4B-it-BF16.gguf` (the text model, BF16), and
-- `mmproj-medgemma-2-26B-A4B-it-BF16.gguf` (the BF16 vision sidecar).
+- BF16 form: `medgemma-2-26B-A4B-it-BF16.gguf` and `mmproj-medgemma-2-26B-A4B-it-BF16.gguf`.
+- Q8_0 form: `medgemma-2-26B-A4B-it-Q8_0.gguf` **with the BF16 sidecar**
+  `mmproj-medgemma-2-26B-A4B-it-BF16.gguf`.
 
-Pass it as `--model <dir>`. The artifact key is `manifest:medgemma-2-26B-A4B-it`. The
-extension claims only a directory whose single non-`mmproj` GGUF has
-`general.architecture = gemma4`, a `general.name` that identifies MedGemma 2 26B-A4B, and
-file type BF16. A bare `.gguf` path is never claimed.
+The Q8_0 sidecar (`mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf`) is not supported: it stores Q8_0 and
+F16 matrices, and the vision encoder loads BF16 matrices only. A directory that holds it fails to
+load with a message that names the BF16 sidecar. Do not put it in the directory.
+
+The extension claims only a directory whose single non-`mmproj` GGUF has
+`general.architecture = gemma4`, a `general.name` that identifies MedGemma 2 26B-A4B, and file
+type BF16 or Q8_0. Other quantizations (Q6_K, Q4_K_M) are not claimed, and a bare `.gguf` path is
+never claimed.
 
 ## Getting the weights
 
@@ -34,9 +60,11 @@ are under Google's Health AI Developer Foundations terms. Accept them on Google'
 1. convert Google's files to a BF16 GGUF and a BF16 mmproj with llama.cpp's
    `convert_hf_to_gguf.py` (commands in
    [docs/models/medgemma-2-26b-a4b/README.md](docs/models/medgemma-2-26b-a4b/README.md#your-own-conversion)), or
-2. use a GGUF conversion whose sha256 values match [docs/WEIGHTS.md](docs/WEIGHTS.md).
+2. use a GGUF conversion whose sha256 values match [docs/WEIGHTS.md](docs/WEIGHTS.md), which
+   lists the BF16 pair and the Q8_0 text file.
 
-Put both files in one directory.
+Put the text file and the BF16 sidecar in one directory. No Q8_0 recipe is given here and the
+extension does not redistribute any weights.
 
 ## Install and run
 
@@ -46,8 +74,9 @@ gufo prompt --model <dir> -c 131072 --temperature 0 -n 128 -p "Describe pneumoni
 gufo serve llm --model <dir> --context 131072
 ```
 
-Only the `gufo serve llm` route was run on the device (see [docs/QUALITY.md](docs/QUALITY.md));
-`gufo prompt` uses the same runner but has not been run.
+Only the `gufo serve llm` route was run on the device, on the BF16 form, in 0.1.0 (see
+[docs/QUALITY.md](docs/QUALITY.md)); `gufo prompt` uses the same runner but has not been run.
+The Q8_0 form has no device result in this file.
 
 The server speaks the OpenAI chat completion API. A text request:
 
@@ -68,19 +97,27 @@ data URL):
 
 ## Memory
 
-Measured with `gufo serve llm` at a 131,072-token context, one session: 51.96 GiB of
+BF16, measured with `gufo serve llm` at a 131,072-token context, one session: 51.96 GiB of
 GPU-visible memory after load, 52.53 GiB at peak during a text and an image request, and a
 server resident size of 1.45 GiB (details and output directories in
 [docs/QUALITY.md](docs/QUALITY.md), G9). The arithmetic estimate was about 51.2 GiB: weights
 47.02 GiB, vision sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB.
+
+Q8_0, **arithmetic, not measured**: about 30.5 GiB at a 131,072-token context, one session.
+Weights 25.0 GiB, BF16 sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB, plus 1.3 GiB,
+the amount by which the BF16 measurement exceeded its own estimate (the cause of that excess is
+not known). The sidecar stays BF16 in this form, which costs 0.36 GiB more than the Q8_0
+sidecar would.
 
 ## Limits
 
 - Fixed image budget of 1120 soft tokens per image (Google's default); there are no options.
 - No drafting (MTP): MedGemma has no drafter. The engine's drafter code is carried from the
   engine this extension vendors and is unreachable.
-- BF16 only. Projections and experts are rewritten to binary16 at upload; the embedding stays
-  BF16. The check of that rewrite is in the model card.
+- BF16 and Q8_0 only; Q6_K and Q4_K_M are not claimed. In the BF16 form projections and experts
+  are rewritten to binary16 at upload and the embedding stays BF16 (the check of that rewrite is
+  in the model card). Q8_0 blocks are uploaded as stored.
+- The Q8_0 form is served with the BF16 vision sidecar; the Q8_0 sidecar is not supported.
 - Volumes as 70-token slices, multi-image prompts and audio are not supported or not tested.
 
 ## Relation to the gemma4 extension
@@ -105,9 +142,9 @@ file table, the byte comparison against Google's checkpoint and the CPU checks;
 ## Tests
 
 `ctest -L medgemma -LE gpu` runs the CPU tests. `medgemma.artifact` needs
-`GUFO_MEDGEMMA_MODEL` set to the BF16 GGUF.
+`GUFO_MEDGEMMA_MODEL` set to a BF16 or Q8_0 text GGUF.
 
 ## License
 
 Source: MIT ([LICENSE](LICENSE)). Third-party code: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-Weights: Google's Health AI Developer Foundations terms, not redistributed.
+Weights, both forms: Google's Health AI Developer Foundations terms, not redistributed.
