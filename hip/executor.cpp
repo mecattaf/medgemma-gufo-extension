@@ -561,6 +561,17 @@ void Executor::Project(const DeviceTensor& w, const float* x, const void* xq,
     ProjectHalf(w, x, xq, rows, y);
     return;
   }
+  // BF16 rows (the BF16 file's tied vocabulary head, which stays BF16 on the
+  // device): the batched and prefill GEMMs skip BF16 and leave y unwritten,
+  // so every row takes the one-row decode GEMV. Each row then has the
+  // arithmetic of a single token.
+  if (w.type == core::GgmlType::kBF16 && rows > 1) {
+    for (std::uint32_t r = 0; r < rows; ++r) {
+      ggml::LaunchGEMV(w.data, w.type, x + std::size_t{r} * w.cols,
+                       y + std::size_t{r} * w.rows, w.rows, w.cols, stream_);
+    }
+    return;
+  }
   if (rows > kSplitRows) {
     if (half_prefill_) {
       if (PackedPrefill(w, rows) &&
