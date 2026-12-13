@@ -35,7 +35,7 @@ cd "$OUT" || exit 1
 } > "$OUT/env.txt" 2>&1
 ( while sleep 1; do echo "$(date +%s) $(cat $GTT)"; done > "$OUT/gtt.tsv" ) & SAMP=$!
 t0=$(date +%s.%N)
-"$GUFO" serve llm --model "$LIB" -c 131072 --host 127.0.0.1 --port "$PORT" > "$OUT/serve.log" 2>&1 &
+"$GUFO" serve llm --model "$LIB" --served-model-name medgemma -c 131072 --host 127.0.0.1 --port "$PORT" > "$OUT/serve.log" 2>&1 &
 SP=$!
 trap 'kill $SP 2>/dev/null; kill $SAMP 2>/dev/null' EXIT
 ( while kill -0 $SP 2>/dev/null; do
