@@ -12,6 +12,8 @@ Scrubbed copies of the small output files of the runs described in
 | `prompt.*` | its part `prompt` | `gufo prompt --model <model-dir> -c 131072`, one greedy prompt, through a module installed from this source |
 | `g4diag-a.*` | CPU job `med2-g4diag-a-20261213T055747Z` | `g4diag` full forwards of `e1-chads`: FP32 (equal to R1) and with binary16 projection inputs |
 | `g4diag-b.*` | CPU job `med2-g4diag-b-20261213T061859Z` | `g4diag --replay`: every layer on the device's tapped input, for the one-call prefill (FP32 and binary16 inputs) and for decode; the fourth run (16-row taps) was stopped because those taps equal the decode taps bit for bit |
+| `swap.*` | CPU job `med2-g5-ref2-20261213T064436Z`, first part | `g4diag --swap`: FP32 forwards of `e1-chads` with row 23's layer-2 expert forced from 66 to 85 (and, in the second run, row 24's layer-5 expert from 33 to 9), compared with the device's one-call prefill and R1 (`tools/swapcmp.py`) |
+| `g5ref.*`, `g5.compare.json`, `g5.split.txt` | CPU job `med2-g5-ref2-20261213T064436Z`, second part | R1 over the 1163 tokens of the GPU image prompt with the reference encoder's rows; KL of the 48 stored GPU rows against it (`tools/hw/compare_blocks.py`), and the same split into prompt and generated rows |
 | `g4-analysis.*` | analysis of the above (`tools/g4analyze.py`) | per-row KL, per-layer residual distances, replay distances, router margins and expert-set differences, projection-input magnitudes |
 
 `tools/g4diag.cpp` is a diagnostic twin of the engine's scalar reference (`reference.cpp`), compiled

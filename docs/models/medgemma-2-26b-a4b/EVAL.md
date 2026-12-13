@@ -110,6 +110,12 @@ happened yet:
   --image-embd`), so the three-image E2 case at 70 cannot be measured against
   R1 with them. Until a probe takes several images, that case is reported as
   not measured; G5 is not narrowed by this note.
+- 2026-12-13, G5 frozen. The first BF16 G5 run at 1120 (sample CC0 chest
+  X-ray, 1110 image rows, 48 stored rows: 16 prompt rows after the image and
+  32 generated) measured mean KL(R1 || GPU) 4.5041e-02, top-1 47/48. The G5
+  limit for later runs, and for the Q8_0 file, is therefore mean KL
+  <= 4.505e-02 on that case (the measurement rounded up at the fourth
+  significant digit). Detail in [../../QUALITY.md](../../QUALITY.md#g5-on-the-sample-chest-x-ray).
 
 ## Order
 
