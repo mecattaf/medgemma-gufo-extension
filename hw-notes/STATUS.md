@@ -18,6 +18,13 @@ Sources, tests and manifest are identical between 6d170ed and the q8 head (only 
 | Q-G5 encoder reference rows | cpu-tested | ref.g4ve written (12:51 wall, 3.2 GB RSS) | medq8-g5-encoder-20261213T071111Z |
 | Q-G5 GPU + reference | measured | 2.100e-02 over 48 rows (limit 4.505e-02): PASS; prefill rows 6.276e-02, decode rows 1.207e-04; top-1 47/48 | medq8-gpu-3-image-parity-20261213T072510Z, medq8-g5-reference-20261213T073311Z; split $W/medgemma-q8.gpu/diag/g5-split.txt |
 
+| Release | published | public main d919589 = tag v0.2.0 (annotated 26db173); tree = q8 26fadbc minus hw-notes; digest sha256:c3dc6e80156aa46e1957f7a0214fbf4008842d6007c6a88e1d8c05b5771b6ed0 (clean clone) | |
+| URL install from the tag into an empty store | measured | rc 0, 49 s (`$W/medgemma-q8.url-smoke`) | |
+| URL smoke (evidence d) | measured | ready 9 s, id medgemma-2-26B-A4B-it-Q8_0, text `stop`, 39 tokens at 46.3 tok/s; copies in hw-notes/results/url-smoke-0.2.0/ (figures are in PR 91's body, not yet in the public docs: put them in the next release's docs) | medq8-url-smoke-20261213T074141Z |
+| Registry | filed | PR 91 branch add-medgemma-0.1.0 at 7e67e3d (releases newest first: 0.2.0 then 0.1.0; docs/registry-entry-0.2.0.json lists them oldest first, the registry check requires newest first); check and verify pass; CI check pass; title and body updated | |
+
+Device time used by family medq8: 770 s (kit `used.medq8`), about 11 minutes of the 60 budgeted.
+
 Payloads added: `medq8-g3diag.sh` (CPU lane, runs the follow-up's g4diag binary copied to `$W/medgemma-q8.gpu/diag/`,
 sha256 3e44c6c9..., source sha256 equal to docs/artifacts/gpu-0.1.0-g4-g5/tools/g4diag.cpp) and `medq8-g3analyze.py`.
 

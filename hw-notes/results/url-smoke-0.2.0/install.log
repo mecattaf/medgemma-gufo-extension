@@ -1,0 +1,371 @@
+WARNING: https://github.com/mecattaf/medgemma-gufo-extension@d91958917705609dd9d16eb251a913ed33aff476 has not been validated by the Gufo maintainers.
+It may contain malicious code, which runs while it builds and in every
+gufo command that loads it. Review the source before continuing.
+loading initial cache file <sdk>/gufo-0.41.0-sdk/lib/gufo/sdk/profile.cmake
+-- The C compiler identification is GNU 16.2.0
+-- The CXX compiler identification is GNU 16.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/<hash>-gcc-wrapper-16.2.0/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/<hash>-gcc-wrapper-16.2.0/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found ICU: /nix/store/<hash>-icu4c-78.3-dev/include (found version "78.3") found components: uc i18n
+-- gufo: unshipped discovered extension medgemma
+-- gufo: extension mode=discovery; included=[medgemma]; excluded=[]
+-- The HIP compiler identification is Clang 24.0.0
+-- Detecting HIP compiler ABI info
+-- Detecting HIP compiler ABI info - done
+-- Check for working HIP compiler: /nix/store/<hash>-rocm-toolchain/bin/clang - skipped
+-- Detecting HIP compile features
+-- Detecting HIP compile features - done
+-- Configuring done (4.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <store-root>/store/.staging/build
+[0/2] Re-checking globbed directories...
+[1/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/draft_policy.cpp.o
+[2/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/probe.cpp.o
+[3/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/vision/resize.cpp.o
+[4/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/vision/weights.cpp.o
+[5/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/config.cpp.o
+[6/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/argmax.hip.cpp.o
+[7/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/extension.cpp.o
+[8/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/prefill_embed.hip.cpp.o
+[9/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/draft_vocab.cpp.o
+[10/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/weights.cpp.o
+[11/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/tool_syntax.cpp.o
+<store-root>/store/.staging/source/tool_syntax.cpp: In function ‘std::optional<gufo::models::medgemma::ToolCall> gufo::models::medgemma::ParseToolCall(std::string_view, std::string*)’:
+<store-root>/store/.staging/source/tool_syntax.cpp:207:16: warning: missing initializer for member ‘gufo::models::medgemma::{anonymous}::Parser::error’ [-Wmissing-field-initializers]
+  207 |   Parser p{body};
+      |                ^
+<store-root>/store/.staging/source/tool_syntax.cpp: In function ‘std::optional<gufo::models::medgemma::PartialToolCall> gufo::models::medgemma::ParsePartialToolCall(std::string_view)’:
+<store-root>/store/.staging/source/tool_syntax.cpp:237:16: warning: missing initializer for member ‘gufo::models::medgemma::{anonymous}::Parser::error’ [-Wmissing-field-initializers]
+  237 |   Parser p{body};
+      |                ^
+<store-root>/store/.staging/source/tool_syntax.cpp:247:58: warning: missing initializer for member ‘gufo::models::medgemma::PartialToolCall::open_string’ [-Wmissing-field-initializers]
+  247 |                        .arguments = json::Value::object()};
+      |                                                          ^
+[12/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/cycle_trace.cpp.o
+[13/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/vision/prompt.cpp.o
+[14/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/candidates.hip.cpp.o
+[15/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/gemv.hip.cpp.o
+[16/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/gemv_quant.hip.cpp.o
+[17/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/text_contract.cpp.o
+<store-root>/store/.staging/source/text_contract.cpp: In function ‘void gufo::models::medgemma::ScanToolCalls(std::string_view, std::span<const std::basic_string_view<char> >, std::vector<gufo::ext::ScannedToolCall>*, std::vector<std::pair<long unsigned int, long unsigned int> >*, bool)’:
+<store-root>/store/.staging/source/text_contract.cpp:49:71: warning: missing initializer for member ‘gufo::ext::ScannedToolCall::arguments’ [-Wmissing-field-initializers]
+   49 |         ext::ScannedToolCall scanned{.name = call->name, .valid = true};
+      |                                                                       ^
+<store-root>/store/.staging/source/text_contract.cpp:49:71: warning: missing initializer for member ‘gufo::ext::ScannedToolCall::unfinished’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/text_contract.cpp:67:73: warning: missing initializer for member ‘gufo::ext::ScannedToolCall::arguments’ [-Wmissing-field-initializers]
+   67 |           .name = std::move(call->name), .valid = true, .complete = true};
+      |                                                                         ^
+<store-root>/store/.staging/source/text_contract.cpp:67:73: warning: missing initializer for member ‘gufo::ext::ScannedToolCall::unfinished’ [-Wmissing-field-initializers]
+[18/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp.o
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:621:3: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<256U, 2U, 4U, false>' requested here
+  621 |   WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, false>
+      |   ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:636:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<256U, 2U, 4U>' requested here
+  636 |     return Launch<256, 2, 4>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:616:7: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<512U, 4U, 1U, true>' requested here
+  616 |       WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, true>
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:640:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<512U, 4U, 1U>' requested here
+  640 |     return Launch<512, 4, 1>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:621:3: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<512U, 4U, 1U, false>' requested here
+  621 |   WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, false>
+      |   ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:640:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<512U, 4U, 1U>' requested here
+  640 |     return Launch<512, 4, 1>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+3 warnings generated when compiling for gfx1151.
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:621:3: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<256U, 2U, 4U, false>' requested here
+  621 |   WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, false>
+      |   ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:636:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<256U, 2U, 4U>' requested here
+  636 |     return Launch<256, 2, 4>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:616:7: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<512U, 4U, 1U, true>' requested here
+  616 |       WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, true>
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:640:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<512U, 4U, 1U>' requested here
+  640 |     return Launch<512, 4, 1>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:11: warning: variable 'v_following' is used uninitialized whenever 'if' condition is false [-Wsometimes-uninitialized]
+  555 |       if (t + 1 < kSliceSteps) {
+      |           ^~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:621:3: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::WmmaPrefillAttentionKernel<512U, 4U, 1U, false>' requested here
+  621 |   WmmaPrefillAttentionKernel<D, kHeads, kQueryBlocks, false>
+      |   ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:640:12: note: in instantiation of function template specialization 'gufo::models::medgemma::rocm::(anonymous namespace)::Launch<512U, 4U, 1U>' requested here
+  640 |     return Launch<512, 4, 1>(a, stream);
+      |            ^
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:561:15: note: uninitialized use occurs here
+  561 |       v_cur = v_following;
+      |               ^~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:555:7: note: remove the 'if' if its condition is always true
+  555 |       if (t + 1 < kSliceSteps) {
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/attention_wmma.hip.cpp:554:7: note: variable 'v_following' is declared here
+  554 |       v16h v_following;
+      |       ^
+3 warnings generated when compiling for host.
+[19/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_text.dir<store-root>/store/.staging/source/provider.cpp.o
+[20/43] Building CXX object CMakeFiles/gufo_ext_module_medgemma.dir/extensions/gufo_ext_module_medgemma/module.cpp.o
+[21/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/device_model.cpp.o
+<store-root>/store/.staging/source/hip/device_model.cpp: In static member function ‘static std::unique_ptr<gufo::models::medgemma::rocm::DeviceModel> gufo::models::medgemma::rocm::DeviceModel::Upload(const gufo::models::medgemma::ModelWeights&, const gufo::core::GgufReader&, const gufo::models::medgemma::DraftWeights*, const gufo::core::GgufReader*, std::span<const int>, gufo::models::medgemma::PrefillWeights, std::string*)’:
+<store-root>/store/.staging/source/hip/device_model.cpp:326:49: warning: missing initializer for member ‘gufo::models::medgemma::rocm::{anonymous}::Uploader::halves’ [-Wmissing-field-initializers]
+  326 |               m->bytes_, m->max_cols_, error_msg};
+      |                                                 ^
+[22/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/model_dir.cpp.o
+[23/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/prefill_quant_wave64.hip.cpp.o
+In file included from <store-root>/store/.staging/source/hip/ggml/prefill_quant_wave64.hip.cpp:5:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+1 warning generated when compiling for gfx1151.
+In file included from <store-root>/store/.staging/source/hip/ggml/prefill_quant_wave64.hip.cpp:5:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+1 warning generated when compiling for host.
+[24/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/tokenizer.cpp.o
+[25/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/gemv.hip.cpp.o
+[26/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/vision/encoder.hip.o
+[27/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/continuation_adapter.cpp.o
+<store-root>/store/.staging/source/continuation_adapter.cpp: In constructor ‘gufo::models::medgemma::ContinuationAdapter::ContinuationAdapter(std::shared_ptr<gufo::models::medgemma::Model>, uint32_t, gufo::cache::Identity)’:
+<store-root>/store/.staging/source/continuation_adapter.cpp:376:6: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  376 |   add(ContinuationPart::kTokens, 0,
+      |   ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  377 |       {.kind = cache::ComponentKind::kAppendRows,
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  378 |        .row_bytes = sizeof(TokenId),
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  379 |        .rows_per_chunk = kGlobalChunkRows});
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/continuation_adapter.cpp:392:65: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  392 |                                            .window_rows = window}
+      |                                                                 ^
+<store-root>/store/.staging/source/continuation_adapter.cpp:396:55: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  396 |                     .rows_per_chunk = kGlobalChunkRows});
+      |                                                       ^
+<store-root>/store/.staging/source/continuation_adapter.cpp:399:6: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  399 |   add(ContinuationPart::kLogits, 0,
+      |   ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  400 |       {.kind = cache::ComponentKind::kPrivateState,
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  401 |        .state_bytes = std::size_t{model_->VocabSize()} * sizeof(float)});
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/continuation_adapter.cpp:402:6: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  402 |   add(ContinuationPart::kHidden, 0,
+      |   ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  403 |       {.kind = cache::ComponentKind::kPrivateState,
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  404 |        .state_bytes = std::size_t{c.hidden_size} * sizeof(float)});
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<store-root>/store/.staging/source/continuation_adapter.cpp:405:6: warning: missing initializer for member ‘gufo::cache::ComponentDescriptor::id’ [-Wmissing-field-initializers]
+  405 |   add(ContinuationPart::kMetadata, 0,
+      |   ~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  406 |       {.kind = cache::ComponentKind::kPrivateState,
+      |       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  407 |        .state_bytes = sizeof(Metadata)});
+      |        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[28/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/executor.cpp.o
+<store-root>/store/.staging/source/hip/executor.cpp: In constructor ‘gufo::models::medgemma::rocm::Executor::Executor(const gufo::models::medgemma::rocm::DeviceModel&, uint32_t, uint32_t, uint32_t)’:
+<store-root>/store/.staging/source/hip/executor.cpp:296:19: warning: unused variable ‘c’ [-Wunused-variable]
+  296 |     const Config& c = model.config();
+      |                   ^
+[29/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma.dir<store-root>/store/.staging/source/chat_template.cpp.o
+[30/43] Linking CXX static library extensions/build/medgemma/build/libgufo_medgemma.a
+[31/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_text.dir<store-root>/store/.staging/source/drivers.cpp.o
+<store-root>/store/.staging/source/drivers.cpp: In function ‘std::shared_ptr<gufo::models::medgemma::Model> gufo::models::medgemma::{anonymous}::LoadModel(const gufo::ext::TextPromptOptions&, std::chrono::_V2::steady_clock::time_point)’:
+<store-root>/store/.staging/source/drivers.cpp:108:64: warning: missing initializer for member ‘gufo::models::medgemma::ModelOptions::draft_trace_path’ [-Wmissing-field-initializers]
+  108 |                        .min_draft_tokens = opt.min_draft_tokens};
+      |                                                                ^
+<store-root>/store/.staging/source/drivers.cpp: In function ‘int gufo::models::medgemma::RunGemma4Bench(const gufo::ext::TextBenchOptions&, const std::shared_ptr<const gufo::core::GgufReader>&, std::chrono::_V2::steady_clock::time_point)’:
+<store-root>/store/.staging/source/drivers.cpp:436:51: warning: missing initializer for member ‘gufo::models::medgemma::ModelOptions::draft_trace_path’ [-Wmissing-field-initializers]
+  436 |       .min_draft_tokens = options.min_draft_tokens};
+      |                                                   ^
+[32/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_text.dir<store-root>/store/.staging/source/runner.cpp.o
+<store-root>/store/.staging/source/runner.cpp: In member function ‘virtual gufo::ext::TextRunnerResourceClaim gufo::models::medgemma::{anonymous}::Runner::ResourceClaim() const’:
+<store-root>/store/.staging/source/runner.cpp:320:5: warning: missing initializer for member ‘gufo::ext::TextRunnerResourceClaim::demand_mapped_state_bytes’ [-Wmissing-field-initializers]
+  320 |     };
+      |     ^
+<store-root>/store/.staging/source/runner.cpp: In member function ‘virtual gufo::ext::TextDecodeSelection gufo::models::medgemma::{anonymous}::Runner::SelectNext(gufo::ext::TextRunnerState&, gufo::sampling::SamplerState&) const’:
+<store-root>/store/.staging/source/runner.cpp:562:40: warning: missing initializer for member ‘gufo::ext::TextDecodeSelection::logprobs’ [-Wmissing-field-initializers]
+  562 |       return {.stop = true, .piece = {}};
+      |                                        ^
+<store-root>/store/.staging/source/runner.cpp: In member function ‘virtual gufo::ext::TextDecodeStep gufo::models::medgemma::{anonymous}::Runner::DecodeStep(gufo::ext::TextRunnerState&, std::size_t, gufo::sampling::SamplerState&) const’:
+<store-root>/store/.staging/source/runner.cpp:608:45: warning: missing initializer for member ‘gufo::ext::TextDecodeStep::terminal_logprobs’ [-Wmissing-field-initializers]
+  608 |       return {.selections = {}, .stop = true};
+      |                                             ^
+<store-root>/store/.staging/source/runner.cpp: In function ‘std::shared_ptr<gufo::ext::TextModelRunner> gufo::models::medgemma::CreateGemma4TextRunner(const gufo::ext::TextRunnerOptions&, std::string*)’:
+<store-root>/store/.staging/source/runner.cpp:972:3: warning: missing initializer for member ‘gufo::models::medgemma::ModelOptions::draft_trace_path’ [-Wmissing-field-initializers]
+  972 |   };
+      |   ^
+[33/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/half_gemm.hip.cpp.o
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/half_gemm.hip.cpp.o
+[34/43] Building CXX object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/engine.cpp.o
+<store-root>/store/.staging/source/engine.cpp: In member function ‘bool gufo::models::medgemma::Session::DecodeStep(std::size_t, gufo::sampling::SamplerState&, DecodeResult*, std::string*, bool)’:
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::rows’ [-Wmissing-field-initializers]
+ 1206 |               .stop_at_eos = stop_at_eos};
+      |                                         ^
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::proposals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::siblings’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::sibling_signals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::signals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::trace’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1206:41: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::draft’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp: In static member function ‘static bool gufo::models::medgemma::Session::DecodeBatch(std::span<BatchDecode>)’:
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::rows’ [-Wmissing-field-initializers]
+ 1814 |                       .stop_at_eos = d.stop_at_eos};
+      |                                                   ^
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::proposals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::siblings’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::sibling_signals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::signals’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::trace’ [-Wmissing-field-initializers]
+<store-root>/store/.staging/source/engine.cpp:1814:51: warning: missing initializer for member ‘gufo::models::medgemma::Session::Cycle::draft’ [-Wmissing-field-initializers]
+[35/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/wmma_gemv.hip.cpp.o
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/wmma_gemv.hip.cpp.o
+[36/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/moe_prefill.hip.cpp.o
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/moe_prefill.hip.cpp.o
+[37/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/kernels.hip.cpp.o
+In file included from <store-root>/store/.staging/source/hip/kernels.hip.cpp:13:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+<store-root>/store/.staging/source/hip/kernels.hip.cpp:375:17: warning: unused function 'NormRopeHead' [-Wunused-function]
+  375 | __device__ void NormRopeHead(float* buf, const float* weight, std::uint32_t dim,
+      |                 ^~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/kernels.hip.cpp:419:17: warning: unused function 'FoldKeyWeight' [-Wunused-function]
+  419 | __device__ void FoldKeyWeight(float* buf, std::uint32_t dim,
+      |                 ^~~~~~~~~~~~~
+3 warnings generated when compiling for gfx1151.
+Job completed: <store-root>/tmp/kernels-gfx1151-aea333.o
+ld.lld: warning: source/hip/kernels.hip.cpp:864:0: failed to meet occupancy target given by 'amdgpu-waves-per-eu' in '_ZN4gufo6models8medgemma4rocm12_GLOBAL__N_123RowSplitAttentionKernelILi512ELi8ELi4ELi1ELi1EEEvNS2_13AttentionArgsEjj': desired occupancy was 8, final occupancy is 6
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+In file included from <store-root>/store/.staging/source/hip/kernels.hip.cpp:13:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+<store-root>/store/.staging/source/hip/kernels.hip.cpp:375:17: warning: unused function 'NormRopeHead' [-Wunused-function]
+  375 | __device__ void NormRopeHead(float* buf, const float* weight, std::uint32_t dim,
+      |                 ^~~~~~~~~~~~
+<store-root>/store/.staging/source/hip/kernels.hip.cpp:419:17: warning: unused function 'FoldKeyWeight' [-Wunused-function]
+  419 | __device__ void FoldKeyWeight(float* buf, std::uint32_t dim,
+      |                 ^~~~~~~~~~~~~
+3 warnings generated when compiling for host.
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/kernels.hip.cpp.o
+[38/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/moe.hip.cpp.o
+<store-root>/store/.staging/source/hip/moe.hip.cpp:39:25: warning: unused function 'BlockSum' [-Wunused-function]
+   39 | __device__ inline float BlockSum(float v, float* scratch) {
+      |                         ^~~~~~~~
+1 warning generated when compiling for gfx1151.
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+<store-root>/store/.staging/source/hip/moe.hip.cpp:39:25: warning: unused function 'BlockSum' [-Wunused-function]
+   39 | __device__ inline float BlockSum(float v, float* scratch) {
+      |                         ^~~~~~~~
+1 warning generated when compiling for host.
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/moe.hip.cpp.o
+[39/43] Building HIP object extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp.o
+In file included from <store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:6:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:243:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  243 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+2 warnings generated when compiling for gfx1151.
+Job completed: /nix/store/<hash>-rocm-toolchain/bin/clang-linker-wrapper
+In file included from <store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:6:
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hpp:389:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  389 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:67:66: warning: unused parameter 'a' [-Wunused-parameter]
+   67 | __device__ __forceinline__ int32x8_t Wmma_16x16x16_iu8(int32x4_t a, int32x4_t b,
+      |                                                                  ^
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:67:79: warning: unused parameter 'b' [-Wunused-parameter]
+   67 | __device__ __forceinline__ int32x8_t Wmma_16x16x16_iu8(int32x4_t a, int32x4_t b,
+      |                                                                               ^
+<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp:243:16: warning: argument to '#pragma unroll' should not be in parentheses in CUDA C/C++ [-Wcuda-compat]
+  243 | #pragma unroll(BK <= 2 ? BK : 1)
+      |                ^
+4 warnings generated when compiling for host.
+Job completed: extensions/build/medgemma/build/CMakeFiles/gufo_medgemma_hip.dir<store-root>/store/.staging/source/hip/ggml/prefill_quant_gemm.hip.cpp.o
+[40/43] Linking HIP static library extensions/build/medgemma/build/libgufo_medgemma_hip.a
+[41/43] Linking HIP static library extensions/build/medgemma/build/libgufo_medgemma_text.a
+[42/43] Linking HIP shared module extension-modules/gufo-ext-medgemma.so
+Installed medgemma 0.2.0 (https://github.com/mecattaf/medgemma-gufo-extension@d91958917705609dd9d16eb251a913ed33aff476)
+install rc=0 seconds=49 rev=d91958917705609dd9d16eb251a913ed33aff476

@@ -1,0 +1,2 @@
+ready=1 after=9s
+reported_model_id=medgemma-2-26B-A4B-it-Q8_0

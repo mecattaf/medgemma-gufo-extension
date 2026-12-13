@@ -1,0 +1,10 @@
+{
+ "step": "medq8-url-smoke",
+ "rc": 0,
+ "started": "2026-12-13T07:41:41Z",
+ "ended": "2026-12-13T07:43:14Z",
+ "peak_gtt": 30393274368,
+ "min_avail_kib": 96580532,
+ "contention": false,
+ "note": "payload finished"
+}

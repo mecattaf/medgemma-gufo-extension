@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"medgemma-2-26B-A4B-it-Q8_0","object":"model","created":1797147793,"owned_by":"gufo","context_length":8192,"architecture":{"input_modalities":["text","image"]}}]}
