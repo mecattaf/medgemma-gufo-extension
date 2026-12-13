@@ -3,7 +3,7 @@
 // build it; it is compiled by hand against the extension's static libraries.
 //
 //   g4diag --model GGUF --tokens-in T.i32 --out-dir DIR [--act-half]
-//          [--replay TAPS]
+//          [--replay TAPS] [--swap L:R:E[,L:R:E...]]
 //
 // The arithmetic is reference.cpp's with stored K/V rounded through binary16
 // (R1's --half-kv). --act-half also rounds the input of every binary16
@@ -21,10 +21,14 @@
 // Both modes write DIR/router.tsv (per layer and row the ten largest router
 // logits: layer row rank expert logit) and DIR/maxabs.tsv (per layer, row and
 // projection input: the largest magnitude and the count above 65504).
+// --swap L:R:E: in layer L, row R takes expert E as its last routed expert
+// (in place of the expert ranked experts_used) when E is not already chosen;
+// used to test which routing a device run took.
 #include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <cmath>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <filesystem>
@@ -33,7 +37,10 @@
 #include <gufo/ext/gguf_reader.hpp>
 #include <iomanip>
 #include <iostream>
+#include <set>
+#include <sstream>
 #include <string>
+#include <tuple>
 #include <vector>
 
 #include "tests/logit_file.hpp"
@@ -95,6 +102,8 @@ public:
     keys_.assign(w_.config.num_layers, {});
     values_.assign(w_.config.num_layers, {});
   }
+
+  std::set<std::tuple<std::uint32_t, std::size_t, std::size_t>> swaps;
 
   void Embed(const std::vector<std::int32_t>& tokens, std::vector<float>& x) {
     const std::size_t d = w_.config.hidden_size;
@@ -384,6 +393,15 @@ private:
         router_ << l << '\t' << r << '\t' << j << '\t' << order[j] << '\t'
                 << std::setprecision(9) << lg[order[j]] << '\n';
       }
+      for (const auto& [sl, sr, se] : swaps) {
+        if (sl != l || sr != r) {
+          continue;
+        }
+        const auto at = std::find(order.begin(), order.end(), se);
+        if (at - order.begin() >= static_cast<std::ptrdiff_t>(c.experts_used)) {
+          std::iter_swap(order.begin() + (c.experts_used - 1), at);
+        }
+      }
       const double top = lg[order[0]];
       double total = 0.0;
       for (std::size_t j = 0; j < c.experts_used; ++j) {
@@ -421,7 +439,7 @@ private:
 
 int main(int argc, char** argv) {
   namespace g4 = gufo::models::medgemma;
-  std::string model, tokens_in, out_dir, replay;
+  std::string model, tokens_in, out_dir, replay, swap_arg;
   bool act_half = false;
   for (int i = 1; i < argc; ++i) {
     const std::string arg = argv[i];
@@ -440,6 +458,8 @@ int main(int argc, char** argv) {
       act_half = true;
     else if (arg == "--replay")
       replay = value();
+    else if (arg == "--swap")
+      swap_arg = value();
     else {
       std::cerr << "unknown argument " << arg << '\n';
       return 2;
@@ -474,6 +494,16 @@ int main(int argc, char** argv) {
     router << "layer\trow\trank\texpert\tlogit\n";
     maxabs << "layer\trow\tgroup\texpert\tmaxabs\tover65504\n";
     g4::diag::Diag diag(*weights, act_half, router, maxabs);
+    for (std::stringstream list(swap_arg); list.good();) {
+      std::string item;
+      std::getline(list, item, ',');
+      if (item.empty())
+        continue;
+      unsigned l = 0, r = 0, e = 0;
+      if (std::sscanf(item.c_str(), "%u:%u:%u", &l, &r, &e) != 3)
+        throw std::runtime_error("--swap takes L:R:E[,L:R:E...]");
+      diag.swaps.insert({l, r, e});
+    }
     std::vector<float> trace(std::size_t{layers} * n * d);
     const auto start = std::chrono::steady_clock::now();
     std::vector<float> x;
@@ -523,7 +553,8 @@ int main(int argc, char** argv) {
             .count();
     std::cout << n << " tokens in " << seconds << " s"
               << (act_half ? " (binary16 projection inputs)" : "")
-              << (replay.empty() ? "" : " (replay)") << '\n';
+              << (replay.empty() ? "" : " (replay)")
+              << (swap_arg.empty() ? "" : " swaps " + swap_arg) << '\n';
     return 0;
   } catch (const std::exception& e) {
     std::cerr << "g4diag: " << e.what() << '\n';
