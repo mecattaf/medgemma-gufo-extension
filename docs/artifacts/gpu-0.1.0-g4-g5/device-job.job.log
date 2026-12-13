@@ -1,0 +1,2 @@
+job med2-gpu-6-g5-prefill-diag start 2026-12-13T05:57:45Z lane=gpu payload=<kit>/payloads/med2-gpu-6-g5-prefill-diag.sh max=2400 need=54GiB wait=3600s
+admitted: slot=gpu need=54GiB running cpu jobs=0GiB device share=0GiB at 05:57:45Z

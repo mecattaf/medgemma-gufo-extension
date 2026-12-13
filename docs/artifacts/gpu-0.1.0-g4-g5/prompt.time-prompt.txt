@@ -1,0 +1,23 @@
+	Command being timed: "env GUFO_EXTENSIONS_DIR=<modules>/store HOME=<modules>/home <sdk>/gufo-0.41.0/bin/gufo prompt -v --model <model-dir> -c 131072 --temperature 0 -n 128 -p Describe the typical findings of lobar pneumonia on a chest X-ray."
+	User time (seconds): 15.17
+	System time (seconds): 13.41
+	Percent of CPU this job got: 5%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 8:31.56
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3518304
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 185
+	Minor (reclaiming a frame) page faults: 783014
+	Voluntary context switches: 13388
+	Involuntary context switches: 6789
+	Swaps: 0
+	File system inputs: 101595192
+	File system outputs: 57248
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

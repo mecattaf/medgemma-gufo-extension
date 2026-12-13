@@ -1,0 +1,10 @@
+{
+ "step": "med2-g4diag-b",
+ "rc": 1,
+ "started": "2026-12-13T06:18:59Z",
+ "ended": "2026-12-13T06:43:29Z",
+ "peak_gtt": 55839805440,
+ "min_avail_kib": 67124180,
+ "contention": false,
+ "note": "payload finished"
+}

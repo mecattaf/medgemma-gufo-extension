@@ -1,0 +1,11 @@
+== vision-encoder start 05:57:45
+gpu encode 1776x1440 (1110 rows): 1337.5 ms
+vs <run>/img/g5/ref.g4ve: worst row cosine 0.999806  rel rms 2.617e-03  max abs 1.263e-01
+== vision-encoder rc=0 end 05:57:48
+== generate start 05:57:48
+image 1776x1440: 1110 rows, encoded in 1302.39 ms
+prefill 1131 tokens: 427.806 ms
+This is a posterior-anterior (PA) chest X-ray. The image shows the lungs, heart, and surrounding structures. The lungs appear clear, with
+image0.rgb 1776 1440
+PASS
+== generate rc=0 end 06:05:17
