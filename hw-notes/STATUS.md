@@ -1,4 +1,44 @@
-# STATUS, medgemma-q8 package q8-ref (P2)
+# STATUS, medgemma-q8 (integrated branch q8; P4)
+
+Head of branch q8 when the build and tests below ran: `879f1480119e59dbcd7e18b3a450c4dcfe498072` (the commit that adds this file follows it; `git ls-remote dev q8` shows the final head).
+Merged: q8-engine (be26f90), q8-docs (119f0c6), q8-ref (54a2003), plus one fix in hw-notes (serve_smoke sends the reported model id).
+Base: **based on v0.1.0; recheck before publishing.** `git ls-remote --tags` of the public repo shows only v0.1.0 (2026-12-13 08:05) and
+medgemma-followup.md says "no release 0.1.1". If v0.1.1 appears: `git fetch origin --tags && git merge v0.1.1`, keep both CHANGELOG entries and both
+VENDORED sections, version stays 0.2.0, rebuild, and rerun `medq8-r1-e1` only if reference.cpp or its inputs changed.
+
+## For the hardware agent, first
+
+- Nothing from P1, P2 or P3 is left undone on the CPU side. Not run anywhere: every device payload, Q-G3, Q-G4, Q-IMG, Q-S1, Q-G9, Q-G5, url-smoke.
+- Fixed here: `medq8-serve_smoke.py` posted `"model": "medgemma"` (Gufo 0.41.0 answers 404 for any id but the served one). It now takes `--model`,
+  and `medq8-gpu-1-serve-parity.sh` passes the id read from `/v1/models` (fallback `medgemma-2-26B-A4B-it-Q8_0`). Copies in `$K/payloads/` updated and byte-equal.
+- Staged tree `$W/medgemma-q8` is the branch at the head named in `$W/medgemma-q8.staged-head.txt` (a hw-notes-only commit may follow it; sources are identical).
+  Build dir `$W/medgemma-q8.build` (all 30 manifest targets built), module store `$W/medgemma-q8.modules-1` (medgemma 0.2.0 installed). Use `MODN=2` for a new head.
+- The 0.2.0 Q8_0 sidecar link in `MD` points at the Library copy of the BF16 sidecar: do not evict `gufoext-medgemma-2-26b-a4b-it-bf16-gguf`.
+
+## Labels
+
+| Item | Label | Where |
+|---|---|---|
+| Sources of 0.2.0 (probe, served id, sidecar remedy, manifest) | written, compiled (all 30 targets, HIP included, 50 s, -j24, peak 9.1 GB), cpu-tested | `$W/medgemma-q8.logs/q8-integrate-{configure,build}-20261213T070704.log` |
+| CPU ctest `-L cpu -LE 'gpu\|hip\|npu' -R '^medgemma\.'` | cpu-tested: 13/13 passed, 0 failed; `medgemma.artifact` ran on the Q8_0 file (not skipped), `medgemma.model_dir` claimed MD (served id `medgemma-2-26B-A4B-it-Q8_0`) and rejected the Q8_0 sidecar with the remedy | `q8-integrate-ctest-cpu-20261213T080811.log` |
+| `gufo extension install` into the empty store, `gufo diagnose --section extensions` | cpu-tested (no model load): lists `medgemma 0.2.0`, provider `medgemma2: available` | `q8-integrate-install.log`, `q8-integrate-diagnose.log` |
+| R1-Q8 (scalar reference over the Q8_0 file, 3 ids) | reference-captured (P2): token files byte-equal to 0.1.0's, sha256 equals the pin | kit `$K/out/medq8-r1-e1-20261213T062641Z`; `$W/medgemma-q8.gpu/r1/` |
+| Q-X1 (R1-Q8 vs R1-BF16) | cpu-tested, information: mean KL 3.98e-02 / 3.33e-02 / 1.36e-01 | `hw-notes/results/q8-vs-bf16.txt` |
+| Q-X2 (llama.cpp b11719 CPU vs R1-Q8) | cpu-tested, information: mean KL 6.93e-02 / 3.46e-02 / 9.21e-02 | kit `$K/out/medq8-llama-e1-20261213T065059Z`; `hw-notes/results/llama-vs-r1.txt` |
+| Device payloads (gpu-1-serve-parity, gpu-2-speed, gpu-3-image-parity, g5-encoder, g5-reference, url-install, url-smoke) | written, `bash -n` clean, NOT run | `hw-notes/payloads/`, `$K/payloads/` (byte-equal) |
+| Q-G3, Q-G4, Q-IMG, Q-S1, Q-G9, Q-G5 | not run | |
+
+## Checks (P4)
+
+- Banned constructs over the tree outside hw-notes: none in C++ or CMake (no execute_process, FetchContent, network or process launching; getenv only in tests/).
+  The `tools/*.py` helpers and `http` strings in docs are unchanged from 0.1.0 and are not built targets.
+- Scrub (compute-host, /home/, /mnt/, /tmp/, /var/tmp, storage host, journal, personal names) over the tree outside hw-notes and over the new commit messages: 0 hits.
+- Every path in extension.json `licenses` exists; `docs/registry-entry-0.2.0.json` parses.
+- Docs vs code: model ids, the Q8_0 id rule, the file types 32 and 7, the sidecar remedy text and test names agree.
+- RECIPES.md: every repo path it names exists in the staged tree; every kit file exists; payload copies equal the branch.
+
+## Older notes (P2)
+
 
 Labels: written / compiled / cpu-tested / reference-captured / measured. Nothing here is "measured" on a device.
 
