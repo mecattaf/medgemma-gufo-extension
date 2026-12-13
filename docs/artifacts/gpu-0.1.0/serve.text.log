@@ -1,0 +1,1 @@
+s01-chat: finish=stop checks={"finish_reason": "stop", "stopped": true, "raw_control_in_content": []} answer='I can assist you with a wide range of tasks, including answering questions, analyzing text and images, and generating creative or technical content.'

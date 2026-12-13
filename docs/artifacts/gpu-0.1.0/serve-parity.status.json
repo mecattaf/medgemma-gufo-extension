@@ -1,0 +1,10 @@
+{
+ "step": "med2-gpu-5-serve-parity",
+ "rc": 0,
+ "started": "2026-12-13T03:44:18Z",
+ "ended": "2026-12-13T04:16:41Z",
+ "peak_gtt": 56407388160,
+ "min_avail_kib": 51365380,
+ "contention": false,
+ "note": "payload finished"
+}

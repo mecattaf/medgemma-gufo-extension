@@ -1,0 +1,1 @@
+{"object":"list","data":[{"id":"medgemma","object":"model","created":1797134580,"owned_by":"gufo","context_length":131072,"architecture":{"input_modalities":["text","image"]}}]}

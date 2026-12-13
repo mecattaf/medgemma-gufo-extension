@@ -1,0 +1,14 @@
+{
+ "rows": 22,
+ "kl_mean": 1.9142303280081662e-05,
+ "kl_max": 0.00016778984791468047,
+ "kl_max_position": 12,
+ "tv_mean": 0.0015956930682386112,
+ "tv_max": 0.007800251150968531,
+ "top1_agreement": "22/22",
+ "max_abs_logit_diff": 0.7488203048706055,
+ "nonfinite": 0,
+ "top1_differences": [],
+ "reference": "e1-genoa.g4lg",
+ "candidate": "e1-genoa-prefill.g4lg"
+}

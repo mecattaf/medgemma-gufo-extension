@@ -1,0 +1,8 @@
+== e1-genoa start 00:11:19
+22 tokens in 4080.35 s
+PASS
+== e1-genoa rc=0 end 01:19:21
+== e1-mi-types start 01:19:21
+33 tokens in 251.152 s
+PASS
+== e1-mi-types rc=0 end 01:23:34

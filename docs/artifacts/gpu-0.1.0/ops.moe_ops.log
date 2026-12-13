@@ -1,0 +1,82 @@
+routing: 89 expert groups for 16 rows
+NaN routing: ids in range at 128 and 256 experts
++INF routing: finite weights at 128 and 256 experts
+Q4_K 1408x2816: 8 experts 204.894 us (87.0799 GB/s); 5 rows 804.659 us
+Q5_K 1408x2816: 8 experts 215.737 us (101.082 GB/s); 5 rows 850.63 us
+Q6_K 1408x2816: 8 experts 198.983 us (130.764 GB/s); 5 rows 761.457 us
+Q8_0 1408x2816: 8 experts 209.801 us (160.638 GB/s); 5 rows 809.113 us
+F16 1408x2816: 8 experts 341.047 us (186.012 GB/s); 5 rows 1406.18 us
+Q4_0 1408x2816: 8 experts 97.9966 us (182.069 GB/s); 5 rows 413.702 us
+Q5_1 2816x704: 8 experts 78.0678 us (152.365 GB/s); 5 rows 261.384 us
+Q8_0 2816x704: 8 experts 92.7941 us (181.595 GB/s); 5 rows 406.514 us
+F16 2816x704: 8 experts 180.59 us (175.643 GB/s); 5 rows 741.255 us
+Q4_0 2816x704: 8 experts 107.727 us (82.8118 GB/s); 5 rows 383.874 us
+Q5_0 2816x704: 8 experts 127.65 us (85.4173 GB/s); 5 rows 426.123 us
+routed prefill Q4_K: compact copy identical
+routed prefill Q4_K: error 4.42768e-05
+routed prefill Q5_K: compact copy identical
+routed prefill Q5_K: error 4.36702e-05
+routed prefill Q6_K: compact copy identical
+routed prefill Q6_K: error 4.918e-05
+routed prefill Q8_0: error 2.54285e-05
+routed prefill F16: error 1.00185e-06
+routed prefill Q4_0: error 1.88146e-05
+routed prefill Q5_1: error 5.08877e-05
+routed prefill Q8_0: error 5.28672e-05
+routed prefill F16: error 5.33498e-07
+routed prefill Q4_0: error 4.93303e-05
+routed prefill Q5_0: error 4.91518e-05
+Q4_K grouped 2000x2816 at 1 rows: identical
+Q4_K grouped 2000x2816 at 8 rows: identical
+Q4_K grouped 2000x2816 at 9 rows: identical
+Q4_K grouped 2000x2816 at 32 rows: identical
+Q4_K grouped 2000x2816 at 33 rows: identical
+Q4_K grouped 2000x2816 at 97 rows: identical
+Q4_K grouped 2000x2816 at 111 rows: identical
+Q4_K grouped 2000x2816 at 112 rows: identical
+Q4_K grouped 2000x2816 at 113 rows: identical
+Q4_K grouped 2000x2816 at 300 rows: identical
+Q4_K grouped 2000x2816 at 511 rows: identical
+Q4_K grouped 2000x2816 at 512 rows: identical
+Q4_K grouped 2000x2816 at 513 rows: identical
+Q4_K grouped 2000x2816 at 2048 rows: identical
+dense prefill Q4_K: equals routed
+Q5_K grouped 2000x2816 at 1 rows: identical
+Q5_K grouped 2000x2816 at 97 rows: identical
+Q5_K grouped 2000x2816 at 300 rows: identical
+Q5_K grouped 2000x2816 at 513 rows: identical
+dense prefill Q5_K: equals routed
+Q6_K grouped 2000x2816 at 1 rows: identical
+Q6_K grouped 2000x2816 at 97 rows: identical
+Q6_K grouped 2000x2816 at 300 rows: identical
+Q6_K grouped 2000x2816 at 513 rows: identical
+dense prefill Q6_K: equals routed
+dense prefill Q8_0: equals routed
+Q6_K grouped 4100x2816 at 1 rows: identical
+Q6_K grouped 4100x2816 at 97 rows: identical
+Q6_K grouped 4100x2816 at 300 rows: identical
+Q6_K grouped 4100x2816 at 513 rows: identical
+dense prefill Q6_K: equals routed
+Q4_0 grouped 2000x2816 at 1 rows: identical
+dense prefill Q4_0 2000x2816, 1 rows: error 1.45235e-05
+Q4_0 grouped 2000x2816 at 97 rows: identical
+dense prefill Q4_0 2000x2816, 97 rows: error 1.87479e-05
+Q4_0 grouped 2000x2816 at 300 rows: identical
+dense prefill Q4_0 2000x2816, 300 rows: error 2.25183e-05
+Q4_0 grouped 2000x2816 at 513 rows: identical
+dense prefill Q4_0 2000x2816, 513 rows: error 2.32566e-05
+dense prefill Q4_0 2816x2112, 1 rows: error 1.66342e-05
+dense prefill Q4_0 2816x2112, 97 rows: error 2.08025e-05
+dense prefill Q4_0 2816x2112, 300 rows: error 2.66295e-05
+dense prefill Q4_0 2816x2112, 513 rows: error 2.82846e-05
+Q4_0 dense 2816x2112: error 2.13522e-08; 1 row 53.8672 us (62.1048 GB/s); 5 rows 107.423 us, 8 rows 147.437 us, 16 rows 282.568 us
+dense prefill Q5_0 2000x2816, 1 rows: error 1.35516e-05
+dense prefill Q5_0 2000x2816, 97 rows: error 2.22357e-05
+dense prefill Q5_0 2000x2816, 300 rows: error 2.17139e-05
+dense prefill Q5_0 2000x2816, 513 rows: error 2.3249e-05
+dense prefill Q5_0 2816x2112, 1 rows: error 2.13919e-05
+dense prefill Q5_0 2816x2112, 97 rows: error 2.21788e-05
+dense prefill Q5_0 2816x2112, 300 rows: error 2.50919e-05
+dense prefill Q5_0 2816x2112, 513 rows: error 2.68394e-05
+Q5_0 dense 2816x2112: error 2.82133e-08; 1 row 57.808 us (70.7312 GB/s); 5 rows 111.478 us, 8 rows 150.214 us, 16 rows 283.532 us
+PASS
