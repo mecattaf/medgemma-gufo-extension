@@ -41,9 +41,11 @@ tensor table, at the published file size, through `Config::FromGguf`,
 `ModelWeights::Bind` and the vision sidecar check; the payload was not read.
 SHA-256 of every file: [identities](artifacts/model-identities.json).
 
-**Served precision: BF16**, with the BF16 sidecar. This extension serves only
-the BF16 pair; the other files in the table are listed because their headers
-were checked, and are not accepted by the extension's directory probe.
+**Served precision (0.2.0): BF16 or Q8_0**, in both cases with the BF16 sidecar. The extension
+serves the BF16 text file and the Q8_0 text file; the Q8_0 sidecar is not supported. The Q6_K
+and Q4_K_M files are listed because their headers were checked, and are not accepted by the
+extension's directory probe. Q8_0 is ggml-org's quantization of the BF16 file, not Google's
+bytes. (0.1.0 served BF16 only.)
 
 Unsloth also converts MedGemma 2 (`unsloth/medgemma-2-26B-A4B-it-GGUF`, revision `355d36e8`). Their headers were not recorded or bound here.
 
@@ -158,7 +160,7 @@ therefore sizes for `--context 131072`, as the example above uses. The files'
 `context_length` of 262144 is the architecture's limit, beyond Google's
 validation.
 
-| Item | BF16 | Q8_0 (not served) |
+| Item | BF16 | Q8_0 (served from 0.2.0; sidecar BF16) |
 | --- | ---: | ---: |
 | Text weights (tensor payload; BF16 projections and experts become binary16 in place, same size) | 47.02 GiB | 25.00 GiB |
 | of which experts / projections / embedding / F32 norms, router and scales | 42.54 / 3.06 / 1.37 / 0.04 GiB | |

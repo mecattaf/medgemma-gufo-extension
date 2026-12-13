@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0
+
+Adds the Q8_0 form of MedGemma 2 26B-A4B-it beside BF16. BF16 is unchanged.
+
+- New model id `medgemma-2-26B-A4B-it-Q8_0`, reported by a loaded Q8_0 model; the BF16 id
+  `medgemma-2-26B-A4B-it` is unchanged. Still one provider (`medgemma2`) and one artifact key
+  (`manifest:medgemma-2-26B-A4B-it`).
+- The directory probe now claims a directory whose text GGUF has file type BF16 or Q8_0. Q6_K and
+  Q4_K_M are not claimed.
+- The Q8_0 text file is served with the BF16 vision sidecar. The Q8_0 sidecar is not supported (it
+  stores Q8_0 and F16 matrices the encoder does not load); a directory holding it fails to load
+  with a message naming the BF16 sidecar.
+- Catalogue: `quantization` is `["BF16", "Q8_0"]`; the description names both.
+- Q8_0 uses the engine's existing quantized path as vendored; no kernel is new.
+- Documentation: Q8_0 pins in `docs/WEIGHTS.md`, new gates Q-S1 and Q-IMG in `docs/models/medgemma-2-26b-a4b/EVAL.md`
+  (no existing limit changed), and a 0.2.0 section in `docs/QUALITY.md`.
+- Device results for Q8_0 are recorded in `docs/QUALITY.md` only where measured; every other cell
+  reads `not run`.
+
 ## 0.1.0
 
 First release.
