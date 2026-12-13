@@ -46,6 +46,9 @@ gufo prompt --model <dir> -c 131072 --temperature 0 -n 128 -p "Describe pneumoni
 gufo serve llm --model <dir> --context 131072
 ```
 
+Only the `gufo serve llm` route was run on the device (see [docs/QUALITY.md](docs/QUALITY.md));
+`gufo prompt` uses the same runner but has not been run.
+
 The server speaks the OpenAI chat completion API. A text request:
 
 ```sh
