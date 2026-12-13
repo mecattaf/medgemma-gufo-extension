@@ -1,1 +1,1 @@
-(no amdgpu/reset/oom lines, or journal not permitted)
+(no amdgpu reset, ring timeout, page fault or OOM line found in the kernel log for the job, or the kernel log was not readable)
