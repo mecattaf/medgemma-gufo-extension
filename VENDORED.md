@@ -149,3 +149,48 @@ text, `tests/vision_encoder_test.cpp` comment) are reworded to say "the GPU" and
 - `tests/gpu_probe.cpp`: `--batch SPEC` runs several token files, each on a
   fresh session, after one model load (one line per run: token file, chunk,
   logits output, optional residual taps).
+
+## 10. Release 0.2.0: the Q8_0 text file
+
+Audit of the quantized path (v0.1.0 against `5a6a986`, after the renames of
+section 1): `weights.cpp`, `engine.cpp`, `hip/device_model.cpp` and
+`reference.cpp` (and their headers) are identical to upstream, so no
+quantized branch was removed; every `hip/` and `hip/ggml/` kernel unit is
+identical too. `hip/executor.cpp` differs only by section 9's block in
+`Executor::Project`, taken only when `w.type == kBF16 && rows > 1`: Q8_0
+keeps upstream's WMMA, batched and prefill GEMMs. At upload only BF16
+tensors are rewritten as binary16 (`Uploader::Half` returns for any other
+type; F16 is already binary16), so Q8_0 blocks are copied as stored.
+Nothing needed fixing.
+
+Changes against v0.1.0:
+
+- `model_dir.hpp` / `model_dir.cpp`: `IsMedGemmaText` accepts
+  `general.file_type` 32 (`LLAMA_FTYPE_MOSTLY_BF16`) or 7
+  (`LLAMA_FTYPE_MOSTLY_Q8_0`); every other rule of section 4 is unchanged
+  and other quantizations (Q4_K_M 15, Q6_K 18, ...) stay unclaimed. The
+  resolution error reads "is not a MedGemma 2 26B-A4B BF16 or Q8_0 GGUF
+  (general.file_type N)". New `ServedModelId`: `general.name` for the BF16
+  file (as in 0.1.0) and for unclaimed types, `general.name` + `-Q8_0` for
+  the Q8_0 file. When the caller names no sidecar, `ResolveRunnerOptions`
+  now passes the directory's single `mmproj-*.gguf` through upstream's
+  vision loader (`vision::Weights::Resolve`, at the text file's
+  `gemma4.embedding_length`) before the text model loads; a rejected or
+  unreadable sidecar fails with the loader's message followed by the remedy
+  (this release runs the BF16 vision sidecar,
+  `mmproj-medgemma-2-26B-A4B-it-BF16.gguf`, with both text files).
+  ggml-org's Q8_0 sidecar quantizes the projections and is rejected there.
+- `engine.cpp`: `Model::ModelName()` returns `ServedModelId` (still
+  `gemma4` for a file without `general.name`). It feeds only the runner
+  descriptor's `model_id` and the unregistered drivers' printouts; the
+  session-snapshot identity is keyed on the artifact fingerprint, so the two
+  files never share snapshots in any case.
+- `extension.json`: version `0.2.0`; `model_ids`
+  `["medgemma-2-26B-A4B-it", "medgemma-2-26B-A4B-it-Q8_0"]`. Key, options,
+  targets, licences and `api_version` unchanged.
+- `tests/model_dir_test.cpp`: a Q8_0 directory is claimed and resolves;
+  file types 15 and 18 and a header without a file type are rejected; the id
+  rule; the sidecar check and its message; with `GUFO_MEDGEMMA_MODEL`, the
+  real directory reports its id, and each sidecar beside the file the GGUF
+  resolves to is paired with it (BF16 accepted, Q8_0 rejected with the
+  remedy). `extension.cmake`: comments only.

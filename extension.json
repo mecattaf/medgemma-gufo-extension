@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "medgemma",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "api_version": ">= 0.3.76",
   "entry": "medgemma_register",
   "registration_target": "gufo_medgemma",
@@ -12,7 +12,7 @@
       "id": "medgemma2",
       "capability": "text_generation",
       "keys": ["manifest:medgemma-2-26B-A4B-it"],
-      "model_ids": ["medgemma-2-26B-A4B-it"],
+      "model_ids": ["medgemma-2-26B-A4B-it", "medgemma-2-26B-A4B-it-Q8_0"],
       "speculative": [],
       "target": "gufo_medgemma_text",
       "entry": "medgemma_provider_register"

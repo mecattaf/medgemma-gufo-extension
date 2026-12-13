@@ -20,6 +20,7 @@
 #include "hip/device_model.hpp"
 #include "hip/executor.hpp"
 #include "hip/ggml/token.hpp"
+#include "model_dir.hpp"
 #include "mtp_sampling.hpp"
 #include "proposal_sampler.hpp"
 #include "sibling_verification.hpp"
@@ -378,8 +379,9 @@ std::size_t Model::SessionRingSlots() const noexcept {
 }
 
 std::string Model::ModelName() const {
-  const auto name = reader_->GetMetadataString("general.name");
-  return name ? std::string(*name) : std::string("gemma4");
+  // MedGemma's served id: `general.name`, with `-Q8_0` for the Q8_0 file.
+  auto id = ServedModelId(*reader_);
+  return id.empty() ? std::string("gemma4") : id;
 }
 
 Session::Session(std::shared_ptr<Model> model,
