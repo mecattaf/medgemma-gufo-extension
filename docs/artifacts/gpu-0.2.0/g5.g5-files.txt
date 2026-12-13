@@ -1,0 +1,13 @@
+.:
+total 19716
+-rw-r--r-- 1 <user> users  7672320 Dec 13 08:11 cxr.rgb
+drwxr-xr-x 2 <user> users     4096 Dec 13 08:33 gen
+-rw-r--r-- 1 <user> users        0 Dec 13 08:11 prepare.err
+-rw-r--r-- 1 <user> users       10 Dec 13 08:11 prepare.txt
+-rw-r--r-- 1 <user> users 12503056 Dec 13 08:24 ref.g4ve
+
+./gen:
+total 56660
+-rw-r--r-- 1 <user> users 50331856 Dec 13 08:33 gufo.g4lg
+-rw-r--r-- 1 <user> users  7672320 Dec 13 08:33 image0.rgb
+-rw-r--r-- 1 <user> users     4652 Dec 13 08:33 tokens.i32

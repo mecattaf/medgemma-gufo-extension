@@ -1,0 +1,6 @@
+G5 rows by origin (GPU logits at positions 1115..1162; prompt 1131 tokens, 1163 tokens in all)
+prefill rows (1115..1130, computed in the one-call prefill forward): 16 rows, mean KL 6.2764e-02, max 5.2159e-01
+decode rows (1131..1162, one token per forward): 32 rows, mean KL 1.2070e-04, max 1.1264e-03
+all 48 rows: mean KL 2.100168e-02
+largest rows (KL, position): (0.0431, 1123) (0.0448, 1124) (0.1042, 1122) (0.1252, 1121) (0.1293, 1115) (0.5216, 1125)
+R1 argmax at positions 1130..1161 equals the 32 tokens the GPU generated greedily: 32 / 32

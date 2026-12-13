@@ -4,10 +4,13 @@
 #include <cstdint>
 #include <exception>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <system_error>
 #include <utility>
 #include <vector>
+
+#include "vision/weights.hpp"
 
 namespace gufo::models::medgemma {
 namespace {
@@ -18,7 +21,14 @@ namespace {
 constexpr std::string_view kNameKey = "medgemma226ba4b";
 /// llama.cpp's LLAMA_FTYPE_MOSTLY_BF16.
 constexpr std::uint32_t kBf16FileType = 32;
+/// llama.cpp's LLAMA_FTYPE_MOSTLY_Q8_0.
+constexpr std::uint32_t kQ8_0FileType = 7;
+/// Appended to `general.name` for the model id of the Q8_0 file.
+constexpr std::string_view kQ8_0IdSuffix = "-Q8_0";
 constexpr std::string_view kTargetArchitecture = "gemma4";
+/// The text model width the vision projector must match (the key the
+/// engine's configuration reads as `hidden_size`).
+constexpr std::string_view kWidthKey = "gemma4.embedding_length";
 constexpr std::string_view kSidecarPrefix = "mmproj-";
 
 struct Listing {
@@ -75,6 +85,45 @@ void SetError(std::string* error, std::string message) {
   }
 }
 
+// `general.file_type` as text for messages.
+std::string FileTypeText(const core::GgufReader& reader) {
+  const auto file_type = reader.GetMetadataUint32("general.file_type");
+  return file_type ? std::to_string(*file_type) : std::string("missing");
+}
+
+// The vision loader's verdict on the sidecar found in a model directory,
+// before the text model loads. A text file without its width is left to the
+// engine's loader, which reports it first.
+bool CheckDirectorySidecar(const core::GgufReader& text,
+                           const std::filesystem::path& sidecar,
+                           std::string* error) {
+  const auto width = text.GetMetadataUint32(kWidthKey);
+  if (!width.has_value()) {
+    return true;
+  }
+  std::string reason;
+  std::string open_error;
+  const auto reader = core::GgufReader::OpenFile(sidecar, &open_error);
+  if (reader == nullptr) {
+    reason = "cannot be opened: " + open_error;
+  } else {
+    try {
+      (void)vision::Weights::Resolve(*reader, *width);
+      return true;
+    } catch (const std::invalid_argument& e) {
+      reason = std::string("is rejected (") + e.what() + ")";
+    }
+  }
+  SetError(error, "MedGemma vision sidecar '" + sidecar.string() + "' " +
+                      reason + "; this release runs the BF16 vision sidecar (" +
+                      std::string(kBf16SidecarName) +
+                      ") with both text files (BF16 and Q8_0): put it in the "
+                      "model directory in place of '" +
+                      sidecar.filename().string() + "', or name it with "
+                      "--mmproj");
+  return false;
+}
+
 }  // namespace
 
 bool IsMedGemmaText(const core::GgufReader& reader) {
@@ -87,7 +136,20 @@ bool IsMedGemmaText(const core::GgufReader& reader) {
       Normalized(*name).find(kNameKey) == std::string::npos) {
     return false;
   }
-  return reader.GetMetadataUint32("general.file_type") == kBf16FileType;
+  const auto file_type = reader.GetMetadataUint32("general.file_type");
+  return file_type == kBf16FileType || file_type == kQ8_0FileType;
+}
+
+std::string ServedModelId(const core::GgufReader& reader) {
+  const auto name = reader.GetMetadataString("general.name");
+  if (!name.has_value()) {
+    return {};
+  }
+  std::string id(*name);
+  if (reader.GetMetadataUint32("general.file_type") == kQ8_0FileType) {
+    id += kQ8_0IdSuffix;
+  }
+  return id;
 }
 
 bool ProbeMedGemmaDir(std::string_view model_root) {
@@ -160,7 +222,13 @@ bool ResolveRunnerOptions(const ext::TextRunnerOptions& given,
     }
     if (!IsMedGemmaText(*reader)) {
       SetError(error, "'" + files.text.string() +
-                          "' is not a MedGemma 2 26B-A4B BF16 GGUF");
+                          "' is not a MedGemma 2 26B-A4B BF16 or Q8_0 GGUF "
+                          "(general.file_type " +
+                          FileTypeText(*reader) + ")");
+      return false;
+    }
+    if (given.vision_model_path.empty() && !files.sidecar.empty() &&
+        !CheckDirectorySidecar(*reader, files.sidecar, error)) {
       return false;
     }
     resolved->model_path = files.text.string();

@@ -1,0 +1,10 @@
+{
+ "step": "medq8-gpu-3-image-parity",
+ "rc": 0,
+ "started": "2026-12-13T07:25:10Z",
+ "ended": "2026-12-13T07:33:01Z",
+ "peak_gtt": 30234169344,
+ "min_avail_kib": 96530408,
+ "contention": false,
+ "note": "payload finished"
+}

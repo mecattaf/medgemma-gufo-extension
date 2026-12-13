@@ -1,0 +1,45 @@
+sliding first token: max error 0
+sliding full window: max error 2.25153e-06
+sliding ring wrap: max error 2.48202e-06
+sliding verify window edge: max error 2.32034e-06
+sliding verify wrap: max error 3.40675e-06
+sliding verify six rows: max error 2.58199e-06
+sliding prefill: max error 0.00411157
+sliding prefill ring wrap: max error 0.00404084
+sliding prefill start: max error 0.00537436
+sliding prefill image across the window: max error 0.00495621
+sliding prefill image ring wrap: max error 0.00396047
+sliding prefill image at start: max error 0.00485314
+sliding split image: max error 2.97516e-06
+global first token: max error 0
+global multi-split: max error 2.0743e-06
+global verify: max error 3.77144e-06
+global prefill: max error 0.00542165
+global prefill from zero: max error 0.00604491
+draft global frontier: max error 3.12945e-06
+draft sliding frontier: max error 2.62657e-06
+derived global multi-split: max error 4.19045e-06
+derived global verify: max error 3.3048e-06
+derived global verify eight rows: max error 4.15547e-06
+derived global prefill: max error 0.00632357
+derived global prefill from zero: max error 0.00978429
+derived draft global frontier: max error 4.27883e-06
+global decode 32K: 1000.57 us (268.282 GB/s of K/V, 2.14626 TFLOP/s)
+global decode 32K: max error 4.72885e-06
+global verify 32K: 6613.26 us (40.5905 GB/s of K/V, 1.62362 TFLOP/s)
+global verify 32K: max error 7.57992e-06
+sliding decode 32K: 131.701 us (127.389 GB/s of K/V, 0.254777 TFLOP/s)
+sliding decode 32K: max error 2.46345e-06
+sliding verify 32K: 248.241 us (67.5843 GB/s of K/V, 0.675843 TFLOP/s)
+sliding verify 32K: max error 2.15674e-06
+global prefill 32K: 67876.9 us (4.01653 GB/s of K/V, 16.4517 TFLOP/s)
+global prefill 32K: max error 0.00521339
+global prefill 2048 rows at 32K: 229205 us (1.24436 GB/s of K/V, 20.3876 TFLOP/s)
+global prefill 2048 rows at 32K: max error 0.00481386
+sliding prefill 32K: 3332.13 us (5.03498 GB/s of K/V, 5.15582 TFLOP/s)
+sliding prefill 32K: max error 0.00356408
+26B sliding prefill 2048 rows at 32K: 5794.89 us (1.44759 GB/s of K/V, 5.92932 TFLOP/s)
+26B sliding prefill 2048 rows at 32K: max error 0.0031101
+26B global prefill 2048 rows at 32K: 120220 us (1.18621 GB/s of K/V, 19.4349 TFLOP/s)
+26B global prefill 2048 rows at 32K: max error 0.00545212
+PASS

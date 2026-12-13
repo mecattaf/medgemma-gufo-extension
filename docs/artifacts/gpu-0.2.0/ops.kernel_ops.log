@@ -1,0 +1,7 @@
+GeGluQuantize at 37 rows: 3040 values differ from the unfused quantization
+PostAttentionNorm at 37 rows: 9312 values differ from the unfused quantization
+PostFeedForwardNorm at 37 rows: 9472 values differ from the unfused quantization
+GeGluQuantize at 64 rows: 6208 values differ from the unfused quantization
+PostAttentionNorm at 64 rows: 15073 values differ from the unfused quantization
+PostFeedForwardNorm at 64 rows: 15235 values differ from the unfused quantization
+PASS

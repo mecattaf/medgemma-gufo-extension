@@ -20,10 +20,22 @@ struct ModelDirectory {
   std::size_t sidecar_count = 0;
 };
 
-/// A MedGemma 2 26B-A4B text GGUF in BF16: `general.architecture` is
+/// The vision sidecar this release runs with both text forms.
+inline constexpr std::string_view kBf16SidecarName =
+    "mmproj-medgemma-2-26B-A4B-it-BF16.gguf";
+
+/// A MedGemma 2 26B-A4B text GGUF in BF16 or Q8_0: `general.architecture` is
 /// `gemma4`, `general.name` lower-cased with only its letters and digits
-/// kept contains `medgemma226ba4b`, and `general.file_type` is 32 (BF16).
+/// kept contains `medgemma226ba4b`, and `general.file_type` is 32 (BF16) or
+/// 7 (Q8_0). Other quantizations (Q6_K 18, Q4_K_M 15, ...) are not claimed.
 [[nodiscard]] bool IsMedGemmaText(const core::GgufReader& reader);
+
+/// The model id a loaded text GGUF reports (runner descriptor, `/v1/models`):
+/// `general.name` for the BF16 file (file type 32) and for any file type
+/// other than Q8_0, and `general.name` followed by `-Q8_0` for the Q8_0
+/// file (file type 7), so the two forms never share an id. Empty when the
+/// file has no `general.name`.
+[[nodiscard]] std::string ServedModelId(const core::GgufReader& reader);
 
 /// `TextProvider::probe`: true only when `model_root` is a directory holding
 /// exactly one `*.gguf` that does not start with `mmproj-`, and that file is
@@ -44,8 +56,11 @@ struct ModelDirectory {
 /// and, when the caller named no sidecar, `vision_model_path` set to the
 /// directory's `mmproj-*.gguf` (if any). Any other options are copied
 /// unchanged. False with `*error` set when the directory cannot be resolved,
-/// holds several sidecars and the caller named none, or its text GGUF is not
-/// a MedGemma 2 BF16 file.
+/// holds several sidecars and the caller named none, its text GGUF is not a
+/// MedGemma 2 BF16 or Q8_0 file, or the sidecar found in the directory is
+/// rejected by the vision loader (`vision::Weights::Resolve`, checked here so
+/// the error comes before the text model loads; the error then names the BF16
+/// sidecar as the remedy). A sidecar the caller named is left to the runner.
 [[nodiscard]] bool ResolveRunnerOptions(const ext::TextRunnerOptions& given,
                                         ext::TextRunnerOptions* resolved,
                                         std::string* error);

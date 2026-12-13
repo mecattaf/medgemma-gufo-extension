@@ -1,0 +1,10 @@
+{
+ "step": "medq8-g5-encoder",
+ "rc": 0,
+ "started": "2026-12-13T07:11:11Z",
+ "ended": "2026-12-13T07:24:02Z",
+ "peak_gtt": 32702238720,
+ "min_avail_kib": 94793976,
+ "contention": false,
+ "note": "payload finished"
+}

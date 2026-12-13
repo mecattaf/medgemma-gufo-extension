@@ -1,0 +1,10 @@
+{
+ "step": "medq8-g3diag",
+ "rc": 0,
+ "started": "2026-12-13T07:16:10Z",
+ "ended": "2026-12-13T07:20:00Z",
+ "peak_gtt": 703139840,
+ "min_avail_kib": 125134624,
+ "contention": false,
+ "note": "payload finished"
+}

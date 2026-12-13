@@ -1,0 +1,6 @@
+serve rc=0 07:14:03
+parity rc=0 07:14:19
+attention_ops rc=0 07:19:30
+kernel_ops rc=0 07:19:30
+moe_ops rc=0 07:20:54
+projection_ops rc=0 07:22:48

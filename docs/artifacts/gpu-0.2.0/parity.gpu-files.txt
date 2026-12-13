@@ -1,0 +1,10 @@
+total 209292
+-rw-r--r-- 1 <user> users 34603156 Dec 13 08:14 e1-chads-decode.g4lg
+-rw-r--r-- 1 <user> users 34603156 Dec 13 08:14 e1-chads-prefill.g4lg
+-rw-r--r-- 1 <user> users 11151360 Dec 13 08:14 e1-chads.taps
+-rw-r--r-- 1 <user> users 23068776 Dec 13 08:14 e1-genoa-decode.g4lg
+-rw-r--r-- 1 <user> users 23068776 Dec 13 08:14 e1-genoa-prefill.g4lg
+-rw-r--r-- 1 <user> users  7434240 Dec 13 08:14 e1-genoa.taps
+-rw-r--r-- 1 <user> users 34603156 Dec 13 08:14 e1-mi-types-decode.g4lg
+-rw-r--r-- 1 <user> users 34603156 Dec 13 08:14 e1-mi-types-prefill.g4lg
+-rw-r--r-- 1 <user> users 11151360 Dec 13 08:14 e1-mi-types.taps

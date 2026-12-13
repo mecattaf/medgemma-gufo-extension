@@ -1,0 +1,2 @@
+job medq8-gpu-2-speed start 2026-12-13T07:24:21Z lane=gpu payload=<kit>/payloads/medq8-gpu-2-speed.sh max=900 need=33GiB wait=3600s
+admitted: slot=gpu need=33GiB running cpu jobs=0GiB device share=0GiB at 07:24:22Z

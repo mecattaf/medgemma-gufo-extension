@@ -2,7 +2,8 @@
 # gemma4 extension (see VENDORED.md): dense and mixture-of-experts `gemma4`
 # targets, the `gemma4-assistant` MTP drafter code (compiled, not reachable
 # from this provider) and the vision sidecar. The provider claims a model
-# directory holding the MedGemma 2 BF16 GGUF and its vision sidecar.
+# directory holding the MedGemma 2 BF16 or Q8_0 GGUF and the BF16 vision
+# sidecar.
 
 # Host side: configuration, tokenizer, chat template, tool syntax, draft
 # policy, vision prompt and weight maps, artifact and model-directory probes
@@ -217,7 +218,7 @@ _medgemma_test(medgemma_header "cpu;medgemma"
 # Its frozen eval prompts render as Google's official template renders them.
 _medgemma_test(medgemma_prompts "cpu;medgemma;chat_template"
   SOURCES tests/medgemma_prompts_test.cpp LINK_LIBRARIES gufo_medgemma)
-# The provider claims only a MedGemma 2 BF16 model directory.
+# The provider claims only a MedGemma 2 BF16 or Q8_0 model directory.
 _medgemma_test(model_dir "cpu;medgemma"
   SOURCES tests/model_dir_test.cpp LINK_LIBRARIES gufo_medgemma)
 

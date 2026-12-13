@@ -1,0 +1,25 @@
+{
+ "rows": 48,
+ "kl_mean": 0.021001677458148422,
+ "kl_max": 0.5215916399464995,
+ "kl_max_position": 1125,
+ "tv_mean": 0.030302797692051964,
+ "tv_max": 0.4641799211187483,
+ "top1_agreement": "47/48",
+ "max_abs_logit_diff": 6.833442687988281,
+ "nonfinite": 0,
+ "top1_differences": [
+  {
+   "position": 1125,
+   "r1_top1": 1,
+   "r1_top2": 107,
+   "r1_margin": 2.689504623413086,
+   "gpu_top1": 107,
+   "gpu_top2": 1,
+   "gpu_margin": 0.09793663024902344,
+   "kl": 0.5215916399464995
+  }
+ ],
+ "reference": "ref.g4lg",
+ "candidate": "gufo.g4lg"
+}

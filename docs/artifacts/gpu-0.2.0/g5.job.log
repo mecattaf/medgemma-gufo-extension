@@ -1,0 +1,8 @@
+job medq8-gpu-3-image-parity start 2026-12-13T07:25:10Z lane=gpu payload=<kit>/payloads/medq8-gpu-3-image-parity.sh max=2400 need=33GiB wait=3600s
+waiting: in line behind sized-gen-8b (07:25:10Z)
+waiting: the lane is in use (07:25:40Z)
+waiting: in line behind sized-serve-gen-8b (07:25:40Z)
+waiting: in line behind sized-stream-4b (07:27:31Z)
+waiting: the lane is in use (07:28:26Z)
+waiting: in line behind sized-serve-stream-4b (07:28:26Z)
+admitted: slot=gpu need=33GiB running cpu jobs=0GiB device share=0GiB at 07:32:47Z
