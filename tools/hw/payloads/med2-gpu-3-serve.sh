@@ -43,7 +43,8 @@ trap 'kill $SP 2>/dev/null; kill $SAMP 2>/dev/null' EXIT
     awk '/^VmHWM:/{print $2}' /proc/$SP/status 2>/dev/null > "$OUT/rss_hwm_kib.txt.tmp" && mv "$OUT/rss_hwm_kib.txt.tmp" "$OUT/rss_hwm_kib.txt"
     sleep 2; done ) & RSSP=$!
 ready=0
-for i in $(seq 1800); do   # up to 15 minutes: 51 GB over NFS
+READY_S=${READY_S:-2700}; ready_by=$(( $(date +%s) + READY_S ))
+while [ "$(date +%s)" -lt "$ready_by" ]; do   # up to READY_S seconds: 51 GB over NFS from a busy disk
   if "$CURL" -fsS --max-time 2 "$URL/v1/models" > models.json 2>/dev/null; then ready=1; break; fi
   kill -0 $SP 2>/dev/null || break
   sleep 0.5
