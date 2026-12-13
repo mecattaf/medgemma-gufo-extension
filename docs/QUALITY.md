@@ -48,7 +48,11 @@ top-1 token is the same as R1's on every row, and decode of the same tokens (G3)
 3.6e-07. Decode and prefill read the same binary16 weights; prefill differs in its arithmetic
 (more than 16 rows per forward take the binary16-activation prefill GEMMs instead of the
 FP32-activation decode projections). The limit is not loosened: G4 is reported as failed on this
-prompt.
+prompt. The per-layer cause that EVAL.md asks for is not yet measured: it needs a prefill run with
+residual taps on every layer (written as `tools/hw/payloads/med2-gpu-6-g5-prefill-diag.sh`, which
+also runs the prefill in 16- and 8-row forwards), and that run has not happened. The rows'
+location and the equal top-1 tokens fit a routing near-tie in one of the MoE layers, but that is
+an assumption until the run exists.
 
 ### A defect found on the device and fixed before these numbers
 
@@ -94,8 +98,9 @@ rings 2.20, scratch 0.85).
 
 ## Not run
 
-- G5 image parity (the reference encoder rows are prepared; the device and reference runs are not
-  recorded here).
+- G5 image parity (the scalar reference encoder's rows for the sample image at 1120 are computed;
+  the device run and the text reference run are written as payloads and have not run).
+- The per-layer cause of the G4 miss on `e1-chads` (see above).
 - The `gufo prompt` route (the server route above loads the same directory through the same
   runner).
 - `e1-anion-gap`, `e1-pubmed-style` and the 1542-token conversation `e1-long` for G3 and G4 (their

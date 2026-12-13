@@ -101,3 +101,9 @@ Probe: `medgemma_reference_probe --half-kv` (scalar CPU, FP32 activations) over 
   (`.logs/ctest-cpu-20261213T*` newest; the 9 GPU-labelled tests skip or fail there because no device is visible).
 - Queued next: `med2-gpu-6-g5-prefill-diag` (G5 device part, e1-chads prefill taps and chunked prefill, `gufo prompt`).
   Afterwards: CPU-lane `med2-g5-reference.sh` (G5 reference with --image-embd) and the off-device per-layer analysis.
+- `med2-gpu-6-g5-prefill-diag-20261213T041725Z`: withdrawn at 04:41Z before admission. Minimum evidence was met; med2
+  had the most device time of all families (used.med2 1844 s), so it was last in the device order and the wait would
+  have held the filing. Ready to run later as is (G5 device part, e1-chads prefill taps + 16/8-row prefill, gufo
+  prompt route); G5 then needs `med2-g5-reference.sh` on the CPU lane, and the per-layer analysis is
+  `.gpu/layerdiag.py <r1 trace> <gpu prefill taps> <out.json>` (decode baseline in `.gpu/gpu/e1-chads-decode-layers.json`).
+  The G5 encoder reference rows already exist: `.gpu/img/g5/ref.g4ve` (+ `cxr.rgb`, `prepare.txt` = 1776x1440).

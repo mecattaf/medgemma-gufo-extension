@@ -46,7 +46,8 @@ A new extension that serves Google's MedGemma 2 26B-A4B-it (text and image input
   and 7.4e-05 on two prompts (limit 1e-3), **1.06e-02 on `e1-chads`**. The excess sits on two
   adjacent rows (KL 0.060 and 0.285; mean of the other 31 rows 1.7e-04), with the top-1 token equal
   to R1's on every row; decode of the same tokens matches at 3.6e-07. Prefill above 16 rows uses
-  the engine's binary16-activation GEMMs, decode the FP32-activation projections.
+  the engine's binary16-activation GEMMs, decode the FP32-activation projections. The per-layer
+  cause is not measured yet (that run is written, not run); a routing near-tie is assumed, not shown.
 - **A fix to the vendored engine.** The BF16 file keeps its tied vocabulary head in BF16 on the
   device; the batched and prefill GEMMs skip BF16, so logits of any multi-row forward were left
   unwritten (single-session decode was unaffected). Rows now take the one-row BF16 GEMV each
