@@ -1,4 +1,27 @@
-# STATUS, medgemma-q8 (integrated branch q8; P4)
+# STATUS, medgemma-q8 (branch q8)
+
+## Hardware round, 2026-12-13 (hardware agent)
+
+Base: public main 1e9cdd6 (two docs-only commits after v0.1.0) merged into q8 (0d4cca0, docs only); no v0.1.1 exists.
+Staged build used for every device job: `$W/medgemma-q8` at 6d170ed (`staged-head.txt`), module store `medgemma-q8.modules-1`.
+Sources, tests and manifest are identical between 6d170ed and the q8 head (only docs/README/CHANGELOG/hw-notes changed).
+
+| Item | Label | Result | Kit output dir (`$K/out/`) |
+|---|---|---|---|
+| Serve load, s01-chat, s09-image-1120 (Q-IMG) | measured | pass; served id medgemma-2-26B-A4B-it-Q8_0; load 36.4 s | medq8-gpu-1-serve-parity-20261213T071100Z/serve |
+| Q-G3 decode vs R1-Q8 | measured | 4.984e-07, 9.513e-05, **4.569e-02 FAIL (e1-chads)** | .../parity |
+| Q-G4 prefill vs R1-Q8 | measured | 8.524e-06, 9.457e-05, **5.218e-02 FAIL (e1-chads)** | .../parity |
+| Q-G3/Q-G4 cause | measured (CPU) | router near-tie L6 row 6, margin 2.12e-05 (rank 1/990); device layers replay to <= 4.5e-04 | medq8-g3diag-20261213T071610Z; $W/medgemma-q8.gpu/diag/analysis-*.txt |
+| Kernel tripwires | measured | 4/4 pass | .../ops |
+| Q-S1 idle speed | measured | 48.49 tok/s median (44.05, 48.49, 48.59): PASS (>= 36.0); probe 47.15 | medq8-gpu-2-speed-20261213T072421Z |
+| Q-G9 memory | measured | GTT after load 29.88 GiB, peak 30.46 GiB, VmHWM 1.46 GiB | gpu-1 serve |
+| Q-G5 encoder reference rows | cpu-tested | ref.g4ve written (12:51 wall, 3.2 GB RSS) | medq8-g5-encoder-20261213T071111Z |
+| Q-G5 GPU + reference | see QUALITY | | medq8-gpu-3-image-parity-*, medq8-g5-reference-* |
+
+Payloads added: `medq8-g3diag.sh` (CPU lane, runs the follow-up's g4diag binary copied to `$W/medgemma-q8.gpu/diag/`,
+sha256 3e44c6c9..., source sha256 equal to docs/artifacts/gpu-0.1.0-g4-g5/tools/g4diag.cpp) and `medq8-g3analyze.py`.
+
+## Integration (P4)
 
 Head of branch q8 when the build and tests below ran: `879f1480119e59dbcd7e18b3a450c4dcfe498072` (the commit that adds this file follows it; `git ls-remote dev q8` shows the final head).
 Merged: q8-engine (be26f90), q8-docs (119f0c6), q8-ref (54a2003), plus one fix in hw-notes (serve_smoke sends the reported model id).

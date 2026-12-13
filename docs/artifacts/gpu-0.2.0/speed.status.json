@@ -1,0 +1,10 @@
+{
+ "step": "medq8-gpu-2-speed",
+ "rc": 0,
+ "started": "2026-12-13T07:24:21Z",
+ "ended": "2026-12-13T07:24:55Z",
+ "peak_gtt": 32702238720,
+ "min_avail_kib": 96008084,
+ "contention": false,
+ "note": "payload finished"
+}

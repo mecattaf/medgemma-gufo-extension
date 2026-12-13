@@ -10,8 +10,8 @@ intended to directly inform clinical diagnosis, patient management or treatment 
 
 > **Status.** Version 0.2.0 (0.1.0 served BF16 only; 0.2.0 adds Q8_0). Everything here is labelled written, compiled, cpu-tested,
 > measured or assumed. The GPU results are in [docs/QUALITY.md](docs/QUALITY.md); a cell that
-> reads `not run` has not been run. No device result for the Q8_0 form is recorded in this
-> file. Only Linux x86-64 with gfx1151 and Gufo 0.41.0
+> reads `not run` has not been run. Both forms were measured on the device. Only Linux x86-64
+> with gfx1151 and Gufo 0.41.0
 > (extension API 0.3.76) is targeted.
 
 ## Two forms
@@ -26,11 +26,11 @@ Both are served by one provider, `medgemma2`, with one artifact key,
 The id a loaded model reports is the file's `general.name` for BF16 and `general.name` followed
 by `-Q8_0` for Q8_0.
 
-**Which to choose.** Use Q8_0 for daily use: BF16 is the exact-weights form, but it is slower
-than is useful in daily work (28.1 tokens/s decode in the 0.1.0 measurement), and Q8_0 holds
-about half the weight bytes. Q8_0 is ggml-org's quantization of the BF16 file, not Google's
-bytes (see [docs/WEIGHTS.md](docs/WEIGHTS.md)). Keep BF16 when you need the weights exactly as
-Google published them. The Q8_0 speed is expected, not measured here: see
+**Which to choose.** Use Q8_0 for daily use: it decoded 48.5 tokens/s (median of three, idle
+host) against 28.1 tokens/s for BF16 (one run, under CPU load), and it takes 30.5 GiB of
+GPU-visible memory at peak against 52.5 GiB. Q8_0 is ggml-org's quantization of the BF16 file,
+not Google's bytes (see [docs/WEIGHTS.md](docs/WEIGHTS.md)). Keep BF16 when you need the weights
+exactly as Google published them. Measurements and their output directories are in
 [docs/QUALITY.md](docs/QUALITY.md).
 
 ## The model directory
@@ -103,11 +103,12 @@ server resident size of 1.45 GiB (details and output directories in
 [docs/QUALITY.md](docs/QUALITY.md), G9). The arithmetic estimate was about 51.2 GiB: weights
 47.02 GiB, vision sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB.
 
-Q8_0, **arithmetic, not measured**: about 30.5 GiB at a 131,072-token context, one session.
-Weights 25.0 GiB, BF16 sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB, plus 1.3 GiB,
-the amount by which the BF16 measurement exceeded its own estimate (the cause of that excess is
-not known). The sidecar stays BF16 in this form, which costs 0.36 GiB more than the Q8_0
-sidecar would.
+Q8_0, measured the same way: 29.88 GiB of GPU-visible memory after load, 30.46 GiB at peak
+during a text and an image request, and a server resident size of 1.46 GiB (details in
+[docs/QUALITY.md](docs/QUALITY.md), Q-G9). The arithmetic estimate was about 30.5 GiB: weights
+25.0 GiB, BF16 sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB, plus 1.3 GiB, the
+amount by which the BF16 measurement exceeded its own estimate. The sidecar stays BF16 in this
+form, which costs 0.36 GiB more than the Q8_0 sidecar would.
 
 ## Limits
 

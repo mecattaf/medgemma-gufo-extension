@@ -16,8 +16,11 @@ Adds the Q8_0 form of MedGemma 2 26B-A4B-it beside BF16. BF16 is unchanged.
 - Q8_0 uses the engine's existing quantized path as vendored; no kernel is new.
 - Documentation: Q8_0 pins in `docs/WEIGHTS.md`, new gates Q-S1 and Q-IMG in `docs/models/medgemma-2-26b-a4b/EVAL.md`
   (no existing limit changed), and a 0.2.0 section in `docs/QUALITY.md`.
-- Device results for Q8_0 are recorded in `docs/QUALITY.md` only where measured; every other cell
-  reads `not run`.
+- Measured on gfx1151 (`docs/QUALITY.md`): Q8_0 decodes 48.5 tokens/s (median of three, idle
+  host; BF16 28.1) in 30.46 GiB of GPU-visible memory at peak (BF16 52.53); a text and an image
+  request through `gufo serve llm` complete. Parity against the CPU reference on the Q8_0 file
+  passes on two of three prompts in decode and in prefill and fails on `e1-chads` in both (a
+  router near-tie, measured; limits unchanged).
 
 ## 0.1.0
 

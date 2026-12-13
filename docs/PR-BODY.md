@@ -28,20 +28,27 @@ Still one provider (`medgemma2`) and one key
 - [x] The maintainers listed in the entry agree to be contacted about it
 - [ ] Builds with `gufo extension install <source>@<commit>` on: linux x86-64, Gufo 0.41.0. 0.2.0: <!-- result of the install by URL from the tagged commit -->
 - [x] `base_model`, `quantization`, `drafting`, `image_input` describe what these releases serve (see the fields above)
-- [ ] Evidence: `docs/QUALITY.md`, with each result's output directory and copies of the small evidence files in `docs/artifacts/gpu-0.1.0/` (BF16) and `docs/artifacts/gpu-0.2.0/` (Q8_0). 0.1.0: see the disclosures below. 0.2.0: <!-- evidence placeholders: Q-G3, Q-G4, Q-IMG, Q-S1, Q-G9, each with its output directory -->
+- [x] Evidence: `docs/QUALITY.md`, with each result's output directory and copies of the small evidence files in `docs/artifacts/gpu-0.1.0/` (BF16) and `docs/artifacts/gpu-0.2.0/` (Q8_0). 0.1.0: see the disclosures below. 0.2.0: the table below.
 - [ ] `index.json` regenerated with `tools/registry.py index`; `tools/registry.py check` passes
 
-## Evidence for 0.2.0 (placeholders, filled from the device run)
+## Evidence for 0.2.0 (Q8_0, measured on gfx1151 with Gufo 0.41.0)
 
-| Item | Result | Output directory |
-| --- | --- | --- |
-| Q-G3 decode vs R1-Q8, three prompts | TBD | TBD |
-| Q-G4 prefill vs R1-Q8, three prompts | TBD | TBD |
-| Q-IMG text then image request | TBD | TBD |
-| Q-S1 decode tokens/s, median of three, idle host | TBD (limit 36.0) | TBD |
-| Q-G9 memory and time to first token | TBD | TBD |
+Reference R1-Q8: the extension's scalar CPU reference over the same Q8_0 file. BF16 figures are 0.1.0's.
 
-Until filled, every Q8_0 device result is `not run`.
+| Item | Q8_0 | BF16 (0.1.0) | Output directory |
+| --- | --- | --- | --- |
+| Q-G3 decode vs R1-Q8, mean KL (limit 1e-4), three prompts | 4.98e-07, 9.51e-05, **4.57e-02 (failed)**; top-1 22/22, 33/33, 32/33 | 1.7e-05, 3.6e-07, 3.6e-07 | `medq8-gpu-1-serve-parity-20261213T071100Z/parity` |
+| Q-G4 one-call prefill vs R1-Q8, mean KL (limit 1e-3) | 8.52e-06, 9.46e-05, **5.22e-02 (failed)**; top-1 22/22, 33/33, 31/33 | 1.9e-05, 7.4e-05, **1.06e-02 (failed)** | same |
+| Cause of the `e1-chads` misses | a router near-tie: layer 6, row 6, margin 2.1e-05, the smallest of 990; every device layer replayed in exact FP32 from its own input reproduces its output (at most 4.5e-04 relative) | layer 2, row 23, margin 1.9e-04, tipped by binary16 prefill activations | `medq8-g3diag-20261213T071610Z` |
+| Q-IMG text then image request through `gufo serve llm` | pass: both HTTP 200, `stop`; image prompt 1131 tokens; a PA chest X-ray described | pass | `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
+| Q-S1 decode tokens/s, median of three, idle host (limit 36.0) | **48.5** (pass) | 28.1 (one run, CPU load) | `medq8-gpu-2-speed-20261213T072421Z` |
+| Q-G9 GPU-visible memory after load / peak, context 131,072 | 29.88 / 30.46 GiB | 51.96 / 52.53 GiB | `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
+| Q-G9 time to first token text / image, image prefill | 0.074 s / 1.48 s, 814 tokens/s | 0.14 s / 1.60 s, 746 tokens/s | `medq8-gpu-2-speed-20261213T072421Z` |
+| Q-G5 image parity at 1120 vs R1-Q8 (limit 4.505e-02, frozen from BF16) | G5_PR | 4.504e-02 (reported, frozen) | G5_PR_OUT |
+| Kernel tripwires | 4 of 4 pass | 4 of 4 | `medq8-gpu-1-serve-parity-20261213T071100Z/ops` |
+| Q-X1 R1-Q8 vs R1-BF16 (information) | mean KL 3.98e-02, 3.33e-02, 1.36e-01 | n/a | `medq8-r1-e1-20261213T062641Z` |
+| Q-X2 llama.cpp CPU vs R1-Q8 (information) | mean KL 6.93e-02, 3.46e-02, 9.21e-02 | n/a | `medq8-llama-e1-20261213T065059Z` |
+| Install by URL from the tagged commit into an empty store, one text request | URL_PR | pass | URL_PR_OUT |
 
 ## Disclosures
 
@@ -85,7 +92,12 @@ Until filled, every Q8_0 device result is `not run`.
   the tag (`docs/QUALITY.md`, "G4 on e1-chads"): that noise tips a router near-tie in layer 2 for
   row 23 (experts 66 and 85, margin 1.9e-4), and row 24 follows; a CPU replay of every device layer
   from its own input reproduces the device output, so it is not a code defect. State for 0.2.0:
-  <!-- Q-G4 on e1-chads for Q8_0, and whether rows 23 and 24 show the same pattern -->
+  on the Q8_0 file, `e1-chads` misses in decode (Q-G3, 4.57e-02) and in prefill (Q-G4, 5.22e-02);
+  the limits are not loosened. The Q8_0 file has its own router margins: the narrowest on this
+  prompt (layer 6, row 6, 2.1e-05) is tipped by decode's FP32 rounding differences too. The rows
+  are not BF16's (24, 18 and 21 carry the excess, not 23 and 24). Measured with the same replay
+  method as for BF16 (`docs/QUALITY.md`, "Q-G3 and Q-G4 on e1-chads"); the prefill routing itself
+  was not replayed.
 - **A fix to the vendored engine (0.1.0).** The BF16 file keeps its tied vocabulary head in BF16 on the
   device; the batched and prefill GEMMs skip BF16, so logits of any multi-row forward were left
   unwritten (single-session decode was unaffected). Rows now take the one-row BF16 GEMV each
@@ -97,8 +109,9 @@ Until filled, every Q8_0 device result is `not run`.
   `gufo prompt` route completes.
 - **Not run.** For both releases: two of the five E1 prompts and the 1542-token conversation, the
   other ten E3 smoke requests, transformers reference R2, E4 task agreement, MTP, multi-image,
-  volumes, clinical accuracy. For 0.2.0 additionally: Q4_K_M and Q6_K, the Q8_0 sidecar, and every
-  Q8_0 device result not filled in above. For 0.1.0: repeated speed medians on an idle host.
+  volumes, clinical accuracy. For 0.2.0 additionally: Q4_K_M and Q6_K, the Q8_0 sidecar, the
+  `gufo prompt` route on the Q8_0 file, and per-layer taps of the Q8_0 prefill. For 0.1.0:
+  repeated speed medians on an idle host.
 - **Host change.** None needed.
 
 This PR requests the registry's normal exact-source review; no reviewed-listing status is claimed.

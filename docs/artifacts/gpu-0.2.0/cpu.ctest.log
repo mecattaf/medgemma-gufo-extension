@@ -1,0 +1,146 @@
+UpdateCTestConfiguration  from :<build>/DartConfiguration.tcl
+Parse Config file:<build>/DartConfiguration.tcl
+Test project <build>
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 216
+      Start 216: medgemma.config
+
+216: Test command: <build>/extensions/build/medgemma/build/medgemma_config_test
+216: Working Directory: <build>/extensions/build/medgemma/build
+216: Test timeout computed to be: 1500
+216: PASS
+ 1/13 Test #216: medgemma.config ..................   Passed    0.06 sec
+test 217
+      Start 217: medgemma.cycle_trace
+
+217: Test command: <build>/extensions/build/medgemma/build/medgemma_cycle_trace_test
+217: Working Directory: <build>/extensions/build/medgemma/build
+217: Test timeout computed to be: 1500
+217: PASS
+ 2/13 Test #217: medgemma.cycle_trace .............   Passed    0.05 sec
+test 218
+      Start 218: medgemma.draft_policy
+
+218: Test command: <build>/extensions/build/medgemma/build/medgemma_draft_policy_test
+218: Working Directory: <build>/extensions/build/medgemma/build
+218: Test timeout computed to be: 1500
+218: PASS
+ 3/13 Test #218: medgemma.draft_policy ............   Passed    0.15 sec
+test 219
+      Start 219: medgemma.draft_vocab
+
+219: Test command: <build>/extensions/build/medgemma/build/medgemma_draft_vocab_test
+219: Working Directory: <build>/extensions/build/medgemma/build
+219: Test timeout computed to be: 1500
+219: PASS
+ 4/13 Test #219: medgemma.draft_vocab .............   Passed    0.05 sec
+test 220
+      Start 220: medgemma.tokenizer_contract
+
+220: Test command: <build>/extensions/build/medgemma/build/medgemma_tokenizer_contract_test
+220: Working Directory: <build>/extensions/build/medgemma/build
+220: Test timeout computed to be: 1500
+220: PASS
+ 5/13 Test #220: medgemma.tokenizer_contract ......   Passed    0.05 sec
+test 221
+      Start 221: medgemma.template
+
+221: Test command: <build>/extensions/build/medgemma/build/medgemma_template_test
+221: Working Directory: <build>/extensions/build/medgemma/build
+221: Test timeout computed to be: 1500
+221: PASS
+ 6/13 Test #221: medgemma.template ................   Passed    0.06 sec
+test 222
+      Start 222: medgemma.tool_syntax
+
+222: Test command: <build>/extensions/build/medgemma/build/medgemma_tool_syntax_test
+222: Working Directory: <build>/extensions/build/medgemma/build
+222: Test timeout computed to be: 1500
+222: PASS
+ 7/13 Test #222: medgemma.tool_syntax .............   Passed    0.06 sec
+test 223
+      Start 223: medgemma.vision_prompt
+
+223: Test command: <build>/extensions/build/medgemma/build/medgemma_vision_prompt_test
+223: Working Directory: <build>/extensions/build/medgemma/build
+223: Test timeout computed to be: 1500
+223: PASS
+ 8/13 Test #223: medgemma.vision_prompt ...........   Passed    0.14 sec
+test 224
+      Start 224: medgemma.text_contract
+
+224: Test command: <build>/extensions/build/medgemma/build/medgemma_text_contract_test
+224: Working Directory: <build>/extensions/build/medgemma/build
+224: Test timeout computed to be: 1500
+224: PASS
+ 9/13 Test #224: medgemma.text_contract ...........   Passed    0.05 sec
+test 225
+      Start 225: medgemma.artifact
+
+225: Test command: <build>/extensions/build/medgemma/build/medgemma_artifact_test
+225: Working Directory: <build>/extensions/build/medgemma/build
+225: Test timeout computed to be: 1500
+225: note: GUFO_MEDGEMMA_MTP_MODEL not set; drafter unchecked
+225: PASS
+10/13 Test #225: medgemma.artifact ................   Passed    0.20 sec
+test 226
+      Start 226: medgemma.medgemma_header
+
+226: Test command: <build>/extensions/build/medgemma/build/medgemma_medgemma_header_test
+226: Working Directory: <build>/extensions/build/medgemma/build
+226: Test timeout computed to be: 1500
+226: PASS
+11/13 Test #226: medgemma.medgemma_header .........   Passed    0.06 sec
+test 227
+      Start 227: medgemma.medgemma_prompts
+
+227: Test command: <build>/extensions/build/medgemma/build/medgemma_medgemma_prompts_test
+227: Working Directory: <build>/extensions/build/medgemma/build
+227: Test timeout computed to be: 1500
+227: PASS
+12/13 Test #227: medgemma.medgemma_prompts ........   Passed    0.05 sec
+test 228
+      Start 228: medgemma.model_dir
+
+228: Test command: <build>/extensions/build/medgemma/build/medgemma_model_dir_test
+228: Working Directory: <build>/extensions/build/medgemma/build
+228: Test timeout computed to be: 1500
+228: model directory <model-dir>: text medgemma-2-26B-A4B-it-Q8_0.gguf, sidecar mmproj-medgemma-2-26B-A4B-it-BF16.gguf, served id medgemma-2-26B-A4B-it-Q8_0
+228: sidecar mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf: rejected: MedGemma vision sidecar '<build>/<tmpdir>/medgemma_model_dir_15141899_1170787579/real-mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf/mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf' is rejected (Gemma 4 vision sidecar: invalid tensor mm.input_projection.weight); this release runs the BF16 vision sidecar (mmproj-medgemma-2-26B-A4B-it-BF16.gguf) with both text files (BF16 and Q8_0): put it in the model directory in place of 'mmproj-medgemma-2-26B-A4B-it-Q8_0.gguf', or name it with --mmproj
+228: PASS
+13/13 Test #228: medgemma.model_dir ...............   Passed    0.07 sec
+
+The following tests passed:
+	medgemma.config
+	medgemma.cycle_trace
+	medgemma.draft_policy
+	medgemma.draft_vocab
+	medgemma.tokenizer_contract
+	medgemma.template
+	medgemma.tool_syntax
+	medgemma.vision_prompt
+	medgemma.text_contract
+	medgemma.artifact
+	medgemma.medgemma_header
+	medgemma.medgemma_prompts
+	medgemma.model_dir
+
+100% tests passed out of 13
+
+Label Time Summary:
+chat_template     =   0.32 sec*proc (3 tests)
+cpu               =   1.05 sec*proc (13 tests)
+external-model    =   0.20 sec*proc (1 test)
+medgemma          =   1.05 sec*proc (13 tests)
+reasoning         =   0.05 sec*proc (1 test)
+speculative       =   0.25 sec*proc (3 tests)
+tokenization      =   0.26 sec*proc (2 tests)
+tools             =   0.11 sec*proc (2 tests)
+vision            =   0.19 sec*proc (2 tests)
+
+Total Test time (real) =   1.06 sec

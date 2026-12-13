@@ -1,0 +1,10 @@
+== batch start 07:14:03
+load 6.92603 s
+<run>/r1/e1-genoa.i32 chunk 1: 22 tokens in 1.30549 s
+<run>/r1/e1-genoa.i32 chunk 0: 22 tokens in 0.464994 s
+<run>/r1/e1-mi-types.i32 chunk 1: 33 tokens in 1.49761 s
+<run>/r1/e1-mi-types.i32 chunk 0: 33 tokens in 0.319316 s
+<run>/r1/e1-chads.i32 chunk 1: 33 tokens in 1.33832 s
+<run>/r1/e1-chads.i32 chunk 0: 33 tokens in 0.325471 s
+PASS
+== batch rc=0 end 07:14:16 gtt_after=17240064

@@ -1,0 +1,10 @@
+{
+ "step": "medq8-gpu-1-serve-parity",
+ "rc": 0,
+ "started": "2026-12-13T07:11:00Z",
+ "ended": "2026-12-13T07:22:48Z",
+ "peak_gtt": 32702238720,
+ "min_avail_kib": 94793060,
+ "contention": false,
+ "note": "payload finished"
+}

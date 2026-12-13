@@ -1,0 +1,23 @@
+	Command being timed: "<run>/diag/g4diag --model <model-dir>/medgemma-2-26B-A4B-it-Q8_0.gguf --tokens-in <run>/r1/e1-mi-types.i32 --out-dir <run>/diag/out/e1-mi-types-fp32"
+	User time (seconds): 687.66
+	System time (seconds): 7.51
+	Percent of CPU this job got: 1299%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:53.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 15279928
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 15703
+	Minor (reclaiming a frame) page faults: 285079
+	Voluntary context switches: 24995
+	Involuntary context switches: 181860
+	Swaps: 0
+	File system inputs: 4213280
+	File system outputs: 90632
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

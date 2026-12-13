@@ -190,7 +190,7 @@ rings 2.20, scratch 0.85).
 - The other ten E3 smoke requests (G6): thinking, tool calls, JSON, multi-turn, stop strings, long
   output, 70-token images.
 - Transformers reference R2 (about 52 GB of RAM) and E4 task agreement (G7).
-- Q8_0 file: not served by 0.1.0; for 0.2.0 see the section below.
+- Q8_0 file: not served by 0.1.0; measured for 0.2.0, see the section below.
 - MTP (no drafter; the engine's drafter code is unreachable).
 - Multi-image prompts and volumes (70-token slices).
 - Repeated speed measurements on an idle host.
@@ -198,60 +198,124 @@ rings 2.20, scratch 0.85).
 
 # 0.2.0: Q8_0 form
 
-Release 0.2.0 serves the Q8_0 text file with the BF16 sidecar. Every cell in the Q8_0 column
-reads `not run` until a device run fills it; nothing below is estimated into a result. The BF16
-column is copied from the 0.1.0 results above. The new gates Q-S1 and Q-IMG, and the information
-items Q-X1 and Q-X2, are defined in the note of 2026-12-13 in
-[EVAL.md](models/medgemma-2-26b-a4b/EVAL.md). Reference for Q8_0 is R1-Q8, the scalar CPU
-reference over the Q8_0 file; llama.cpp is not a gate (it is information only, Q-X2).
+Release 0.2.0 serves the Q8_0 text file with the BF16 sidecar. The BF16 column is copied from the
+0.1.0 results above. The new gates Q-S1 and Q-IMG, and the information items Q-X1 and Q-X2, are
+defined in the note of 2026-12-13 in [EVAL.md](models/medgemma-2-26b-a4b/EVAL.md); the limits
+below were written before any Q8_0 result and did not move. Reference for Q8_0 is R1-Q8, the
+scalar CPU reference over the Q8_0 file (`medgemma_reference_probe --half-kv`, FP32 activations,
+exact Q8_0 dequantization); llama.cpp is not a gate (information only, Q-X2).
+
+Platform of every Q8_0 measurement: as for 0.1.0 (gfx1151, Linux 7.4.0-rc6, Gufo 0.41.0, extension
+API 0.3.76), module built by `gufo extension install` from the development head `6d170ed`, whose
+sources, tests and manifest are identical to this release's (only documentation differs). Model
+directory: `medgemma-2-26B-A4B-it-Q8_0.gguf` (sha256 `277c033e...b251b213`, read back equal to the
+pin) and the BF16 sidecar of [WEIGHTS.md](WEIGHTS.md), the text file on local NVMe. Context 131,072
+for serving; image budget 1120. Copies of the small output files, with local paths replaced, are in
+[`artifacts/gpu-0.2.0/`](artifacts/gpu-0.2.0/).
+
+Output directories (one per GPU-kit job):
+
+- `medq8-gpu-1-serve-parity-20261213T071100Z`: parts `serve`, `parity`, `ops`. The CPU-only lane was
+  busy during this job (`overlap` marker), so its speed figures are not used for Q-S1.
+- `medq8-gpu-2-speed-20261213T072421Z`: the speed requests alone (no `overlap` marker; load average
+  24.7 at the start, decaying from the CPU job that had just ended), plus a 128-token decode
+  timing of the engine without HTTP.
+- `medq8-r1-e1-20261213T062641Z` (CPU): R1-Q8 for the three prompts; token files byte-identical to
+  0.1.0's.
+- `medq8-g3diag-20261213T071610Z` (CPU): the routing analysis of the Q-G3 and Q-G4 misses (below).
+- `medq8-llama-e1-20261213T065059Z` (CPU): Q-X2.
+- G5_DIRS
 
 ## Gates, 0.2.0
 
-| Id | Check | Reference | Limit | BF16 (0.1.0) | Q8_0 |
-| --- | --- | --- | --- | --- | --- |
-| Q-G1 | Q8_0 header binds; directory with Q8_0 text and BF16 sidecar is claimed; Q8_0 sidecar rejected; Q4_K_M and Q6_K text not claimed | CPU tests | pass | pass (BF16 only) | not run |
-| Q-G3 | GPU decode (`--chunk 1`), three prompts | R1-Q8 | mean KL <= 1e-4 per prompt; greedy ids identical apart from routing near-ties, each listed | 1.717e-05, 3.586e-07, 3.636e-07; 22/22, 33/33, 33/33 | not run |
-| Q-G4 | GPU one-call prefill, three prompts | R1-Q8 | mean KL <= 1e-3 per prompt; greedy ids reported | 1.914e-05, 7.353e-05, **1.062e-02 (failed)**; 22/22, 33/33, 33/33 | not run |
-| Q-IMG | one image request through `gufo serve llm` (CC0 chest X-ray at 1120), after one text request | none | both HTTP 200 with finish `stop`; image prompt 1131 tokens as on BF16; the answer describes a chest X-ray; no raw control strings | pass | not run |
-| Q-S1 | decode tokens/s after the first token, 0.1.0's text speed request, median of three, host idle | none | **>= 36.0 tokens/s** (1.28 x 28.1); expected 44 to 46 | 28.1 (one run, under CPU load) | not run |
-| Q-G9 | prefill tokens/s (image prompt), time to first token text and image, GPU-visible memory after load and peak, server VmHWM, load to ready | none | reported beside BF16 | see the table below | not run |
-| Q-G5 | image parity at 1120 against R1-Q8 fed the reference encoder's rows | R1-Q8 + `vision::Reference` | the BF16 value, if one was frozen; otherwise not run | not run | not run |
-| Q-X1 | R1-Q8 against R1-BF16 on the same tokens (what quantization costs) | none | reported; plausibility band: ggml-org's published 0.0748 | n/a | not run |
-| Q-X2 | llama.cpp CPU teacher-forced logits on the same file and tokens against R1-Q8 | none | reported, no limit | n/a | not run |
+| Id | Check | Reference | Limit | BF16 (0.1.0) | Q8_0 | Output directory |
+| --- | --- | --- | --- | --- | --- | --- |
+| Q-G1 | Q8_0 header binds; directory with Q8_0 text and BF16 sidecar is claimed; Q8_0 sidecar rejected; Q4_K_M and Q6_K text not claimed | CPU tests | pass | pass (BF16 only) | **pass** (cpu-tested): 13 of 13 CPU tests, `medgemma.artifact` on the Q8_0 file, `medgemma.model_dir` claims the directory (id `medgemma-2-26B-A4B-it-Q8_0`) and rejects the Q8_0 sidecar with the remedy message, file types 15 and 18 rejected | `artifacts/gpu-0.2.0/cpu.ctest.log` |
+| Q-G3 | GPU decode (`--chunk 1`), three prompts | R1-Q8 | mean KL <= 1e-4 per prompt; greedy ids identical apart from routing near-ties, each listed | 1.717e-05, 3.586e-07, 3.636e-07; 22/22, 33/33, 33/33 | **pass on 2 of 3, fail on `e1-chads`**: `e1-genoa` 4.984e-07 (22/22), `e1-mi-types` 9.513e-05 (33/33), `e1-chads` **4.569e-02** (32/33; position 24: R1 101, GPU 108). Cause measured: a router near-tie, the smallest of the prompt's 990 margins (layer 6, row 6, 2.1e-05); not a code defect. See "Q-G3 and Q-G4 on e1-chads" | `medq8-gpu-1-serve-parity-20261213T071100Z/parity`; cause: `medq8-g3diag-20261213T071610Z` |
+| Q-G4 | GPU one-call prefill, three prompts | R1-Q8 | mean KL <= 1e-3 per prompt; greedy ids reported | 1.914e-05, 7.353e-05, **1.062e-02 (failed)**; 22/22, 33/33, 33/33 | **pass on 2 of 3, fail on `e1-chads`**: `e1-genoa` 8.524e-06 (22/22), `e1-mi-types` 9.457e-05 (33/33), `e1-chads` **5.218e-02** (31/33; positions 8 and 24). The largest rows are those of the decode miss; see below | `medq8-gpu-1-serve-parity-20261213T071100Z/parity` |
+| Q-IMG | one image request through `gufo serve llm` (CC0 chest X-ray at 1120), after one text request | none | both HTTP 200 with finish `stop`; image prompt 1131 tokens as on BF16; the answer describes a chest X-ray; no raw control strings | pass | **pass**: `s01-chat` HTTP 200, `stop`, 26 prompt and 27 generated tokens; `s09-image-1120` HTTP 200, `stop`, 1131 prompt and 104 generated tokens, "This is a posterior-anterior (PA) chest X-ray. ..."; no raw control strings; served id `medgemma-2-26B-A4B-it-Q8_0` | `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
+| Q-S1 | decode tokens/s after the first token, 0.1.0's text speed request, median of three, host idle | none | **>= 36.0 tokens/s** (1.28 x 28.1); expected 44 to 46 | 28.1 (one run, under CPU load) | **pass: 48.5** (runs 44.1, 48.5, 48.6; server-reported 44.9, 49.4, 49.5) | `medq8-gpu-2-speed-20261213T072421Z/serve` |
+| Q-G9 | prefill tokens/s (image prompt), time to first token text and image, GPU-visible memory after load and peak, server VmHWM, load to ready | none | reported beside BF16 | see the table below | see the table below | `medq8-gpu-2-speed-20261213T072421Z`, `medq8-gpu-1-serve-parity-20261213T071100Z/serve` |
+| Q-G5 | image parity at 1120 against R1-Q8 fed the reference encoder's rows | R1-Q8 + `vision::Reference` | mean KL <= 4.505e-02 (the BF16 value, frozen) | 4.504e-02 (reported, then frozen) | G5_RESULT | G5_OUT |
+| Q-X1 | R1-Q8 against R1-BF16 on the same tokens (what quantization costs) | none | reported; plausibility band: ggml-org's published 0.0748 | n/a | information: mean KL(BF16 \|\| Q8_0) 3.984e-02, 3.334e-02, 1.364e-01; greedy ids equal 19/22, 32/33, 29/33 | `medq8-r1-e1-20261213T062641Z` and 0.1.0's R1 |
+| Q-X2 | llama.cpp CPU teacher-forced logits on the same file and tokens against R1-Q8 | none | reported, no limit | n/a | information: mean KL 6.93e-02, 3.46e-02, 9.21e-02; top-1 18/22, 31/33, 30/33 | `medq8-llama-e1-20261213T065059Z` |
+| Kernels | the engine's four GPU kernel tripwire tests | none | pass | 4 of 4 | **4 of 4 pass** | `medq8-gpu-1-serve-parity-20261213T071100Z/ops` |
 
-The limits are written before any Q8_0 result and do not move. A missed gate is reported as
-failed with its numbers, as 0.1.0 did for G4 on `e1-chads`; if Q-G4 misses on `e1-chads` again,
-this section says whether the pattern (rows 23 and 24) is the same. Q-S1 is the one gate whose
-miss stops the release until its cause is found.
+Prompt order in every cell: `e1-genoa`, `e1-mi-types`, `e1-chads`. Per-prompt detail:
+`artifacts/gpu-0.2.0/parity.summary.txt` and `parity.<id>-<mode>.json`.
+
+### Q-G3 and Q-G4 on e1-chads
+
+The limits are not loosened: Q-G3 and Q-G4 stay failed on `e1-chads`. What was measured
+(`medq8-g3diag-20261213T071610Z`; numbers in `artifacts/gpu-0.2.0/diag.analysis-e1-chads.txt` and
+`diag.analysis-e1-mi-types.txt`; the tool is the 0.1.0 follow-up's `g4diag`, source in
+[`artifacts/gpu-0.1.0-g4-g5/tools/`](artifacts/gpu-0.1.0-g4-g5/tools/), analysis script
+`artifacts/gpu-0.2.0/medq8-g3analyze.py`):
+
+1. **The tool reproduces R1-Q8 exactly.** Its FP32 forward over the Q8_0 file gives logits
+   identical to R1-Q8 on both prompts (KL 0, largest logit difference 0).
+2. **No device layer computes a wrong value.** Each layer of the GPU decode run, replayed in exact
+   FP32 on the CPU from the device's own input to it, reproduces the device's output to at most
+   4.5e-04 relative L2 (median 8.8e-07 over rows and layers), on both prompts.
+3. **The departure is one routing near-tie.** Through layer 5 the decode residual stays within
+   1.2e-04 of R1-Q8 on every row. In layer 6, row 6, R1-Q8 ranks expert 37 eighth and expert 18
+   ninth, 2.1e-05 apart: the smallest of the prompt's 990 layer-row margins. The device's input
+   to that layer differs from R1-Q8's by the noise above, and the exact layer on that input takes
+   expert 18. Row 6 moves to 2.2e-02 from R1-Q8 and the later rows follow through attention, with
+   further flips on wider margins as the residuals drift (34 layer-row differences in all). The
+   one greedy id that differs (position 24) comes after that chain.
+4. **The same thing happens on `e1-mi-types`, below the limit.** Its smallest margin of 990 is in
+   layer 10, row 14 (3.3e-05, experts 6 and 124); the device takes the other expert there too.
+   Its logits stay at mean KL 9.5e-05, top-1 33/33.
+5. **Prefill.** The one-call prefill was not run with per-layer taps, so its routing was not
+   replayed. Its largest rows on `e1-chads` (24, 18, 21) are the largest rows of the decode miss
+   (24, 18, 21), and its mean KL is of the same size (5.2e-02 against 4.6e-02), which points to
+   the same near-tie; that is inferred, not measured.
+
+Compared with BF16: the BF16 miss was in prefill only (rows 23 and 24, a layer-2 near-tie of
+margin 1.9e-04 tipped by the binary16 activations of the prefill GEMMs; decode passed at
+3.6e-07). The Q8_0 file has its own router margins, and its smallest one on `e1-chads` (2.1e-05)
+is about ten times narrower, so it is tipped by the decode path's FP32 rounding differences as
+well. The per-row pattern is not the same as BF16's (rows 24, 18, 21 here; 23 and 24 there).
 
 ## Memory and speed, 0.2.0
 
-| Quantity | BF16 (0.1.0, measured) | Q8_0 |
-| --- | --- | --- |
-| Decode, text (after the first token) | 28.1 tokens/s (one run, under CPU load) | not run |
-| Prefill rate reported by the server, image prompt | 746 tokens/s | not run |
-| Time to first token, text | 0.14 s | not run |
-| Time to first token, image at 1120 | 1.60 s | not run |
-| GPU-visible memory after load, context 131,072 | 51.96 GiB | not run |
-| Peak GPU-visible memory | 52.53 GiB | not run |
-| Server peak resident memory (VmHWM) | 1.45 GiB | not run |
-| Load to ready | 490 s (cold, network) | not run |
+| Quantity | BF16 (0.1.0, measured) | Q8_0 (measured) | Q8_0 source |
+| --- | --- | --- | --- |
+| Decode, text (after the first token, 57 tokens) | 28.1 tokens/s (one run, under CPU load) | **48.5 tokens/s** (median of three: 44.1, 48.5, 48.6) | `speed.serve.serve.speed.json` |
+| Decode, image prompt (128 tokens) | 27.5 tokens/s | 46.4 tokens/s (median of three) | `speed.serve.serve.speed.json` |
+| Decode, engine without HTTP (128 tokens from depth 0, one per call) | not run | 47.2 tokens/s | `speed.probe.probe-rate.txt` |
+| Decode, text, while the CPU-only lane was busy | 28.1 | 41.1 tokens/s (median of three) | `serve.serve.speed.json` |
+| Prefill rate reported by the server, image prompt (1138 tokens) | 746 tokens/s | 814 tokens/s (median of three: 784, 824, 814) | `speed.serve.serve.speed.json` |
+| Time to first token, text, 25 prompt tokens | 0.14 s | 0.074 s (median; first request after load 0.164 s) | `speed.serve.serve.speed.json` |
+| Time to first token, image at 1120 (includes encoding) | 1.60 s | 1.48 s (median; first 1.54 s) | `speed.serve.serve.speed.json` |
+| GPU-visible memory after load, context 131,072, one session | 51.96 GiB | **29.88 GiB** (32,083,603,456 B of GTT) | `serve.env.txt` |
+| Peak GPU-visible memory during the text, image and speed requests | 52.53 GiB | **30.46 GiB** (32,702,238,720 B) | `serve.gtt_peak.txt` |
+| Server peak resident memory (VmHWM) | 1.45 GiB | 1.46 GiB (1,533,032 KiB) | `serve.env.txt` |
+| Load to ready | 490 s (cold, network) | 36.4 s (first load, text file on local NVMe); 7.2 s (file in page cache) | `serve.env.txt`, `speed.serve.env.txt` |
 
-For Q8_0 the arithmetic estimate at context 131,072 is about 30.5 GiB (weights 25.0, BF16
-sidecar 1.11, KV and rings 2.20, scratch 0.85, plus 1.3 GiB for the amount by which the BF16
-measurement exceeded its own estimate). That is arithmetic, not a measurement.
+The arithmetic estimate for Q8_0 was about 30.5 GiB (weights 25.0, BF16 sidecar 1.11, KV and rings
+2.20, scratch 0.85, plus 1.3 GiB for the amount by which the BF16 measurement exceeded its own
+estimate); the measured peak is 30.46 GiB. The Q8_0 decode rate is near the figure the vendored
+engine's documentation gives for Gemma 4 26B-A4B in UD-Q8_K_XL (46.0 tokens/s over HTTP). The BF16 speed figures are
+single runs under CPU load and are not a like-for-like comparison; the idle-host BF16 rate was not
+measured. Platform profile during the Q-S1 run: `balanced`, GPU performance level `auto`
+(`speed.host.txt`); nothing was changed.
 
 ## Not run, 0.2.0
 
 - Q4_K_M and Q6_K files (not claimed by the extension).
 - The Q8_0 vision sidecar (not supported).
+- The `gufo prompt` route on the Q8_0 file (the same runner as `gufo serve llm`).
+- Per-layer taps of the one-call prefill on Q8_0, so the prefill routing was not replayed.
 - MTP (see the drafter paragraph below).
 - Transformers reference R2.
 - E4 task agreement.
 - Multi-image prompts.
-- `e1-long`, the 1542-token conversation.
+- `e1-anion-gap`, `e1-pubmed-style` and `e1-long`, the 1542-token conversation.
+- The other ten E3 smoke requests.
+- An idle-host speed median for BF16.
 - Clinical accuracy and safety behaviour: not covered at all.
-- Every Q8_0 device result in the tables above, until a device run fills them.
 
 ## Drafter
 
