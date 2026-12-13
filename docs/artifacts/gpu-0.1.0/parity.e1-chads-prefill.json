@@ -1,0 +1,14 @@
+{
+ "rows": 33,
+ "kl_mean": 0.010622833651166593,
+ "kl_max": 0.28474806661989716,
+ "kl_max_position": 24,
+ "tv_mean": 0.015971304994020056,
+ "tv_max": 0.32217055279612294,
+ "top1_agreement": "33/33",
+ "max_abs_logit_diff": 3.6998305320739746,
+ "nonfinite": 0,
+ "top1_differences": [],
+ "reference": "e1-chads.g4lg",
+ "candidate": "e1-chads-prefill.g4lg"
+}

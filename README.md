@@ -65,9 +65,11 @@ data URL):
 
 ## Memory
 
-About 51.2 GiB at a 131,072-token context. This is arithmetic from the tensor tables and the
-cache layout, not measured: weights 47.02 GiB, vision sidecar 1.11 GiB, KV and rings 2.20 GiB,
-scratch 0.85 GiB. The measured peak goes in [docs/QUALITY.md](docs/QUALITY.md) (G9).
+Measured with `gufo serve llm` at a 131,072-token context, one session: 51.96 GiB of
+GPU-visible memory after load, 52.53 GiB at peak during a text and an image request, and a
+server resident size of 1.45 GiB (details and output directories in
+[docs/QUALITY.md](docs/QUALITY.md), G9). The arithmetic estimate was about 51.2 GiB: weights
+47.02 GiB, vision sidecar 1.11 GiB, KV and rings 2.20 GiB, scratch 0.85 GiB.
 
 ## Limits
 

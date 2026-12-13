@@ -1,0 +1,202 @@
+Q4_K 8192x5376: one row: Gemma GEMV 229.353 us, shared GEMV 290.288 us, shared small-batch 365.469 us; five rows: shared small-batch 450.314 us, double-stage 436.394 us (24.7726 MB)
+Q4_K 4096x5376: one row: Gemma GEMV 124.536 us, shared GEMV 163.983 us, shared small-batch 226.59 us; five rows: shared small-batch 268.05 us, double-stage 257.326 us (12.3863 MB)
+Q4_K 16384x5376: one row: Gemma GEMV 439.113 us, shared GEMV 545.655 us, shared small-batch 621.529 us; five rows: shared small-batch 873.16 us, double-stage 658.226 us (49.5452 MB)
+Q4_K 2048x5376: one row: Gemma GEMV 74.3682 us, shared GEMV 92.3373 us, shared small-batch 117.455 us; five rows: shared small-batch 161.051 us, double-stage 153.235 us (6.19315 MB)
+Q4_K 5376x8192: one row: Gemma GEMV 204.077 us, shared GEMV 287.02 us, shared small-batch 389.065 us; five rows: shared small-batch 433.364 us, double-stage 411.149 us (24.7726 MB)
+Q4_K 5376x16384: one row: Gemma GEMV 390.591 us, shared GEMV 567.437 us, shared small-batch 779.169 us; five rows: shared small-batch 855.329 us, double-stage 685.53 us (49.5452 MB)
+Q4_K 21504x5376: one row: Gemma GEMV 575.454 us, shared GEMV 738.771 us, shared small-batch 825.165 us; five rows: shared small-batch 844.786 us, double-stage 576.142 us (65.0281 MB)
+Q4_K 5376x21504: one row: Gemma GEMV 523.516 us, shared GEMV 749.677 us, shared small-batch 970.823 us; five rows: shared small-batch 753.75 us, double-stage 539.721 us (65.0281 MB)
+Q4_K 1024x10752: one row: Gemma GEMV 81.8693 us, shared GEMV 87.0005 us, shared small-batch 183.177 us; five rows: shared small-batch 227.423 us, double-stage 202.093 us (6.19315 MB)
+Q4_K 8192x1024: one row: Gemma GEMV 62.4718 us, shared GEMV 78.255 us, shared small-batch 85.7154 us; five rows: shared small-batch 110.837 us, double-stage 107.564 us (4.71859 MB)
+Q4_K 5376x1024: one row: Gemma GEMV 46.7742 us, shared GEMV 53.313 us, shared small-batch 62.9193 us; five rows: shared small-batch 78.7772 us, double-stage 78.403 us (3.09658 MB)
+Q5_K 8192x5376: one row: Gemma GEMV 245.4 us, shared GEMV 308.422 us, shared small-batch 390.406 us; five rows: shared small-batch 454.997 us, double-stage 460.327 us (30.2776 MB)
+Q5_K 4096x5376: one row: Gemma GEMV 131.668 us, shared GEMV 172.409 us, shared small-batch 255.506 us; five rows: shared small-batch 270.619 us, double-stage 286.616 us (15.1388 MB)
+Q5_K 16384x5376: one row: Gemma GEMV 314.725 us, shared GEMV 339.515 us, shared small-batch 335.96 us; five rows: shared small-batch 351.069 us, double-stage 352.716 us (60.5553 MB)
+Q5_K 2048x5376: one row: Gemma GEMV 42.1948 us, shared GEMV 45.7711 us, shared small-batch 52.2395 us; five rows: shared small-batch 48.9215 us, double-stage 54.1897 us (7.56941 MB)
+Q5_K 5376x8192: one row: Gemma GEMV 163.674 us, shared GEMV 204.977 us, shared small-batch 216.06 us; five rows: shared small-batch 184.033 us, double-stage 199.111 us (30.2776 MB)
+Q5_K 5376x16384: one row: Gemma GEMV 315.747 us, shared GEMV 408.283 us, shared small-batch 480.773 us; five rows: shared small-batch 386.897 us, double-stage 408.016 us (60.5553 MB)
+Q5_K 21504x5376: one row: Gemma GEMV 413.078 us, shared GEMV 425.873 us, shared small-batch 443.52 us; five rows: shared small-batch 443.715 us, double-stage 447.265 us (79.4788 MB)
+Q5_K 5376x21504: one row: Gemma GEMV 420.176 us, shared GEMV 452.385 us, shared small-batch 483.835 us; five rows: shared small-batch 445.929 us, double-stage 468.436 us (79.4788 MB)
+Q5_K 1024x10752: one row: Gemma GEMV 45.5626 us, shared GEMV 42.32 us, shared small-batch 68.4087 us; five rows: shared small-batch 59.3882 us, double-stage 59.9149 us (7.56941 MB)
+Q5_K 8192x1024: one row: Gemma GEMV 35.3667 us, shared GEMV 34.7292 us, shared small-batch 36.5687 us; five rows: shared small-batch 35.8666 us, double-stage 39.515 us (5.76717 MB)
+Q5_K 5376x1024: one row: Gemma GEMV 26.1816 us, shared GEMV 23.7954 us, shared small-batch 27.7285 us; five rows: shared small-batch 26.3379 us, double-stage 29.3358 us (3.7847 MB)
+Q6_K 8192x5376: one row: Gemma GEMV 202.849 us, shared GEMV 193.722 us, shared small-batch 204.242 us; five rows: shared small-batch 218.219 us, double-stage 208.665 us (36.1267 MB)
+Q6_K 4096x5376: one row: Gemma GEMV 102.981 us, shared GEMV 102.783 us, shared small-batch 105.569 us; five rows: shared small-batch 122.674 us, double-stage 119.369 us (18.0634 MB)
+Q6_K 16384x5376: one row: Gemma GEMV 360.948 us, shared GEMV 352.088 us, shared small-batch 362.391 us; five rows: shared small-batch 452.141 us, double-stage 406.129 us (72.2534 MB)
+Q6_K 2048x5376: one row: Gemma GEMV 49.9091 us, shared GEMV 51.4648 us, shared small-batch 52.4424 us; five rows: shared small-batch 80.779 us, double-stage 73.2689 us (9.03168 MB)
+Q6_K 5376x8192: one row: Gemma GEMV 184.648 us, shared GEMV 187.936 us, shared small-batch 206.464 us; five rows: shared small-batch 211.255 us, double-stage 182.396 us (36.1267 MB)
+Q6_K 5376x16384: one row: Gemma GEMV 360.689 us, shared GEMV 365.747 us, shared small-batch 409.449 us; five rows: shared small-batch 442.242 us, double-stage 396.166 us (72.2534 MB)
+Q6_K 21504x5376: one row: Gemma GEMV 461.209 us, shared GEMV 455.837 us, shared small-batch 488.891 us; five rows: shared small-batch 540.736 us, double-stage 534.878 us (94.8326 MB)
+Q6_K 5376x21504: one row: Gemma GEMV 472.248 us, shared GEMV 482.614 us, shared small-batch 523.263 us; five rows: shared small-batch 582.174 us, double-stage 519.745 us (94.8326 MB)
+Q6_K 1024x10752: one row: Gemma GEMV 55.1878 us, shared GEMV 49.2566 us, shared small-batch 57.1783 us; five rows: shared small-batch 64.4959 us, double-stage 79.5848 us (9.03168 MB)
+Q6_K 8192x1024: one row: Gemma GEMV 45.3853 us, shared GEMV 36.4287 us, shared small-batch 37.4025 us; five rows: shared small-batch 51.7426 us, double-stage 47.3042 us (6.88128 MB)
+Q6_K 5376x1024: one row: Gemma GEMV 32.8484 us, shared GEMV 25.3966 us, shared small-batch 27.5843 us; five rows: shared small-batch 33.275 us, double-stage 34.0988 us (4.51584 MB)
+Q8_0 8192x5376: one row: Gemma GEMV 231.241 us, shared GEMV 260.011 us, shared small-batch 266.643 us; five rows: shared small-batch 414.194 us, double-stage 0.006025 us (46.7927 MB)
+Q8_0 4096x5376: one row: Gemma GEMV 131.855 us, shared GEMV 144.148 us, shared small-batch 141.054 us; five rows: shared small-batch 246.492 us, double-stage 0.007275 us (23.3964 MB)
+Q8_0 16384x5376: one row: Gemma GEMV 476.271 us, shared GEMV 479.824 us, shared small-batch 470.354 us; five rows: shared small-batch 855.841 us, double-stage 0.008025 us (93.5854 MB)
+Q8_0 2048x5376: one row: Gemma GEMV 79.7781 us, shared GEMV 79.3541 us, shared small-batch 79.6334 us; five rows: shared small-batch 150.194 us, double-stage 0.006275 us (11.6982 MB)
+Q8_0 5376x8192: one row: Gemma GEMV 285.957 us, shared GEMV 256.412 us, shared small-batch 270.122 us; five rows: shared small-batch 430.234 us, double-stage 0.00725 us (46.7927 MB)
+Q8_0 5376x16384: one row: Gemma GEMV 516.843 us, shared GEMV 563.946 us, shared small-batch 582.104 us; five rows: shared small-batch 822.655 us, double-stage 0.008025 us (93.5854 MB)
+Q8_0 21504x5376: one row: Gemma GEMV 606.667 us, shared GEMV 651.072 us, shared small-batch 651.281 us; five rows: shared small-batch 762.373 us, double-stage 0.007525 us (122.831 MB)
+Q8_0 5376x21504: one row: Gemma GEMV 676.781 us, shared GEMV 641.374 us, shared small-batch 679.676 us; five rows: shared small-batch 872.725 us, double-stage 0.008275 us (122.831 MB)
+Q8_0 1024x10752: one row: Gemma GEMV 100.538 us, shared GEMV 76.1806 us, shared small-batch 77.7636 us; five rows: shared small-batch 159.226 us, double-stage 0.007 us (11.6982 MB)
+Q8_0 8192x1024: one row: Gemma GEMV 62.6955 us, shared GEMV 56.2473 us, shared small-batch 57.4548 us; five rows: shared small-batch 121.013 us, double-stage 0.007275 us (8.9129 MB)
+Q8_0 5376x1024: one row: Gemma GEMV 48.6119 us, shared GEMV 42.6118 us, shared small-batch 43.3217 us; five rows: shared small-batch 90.3178 us, double-stage 0.007275 us (5.84909 MB)
+Q4_0 8192x5376: one row: Gemma GEMV 226.363 us, shared GEMV 222.475 us, shared small-batch 230.761 us; five rows: shared small-batch 412.409 us, double-stage 396.71 us (24.7726 MB)
+Q4_0 4096x5376: one row: Gemma GEMV 123.245 us, shared GEMV 124.208 us, shared small-batch 134.085 us; five rows: shared small-batch 257.25 us, double-stage 251.868 us (12.3863 MB)
+Q4_0 16384x5376: one row: Gemma GEMV 433.727 us, shared GEMV 411.668 us, shared small-batch 385.565 us; five rows: shared small-batch 817.48 us, double-stage 659.546 us (49.5452 MB)
+Q4_0 2048x5376: one row: Gemma GEMV 74.1898 us, shared GEMV 61.1057 us, shared small-batch 77.6729 us; five rows: shared small-batch 143.873 us, double-stage 141.367 us (6.19315 MB)
+Q4_0 5376x8192: one row: Gemma GEMV 200.09 us, shared GEMV 235.78 us, shared small-batch 232.269 us; five rows: shared small-batch 395.314 us, double-stage 378.225 us (24.7726 MB)
+Q4_0 5376x16384: one row: Gemma GEMV 363.172 us, shared GEMV 489.902 us, shared small-batch 503.267 us; five rows: shared small-batch 780.893 us, double-stage 640.576 us (49.5452 MB)
+Q4_0 21504x5376: one row: Gemma GEMV 572.285 us, shared GEMV 532.845 us, shared small-batch 485.823 us; five rows: shared small-batch 915.585 us, double-stage 660.533 us (65.0281 MB)
+Q4_0 5376x21504: one row: Gemma GEMV 474.345 us, shared GEMV 576.786 us, shared small-batch 578.345 us; five rows: shared small-batch 886.863 us, double-stage 573.892 us (65.0281 MB)
+Q4_0 1024x10752: one row: Gemma GEMV 76.5984 us, shared GEMV 70.9901 us, shared small-batch 117.172 us; five rows: shared small-batch 197.6 us, double-stage 186.711 us (6.19315 MB)
+Q4_0 8192x1024: one row: Gemma GEMV 55.4681 us, shared GEMV 56.4073 us, shared small-batch 54.1213 us; five rows: shared small-batch 101.332 us, double-stage 100.994 us (4.71859 MB)
+Q4_0 5376x1024: one row: Gemma GEMV 45.3435 us, shared GEMV 41.914 us, shared small-batch 39.3903 us; five rows: shared small-batch 74.0386 us, double-stage 67.8872 us (3.09658 MB)
+Q8_0 1024x8192: one row: Gemma GEMV 91.3795 us, shared GEMV 58.1288 us, shared small-batch 64.2306 us; five rows: shared small-batch 124.562 us, double-stage 0.006275 us (8.9129 MB)
+Q8_0 1024x4096: one row: Gemma GEMV 40.1096 us, shared GEMV 34.7793 us, shared small-batch 34.7495 us; five rows: shared small-batch 73.9436 us, double-stage 0.006 us (4.45645 MB)
+Q8_0 1024x5632: one row: Gemma GEMV 51.1101 us, shared GEMV 44.8425 us, shared small-batch 45.073 us; five rows: shared small-batch 97.9281 us, double-stage 0.00625 us (6.12762 MB)
+Q8_0 4096x1024: one row: Gemma GEMV 42.5825 us, shared GEMV 32.9123 us, shared small-batch 34.9822 us; five rows: shared small-batch 81.3188 us, double-stage 0.0065 us (4.45645 MB)
+Q8_0 16384x1024: one row: Gemma GEMV 113.191 us, shared GEMV 103.984 us, shared small-batch 105.743 us; five rows: shared small-batch 214.205 us, double-stage 0.0065 us (17.8258 MB)
+Q8_0 2816x1024: one row: Gemma GEMV 34.3455 us, shared GEMV 29.7676 us, shared small-batch 30.1308 us; five rows: shared small-batch 56.1661 us, double-stage 0.008 us (3.06381 MB)
+Q4_0 1024x8192: one row: Gemma GEMV 56.0269 us, shared GEMV 55.3977 us, shared small-batch 92.8087 us; five rows: shared small-batch 155.676 us, double-stage 143.347 us (4.71859 MB)
+Q4_0 1024x4096: one row: Gemma GEMV 35.955 us, shared GEMV 32.5045 us, shared small-batch 48.949 us; five rows: shared small-batch 87.1711 us, double-stage 79.7561 us (2.3593 MB)
+Q4_0 1024x5632: one row: Gemma GEMV 43.5213 us, shared GEMV 40.8971 us, shared small-batch 63.4922 us; five rows: shared small-batch 112.356 us, double-stage 103.925 us (3.24403 MB)
+Q4_0 4096x1024: one row: Gemma GEMV 33.8343 us, shared GEMV 33.2088 us, shared small-batch 34.5975 us; five rows: shared small-batch 57.9693 us, double-stage 58.4549 us (2.3593 MB)
+Q4_0 16384x1024: one row: Gemma GEMV 96.2976 us, shared GEMV 103.706 us, shared small-batch 92.7626 us; five rows: shared small-batch 188.84 us, double-stage 176.785 us (9.43718 MB)
+Q4_0 2816x1024: one row: Gemma GEMV 29.0488 us, shared GEMV 28.2938 us, shared small-batch 23.7994 us; five rows: shared small-batch 38.1391 us, double-stage 36.5862 us (1.62202 MB)
+Q8_0 4096x2816: one row: Gemma GEMV 84.4359 us, shared GEMV 82.8938 us, shared small-batch 82.4269 us; five rows: shared small-batch 152.852 us, double-stage 0.006525 us (12.2552 MB)
+Q8_0 2048x2816: one row: Gemma GEMV 50.2197 us, shared GEMV 44.9625 us, shared small-batch 46.5863 us; five rows: shared small-batch 94.0854 us, double-stage 0.006275 us (6.12762 MB)
+Q8_0 8192x2816: one row: Gemma GEMV 149.791 us, shared GEMV 145.138 us, shared small-batch 147.728 us; five rows: shared small-batch 260.657 us, double-stage 0.006025 us (24.5105 MB)
+Q8_0 1024x2816: one row: Gemma GEMV 34.2658 us, shared GEMV 27.7881 us, shared small-batch 27.7836 us; five rows: shared small-batch 55.3285 us, double-stage 0.00625 us (3.06381 MB)
+Q8_0 2816x4096: one row: Gemma GEMV 81.269 us, shared GEMV 81.4095 us, shared small-batch 86.4527 us; five rows: shared small-batch 148.825 us, double-stage 0.006775 us (12.2552 MB)
+Q8_0 2816x8192: one row: Gemma GEMV 182.549 us, shared GEMV 153.377 us, shared small-batch 170.454 us; five rows: shared small-batch 266.792 us, double-stage 0.006025 us (24.5105 MB)
+Q8_0 2112x2816: one row: Gemma GEMV 51.7178 us, shared GEMV 46.6587 us, shared small-batch 45.4384 us; five rows: shared small-batch 94.6512 us, double-stage 0.006025 us (6.3191 MB)
+Q8_0 1024x5632: one row: Gemma GEMV 53.0094 us, shared GEMV 44.9325 us, shared small-batch 45.919 us; five rows: shared small-batch 97.1859 us, double-stage 0.00625 us (6.12762 MB)
+Q8_0 2816x1024: one row: Gemma GEMV 34.3755 us, shared GEMV 29.576 us, shared small-batch 30.2686 us; five rows: shared small-batch 55.983 us, double-stage 0.006525 us (3.06381 MB)
+Q8_0 4096x1024: one row: Gemma GEMV 42.8621 us, shared GEMV 36.3112 us, shared small-batch 38.1183 us; five rows: shared small-batch 80.767 us, double-stage 0.00625 us (4.45645 MB)
+Q8_0 1024x4096: one row: Gemma GEMV 40.0563 us, shared GEMV 34.7691 us, shared small-batch 34.3753 us; five rows: shared small-batch 73.7981 us, double-stage 0.00625 us (4.45645 MB)
+F16 8192x5376: binary16 GEMV one row 457.405 us (192.565 GB/s), five rows 760.425 us, sixteen rows 2218.27 us (88.0804 MB)
+F16 4096x5376: binary16 GEMV one row 238.752 us (184.46 GB/s), five rows 227.299 us, sixteen rows 447.808 us (44.0402 MB)
+F16 18432x5376: binary16 GEMV one row 999.237 us (198.332 GB/s), five rows 1009.97 us, sixteen rows 1877.54 us (198.181 MB)
+F16 43008x5376: binary16 GEMV one row 2242.94 us (206.168 GB/s), five rows 2337.72 us, sixteen rows 5049.7 us (462.422 MB)
+F16 5376x21504: binary16 GEMV one row 1164.1 us (198.617 GB/s), five rows 1189.28 us, sixteen rows 2312.69 us (231.211 MB)
+F16 9216x2816: binary16 GEMV one row 264.44 us (196.281 GB/s), five rows 271.277 us, sixteen rows 707.262 us (51.9045 MB)
+F16 2816x8192: binary16 GEMV one row 224.392 us (205.61 GB/s), five rows 234.838 us, sixteen rows 450.263 us (46.1373 MB)
+F16 4224x2816: binary16 GEMV one row 122.618 us (194.013 GB/s), five rows 121.643 us, sixteen rows 319.651 us (23.7896 MB)
+F16 2816x2112: binary16 GEMV one row 58.9995 us (201.608 GB/s), five rows 71.7916 us, sixteen rows 206.365 us (11.8948 MB)
+Q4_K WMMA 8192x5376: grouped layout identical at every width
+Q4_K WMMA 8192x5376 [75f0f0fbf4435d07]: width-invariant, error 7.89164e-08; one row 149.594 us (165.599 GB/s), five rows 152.8 us, sixteen rows 219.567 us
+Q4_K WMMA 4096x5376: grouped layout identical at every width
+Q4_K WMMA 4096x5376 [fea2e1529936dd46]: width-invariant, error 1.16033e-07; one row 88.1061 us (140.584 GB/s), five rows 92.3564 us, sixteen rows 139.533 us
+Q4_K WMMA 18432x5376: grouped layout identical at every width
+Q4_K WMMA 18432x5376 [8141fb12611f58b4]: width-invariant, error 1.06691e-07; one row 736.042 us (75.7272 GB/s), five rows 736.253 us, sixteen rows 974.297 us
+Q4_K WMMA 43008x5376: grouped layout identical at every width
+Q4_K WMMA 43008x5376 [24a022fb08cc246]: width-invariant, error 1.48059e-07; one row 1558.56 us (83.4464 GB/s), five rows 1198.33 us, sixteen rows 1330.29 us
+Q4_K WMMA 5376x8192: grouped layout identical at every width
+Q4_K WMMA 5376x8192 [642bee1910f6393f]: width-invariant, error 1.29102e-07; one row 353.351 us (70.1076 GB/s), five rows 355.103 us, sixteen rows 563.976 us
+Q4_K WMMA 5376x16384: grouped layout identical at every width
+Q4_K WMMA 5376x16384 [b5b2c233ae2b9c98]: width-invariant, error 1.34694e-07; one row 678.858 us (72.9832 GB/s), five rows 682.739 us, sixteen rows 1103.97 us
+Q4_K WMMA 5376x21504: grouped layout identical at every width
+Q4_K WMMA 5376x21504 [a39366f118635463]: width-invariant, error 5.1706e-08; one row 819.453 us (79.3555 GB/s), five rows 827.162 us, sixteen rows 1214.94 us
+Q4_K WMMA 4100x5376: grouped layout identical at every width
+Q4_K WMMA 4100x5376 [cf760b3f157aa825]: width-invariant, error 1.1991e-07; one row 204.776 us (60.5462 GB/s), five rows 205.332 us, sixteen rows 316.615 us
+Q4_K WMMA 4100x21504: grouped layout identical at every width
+Q4_K WMMA 4100x21504 [7a3b7a863ae05f3b]: width-invariant, error 3.47192e-08; one row 655.326 us (75.6777 GB/s), five rows 663.054 us, sixteen rows 980.42 us
+Q5_K WMMA 43008x5376: grouped layout identical at every width
+Q5_K WMMA 43008x5376 [6c67e070b5fadab9]: width-invariant, error 9.65824e-08; one row 1651.83 us (96.2314 GB/s), five rows 1130.03 us, sixteen rows 1398.18 us
+Q5_K WMMA 4100x21504: grouped layout identical at every width
+Q5_K WMMA 4100x21504 [3104946a63a83233]: width-invariant, error 3.13171e-08; one row 689.566 us (87.9022 GB/s), five rows 696.332 us, sixteen rows 1052.62 us
+Q6_K WMMA 4096x5376: grouped layout identical at every width
+Q6_K WMMA 4096x5376 [3a6422f3b2b457f2]: width-invariant, error 1.41104e-07; one row 245.372 us (73.6161 GB/s), five rows 246.52 us, sixteen rows 369.804 us
+Q6_K WMMA 5376x21504: grouped layout identical at every width
+Q6_K WMMA 5376x21504 [12f7f14aff827263]: width-invariant, error 4.49299e-08; one row 919.198 us (103.169 GB/s), five rows 930.432 us, sixteen rows 1254.61 us
+Q6_K WMMA 4100x5376: grouped layout identical at every width
+Q6_K WMMA 4100x5376 [f7b2315e4066d115]: width-invariant, error 8.85491e-08; one row 245.371 us (73.6884 GB/s), five rows 247.194 us, sixteen rows 371.16 us
+Q4_0 WMMA 43008x5376: grouped layout identical at every width
+Q4_0 WMMA 43008x5376 [576df503d5206160]: width-invariant, error 4.90885e-08; one row 1434.51 us (90.6626 GB/s), five rows 1220.32 us, sixteen rows 1305.26 us
+Q4_0 WMMA 4100x21504: grouped layout identical at every width
+Q4_0 WMMA 4100x21504 [6e5ac929a4ef0b97]: width-invariant, error 1.88506e-08; one row 606.307 us (81.7962 GB/s), five rows 612.989 us, sixteen rows 927.72 us
+Q8_0 WMMA 16384x5376: grouped layout identical at every width
+Q8_0 WMMA 16384x5376 [f1cc5681d015d1c5]: width-invariant, error 5.46678e-08; one row 636.826 us (146.956 GB/s), five rows 638.416 us, sixteen rows 969.462 us
+Q8_0 WMMA 43008x5376: grouped layout identical at every width
+Q8_0 WMMA 43008x5376 [bc6428934f5deece]: width-invariant, error 6.69844e-08; one row 1518.64 us (161.765 GB/s), five rows 1401.22 us, sixteen rows 1421.54 us
+Q8_0 WMMA 5376x8192: grouped layout identical at every width
+Q8_0 WMMA 5376x8192 [9c2c891a17cf88fe]: width-invariant, error 1.00023e-07; one row 348.557 us (134.247 GB/s), five rows 354.712 us, sixteen rows 541.938 us
+Q8_0 WMMA 5376x16384: grouped layout identical at every width
+Q8_0 WMMA 5376x16384 [3fbcc8a598b30b3]: width-invariant, error 5.5643e-08; one row 687.662 us (136.092 GB/s), five rows 700.971 us, sixteen rows 1057.96 us
+Q8_0 WMMA 5376x21504: grouped layout identical at every width
+Q8_0 WMMA 5376x21504 [fc254ffefc6e8735]: width-invariant, error 2.35783e-08; one row 811.529 us (151.357 GB/s), five rows 829.229 us, sixteen rows 1181.16 us
+Q8_0 WMMA 4100x5376: grouped layout identical at every width
+Q8_0 WMMA 4100x5376 [9350a11b2f8a2cd]: width-invariant, error 4.38346e-08; one row 209.373 us (111.854 GB/s), five rows 211.658 us, sixteen rows 325.291 us
+Q8_0 WMMA 4100x21504: grouped layout identical at every width
+Q8_0 WMMA 4100x21504 [ec0f62f863bb335a]: width-invariant, error 1.91049e-08; one row 631.823 us (148.264 GB/s), five rows 649.928 us, sixteen rows 785.702 us
+Q8_0 grouped prefill 5376x8192: identical to the row order
+Q8_0 grouped prefill 16384x5376: identical to the row order
+Q8_0 grouped prefill 4100x5376: identical to the row order
+Q8_0 grouped prefill 2816x8192: identical to the row order
+Q8_0 grouped prefill 2816x4096: identical to the row order
+Q8_0 GeGLU prefill 43008x5376, 2048 rows: identical to the GEMM and GeGLU pass
+Q8_0 GeGLU prefill 43008x5376, 300 rows: identical to the GEMM and GeGLU pass
+Q8_0 GeGLU prefill 4096x4096, 129 rows: identical to the GEMM and GeGLU pass
+Q8_0 GeGLU prefill 4224x2816, 2048 rows: identical to the GEMM and GeGLU pass
+F16 GeGLU prefill 43008x5376, 2048 rows: identical to the GEMM and GeGLU pass
+F16 GeGLU prefill 4224x2816, 300 rows: identical to the GEMM and GeGLU pass
+Q4_K WMMA 4096x2816: grouped layout identical at every width
+Q4_K WMMA 4096x2816 [5319a5b548a41810]: width-invariant, error 9.56945e-08; one row 120.482 us (53.851 GB/s), five rows 121.453 us, sixteen rows 180.132 us
+Q4_K WMMA 2048x2816: grouped layout identical at every width
+Q4_K WMMA 2048x2816 [d667d82c7386e0be]: width-invariant, error 2.44848e-07; one row 87.3808 us (37.1252 GB/s), five rows 84.0129 us, sixteen rows 121.702 us
+Q4_K WMMA 9216x2816: grouped layout identical at every width
+Q4_K WMMA 9216x2816 [d00858ad30530607]: width-invariant, error 1.1625e-07; one row 210.721 us (69.2771 GB/s), five rows 211.775 us, sixteen rows 319.491 us
+Q4_K WMMA 2816x4096: grouped layout identical at every width
+Q4_K WMMA 2816x4096 [14a732864a1b471f]: width-invariant, error 1.2596e-07; one row 131.696 us (49.2655 GB/s), five rows 132.76 us, sixteen rows 204.172 us
+Q4_K WMMA 2816x8192: grouped layout identical at every width
+Q4_K WMMA 2816x8192 [4b98616d2d6bb9df]: width-invariant, error 9.71597e-08; one row 237.415 us (54.6558 GB/s), five rows 239.393 us, sixteen rows 380.719 us
+Q4_K WMMA 4224x2816: grouped layout identical at every width
+Q4_K WMMA 4224x2816 [48b794e4aff9c7bc]: width-invariant, error 1.51867e-07; one row 120.68 us (55.4427 GB/s), five rows 121.876 us, sixteen rows 181.216 us
+Q4_K WMMA 262144x2816: grouped layout identical at every width
+Q4_K WMMA 262144x2816 [1f020dbb36546ac7]: width-invariant, error 1.18656e-07; one row 2487.53 us (166.927 GB/s), five rows 2328.15 us, sixteen rows 2662.41 us
+Q6_K WMMA 4096x2816: grouped layout identical at every width
+Q6_K WMMA 4096x2816 [147d6588736de1b6]: width-invariant, error 1.02208e-07; one row 147.663 us (64.0766 GB/s), five rows 149.464 us, sixteen rows 215.181 us
+Q6_K WMMA 2048x2816: grouped layout identical at every width
+Q6_K WMMA 2048x2816 [ce2da36a4fd23119]: width-invariant, error 1.33287e-07; one row 99.4239 us (47.5829 GB/s), five rows 98.7945 us, sixteen rows 140.153 us
+Q6_K WMMA 9216x2816: grouped layout identical at every width
+Q6_K WMMA 9216x2816 [9dc6630878aaf321]: width-invariant, error 1.61929e-07; one row 261.447 us (81.4274 GB/s), five rows 264.153 us, sixteen rows 389.916 us
+Q6_K WMMA 2816x4096: grouped layout identical at every width
+Q6_K WMMA 2816x4096 [af6d93bb8868372b]: width-invariant, error 8.39305e-08; one row 106.325 us (88.9891 GB/s), five rows 96.4358 us, sixteen rows 126.314 us
+Q6_K WMMA 2816x8192: grouped layout identical at every width
+Q6_K WMMA 2816x8192 [3f478b23957953ad]: width-invariant, error 1.03999e-07; one row 119.974 us (157.73 GB/s), five rows 120.995 us, sixteen rows 140.325 us
+Q6_K WMMA 4224x2816: grouped layout identical at every width
+Q6_K WMMA 4224x2816 [965937bf3edf8e25]: width-invariant, error 1.1229e-07; one row 61.7186 us (158.096 GB/s), five rows 60.0442 us, sixteen rows 69.1536 us
+Q6_K WMMA 262144x2816: grouped layout identical at every width
+Q6_K WMMA 262144x2816 [c87bb52526c26dbd]: width-invariant, error 1.53855e-07; one row 3003.42 us (201.621 GB/s), five rows 2992.68 us, sixteen rows 3560.52 us
+Q4_0 WMMA 4096x2816: grouped layout identical at every width
+Q4_0 WMMA 4096x2816 [4a031c7e46224aea]: width-invariant, error 5.54121e-08; one row 46.0766 us (140.81 GB/s), five rows 45.5281 us, sixteen rows 64.2489 us
+Q4_0 WMMA 2048x2816: grouped layout identical at every width
+Q4_0 WMMA 2048x2816 [abb482ff69aa0007]: width-invariant, error 7.63045e-08; one row 28.8399 us (112.484 GB/s), five rows 26.0626 us, sixteen rows 36.5213 us
+Q4_0 WMMA 9216x2816: grouped layout identical at every width
+Q4_0 WMMA 9216x2816 [2963d2ac6a5ab491]: width-invariant, error 1.06869e-07; one row 92.7471 us (157.397 GB/s), five rows 96.8608 us, sixteen rows 130.783 us
+Q4_0 WMMA 2816x4096: grouped layout identical at every width
+Q4_0 WMMA 2816x4096 [f4649c9a28944122]: width-invariant, error 6.88216e-08; one row 40.173 us (161.503 GB/s), five rows 40.3591 us, sixteen rows 53.2306 us
+Q4_0 WMMA 2816x8192: grouped layout identical at every width
+Q4_0 WMMA 2816x8192 [871407ab6cd1689c]: width-invariant, error 6.04222e-08; one row 79.0027 us (164.249 GB/s), five rows 85.8734 us, sixteen rows 136.337 us
+Q4_0 WMMA 4224x2816: grouped layout identical at every width
+Q4_0 WMMA 4224x2816 [f69e90ae143057cc]: width-invariant, error 8.91984e-08; one row 46.6244 us (143.505 GB/s), five rows 45.7532 us, sixteen rows 56.2172 us
+Q4_0 WMMA 262144x2816: grouped layout identical at every width
+Q4_0 WMMA 262144x2816 [131ac3b78055793d]: width-invariant, error 9.11721e-08; one row 2193.18 us (189.331 GB/s), five rows 2074.45 us, sixteen rows 2826.07 us
+Q8_0 WMMA 4096x2816: grouped layout identical at every width
+Q8_0 WMMA 4096x2816 [b3db168dc6d8dc66]: width-invariant, error 8.70739e-08; one row 127.684 us (95.9812 GB/s), five rows 128.642 us, sixteen rows 186.656 us
+Q8_0 WMMA 2048x2816: grouped layout identical at every width
+Q8_0 WMMA 2048x2816 [333edaa0609e36a1]: width-invariant, error 5.58445e-08; one row 82.9158 us (73.9016 GB/s), five rows 84.0532 us, sixteen rows 111.382 us
+Q8_0 WMMA 9216x2816: grouped layout identical at every width
+Q8_0 WMMA 9216x2816 [6836b92e8d1a409d]: width-invariant, error 1.03268e-07; one row 222.994 us (123.655 GB/s), five rows 224.734 us, sixteen rows 341.416 us
+Q8_0 WMMA 2816x4096: grouped layout identical at every width
+Q8_0 WMMA 2816x4096 [2eb9215594b79bec]: width-invariant, error 5.86833e-08; one row 128.887 us (95.0849 GB/s), five rows 130.066 us, sixteen rows 195.732 us
+Q8_0 WMMA 2816x8192: grouped layout identical at every width
+Q8_0 WMMA 2816x8192 [f2ad21ca7a5f612c]: width-invariant, error 8.97395e-08; one row 230.625 us (106.278 GB/s), five rows 232.882 us, sixteen rows 357.881 us
+Q8_0 WMMA 4224x2816: grouped layout identical at every width
+Q8_0 WMMA 4224x2816 [4d69176f8322275a]: width-invariant, error 8.70447e-08; one row 127.152 us (99.3943 GB/s), five rows 128.274 us, sixteen rows 187.072 us
+Q8_0 WMMA 262144x2816: grouped layout identical at every width
+Q8_0 WMMA 262144x2816 [d3fda92d81e2cebb]: width-invariant, error 7.75997e-08; one row 4212.72 us (186.182 GB/s), five rows 4254.09 us, sixteen rows 4360.36 us
+draft head repack: relative RMS error 0.0719711
+PASS

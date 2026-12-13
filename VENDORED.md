@@ -135,3 +135,17 @@ root `LICENSE` is this extension's own.
 Two comments or messages naming a hardware product (`drivers.cpp` benchmark
 text, `tests/vision_encoder_test.cpp` comment) are reworded to say "the GPU" and
 "an APU". No behaviour changes.
+
+## 9. Fixes and tools added after the first run on the device
+
+- `hip/executor.cpp`, `Executor::Project`: a BF16 weight asked for more than
+  one row now takes the one-row BF16 GEMV per row. Upstream's quantized files
+  never reach this case; the BF16 file keeps its tied vocabulary head in BF16
+  on the device, and the batched and prefill GEMMs return without writing
+  their output for BF16 (`LaunchBatchedQuantGEMMFp32` skips it), so logits of
+  a multi-row forward were left unwritten. Each row now has the arithmetic of
+  a single decode token. Found on the device (one-call prefill logits were
+  zero past the first row; see `docs/QUALITY.md`).
+- `tests/gpu_probe.cpp`: `--batch SPEC` runs several token files, each on a
+  fresh session, after one model load (one line per run: token file, chunk,
+  logits output, optional residual taps).

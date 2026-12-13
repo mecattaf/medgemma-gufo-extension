@@ -93,3 +93,11 @@ Probe: `medgemma_reference_probe --half-kv` (scalar CPU, FP32 activations) over 
   (digest e9eae333...), `diagnose` lists provider medgemma2 available; `modules-1` now points to it.
 - Device queue: the supervisor reordered the queue (by family device time since 04:45); the combined job
   `med2-gpu-5-serve-parity` (serve, then parity at b35218e) was relaunched at 03:44:18Z.
+- `med2-gpu-5-serve-parity-20261213T034418Z` (admitted 03:54:49Z, ended 04:16:41Z, rc 0, overlap present, module store
+  `modules-1797132065` from b35218e): serve ready 490.1 s, text and image requests 200/stop, peak GTT 56,407,388,160 B,
+  server VmHWM 1,525,360 KiB, TTFT 0.144 s / 1.605 s, decode 28.1 / 27.5 tok/s; parity load 448 s, G3 pass x3, G4
+  pass e1-genoa 1.914e-05 and e1-mi-types 7.353e-05, FAIL e1-chads 1.062e-02 (rows 23/24 KL 0.060/0.285); GPU ops
+  tests attention/kernel/moe/projection all PASS. CPU ctest at b35218e: 13/13 CPU tests pass
+  (`.logs/ctest-cpu-20261213T*` newest; the 9 GPU-labelled tests skip or fail there because no device is visible).
+- Queued next: `med2-gpu-6-g5-prefill-diag` (G5 device part, e1-chads prefill taps and chunked prefill, `gufo prompt`).
+  Afterwards: CPU-lane `med2-g5-reference.sh` (G5 reference with --image-embd) and the off-device per-layer analysis.

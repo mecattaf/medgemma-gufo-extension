@@ -16,7 +16,7 @@ A new extension that serves Google's MedGemma 2 26B-A4B-it (text and image input
 - [x] The maintainers listed in the entry agree to be contacted about it
 - [ ] Builds with `gufo extension install <source>@<commit>` on: linux x86-64, Gufo 0.41.0. Not yet recorded: see `docs/QUALITY.md`.
 - [x] `base_model`, `quantization`, `drafting`, `image_input` describe what this release serves (see the fields above)
-- [ ] Evidence: `docs/QUALITY.md`. G3, G4, G5, serve smoke and G9 read `not run` until the hardware run fills them; CPU checks are listed there.
+- [x] Evidence: `docs/QUALITY.md`, measured on gfx1151 with Gufo 0.41.0, each result with its output directory and copies of the small evidence files in `docs/artifacts/gpu-0.1.0/`. G3 decode parity passes on three prompts; G4 prefill parity passes on two and **fails on one** (disclosed below); a text and an image request through `gufo serve llm` on the model directory complete; memory and speed are recorded.
 - [ ] `index.json` regenerated with `tools/registry.py index`; `tools/registry.py check` passes
 
 ## Disclosures
@@ -35,9 +35,26 @@ A new extension that serves Google's MedGemma 2 26B-A4B-it (text and image input
   reachable: `speculative` is empty and `drafting` is `[]`.
 - **HAI-DEF weights** are not bundled and not downloaded.
 - **Not a medical device.** No clinical claim is made.
-- **Evidence.** Every GPU evidence cell in `docs/QUALITY.md` reads `not run` in this draft.
-  Not run at all: transformers reference R2, E4 task agreement, Q8_0, MTP, multi-image,
-  volumes, the 1542-token conversation.
+- **Evidence (measured on gfx1151, `docs/QUALITY.md`).** G3, GPU decode against the CPU
+  reference R1 (`--half-kv`, FP32 activations, same BF16 file): mean KL 1.7e-05, 3.6e-07 and
+  3.6e-07 on three prompts, top-1 identical on every row (limit 1e-4). `gufo serve llm` on the
+  model directory at a 131,072-token context: one text and one image request (CC0 chest X-ray at
+  1120 soft tokens) complete with finish `stop`; 52.53 GiB peak GPU-visible memory, 1.45 GiB
+  server RSS, about 28 tokens/s decode and 0.14 s / 1.60 s time to first token (text / image),
+  one measurement under CPU load. The engine's four GPU kernel tests pass.
+- **G4 fails on one prompt; the limit is not loosened.** One-call prefill against R1: 1.9e-05
+  and 7.4e-05 on two prompts (limit 1e-3), **1.06e-02 on `e1-chads`**. The excess sits on two
+  adjacent rows (KL 0.060 and 0.285; mean of the other 31 rows 1.7e-04), with the top-1 token equal
+  to R1's on every row; decode of the same tokens matches at 3.6e-07. Prefill above 16 rows uses
+  the engine's binary16-activation GEMMs, decode the FP32-activation projections.
+- **A fix to the vendored engine.** The BF16 file keeps its tied vocabulary head in BF16 on the
+  device; the batched and prefill GEMMs skip BF16, so logits of any multi-row forward were left
+  unwritten (single-session decode was unaffected). Rows now take the one-row BF16 GEMV each
+  (`VENDORED.md` section 9). Found and fixed on the device; all numbers above are from the fixed
+  build.
+- **Not run.** G5 image parity, the `gufo prompt` route, two of the five E1 prompts and the
+  1542-token conversation, the other ten E3 smoke requests, transformers reference R2, E4 task
+  agreement, Q8_0, MTP, multi-image, volumes, repeated speed medians on an idle host.
 - **Host change.** None needed.
 
 This PR requests the registry's normal exact-source review; no reviewed-listing status is claimed.

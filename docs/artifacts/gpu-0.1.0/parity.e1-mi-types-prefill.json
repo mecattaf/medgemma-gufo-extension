@@ -1,0 +1,14 @@
+{
+ "rows": 33,
+ "kl_mean": 7.353216825605538e-05,
+ "kl_max": 0.0009134812640991981,
+ "kl_max_position": 17,
+ "tv_mean": 0.002462807298925705,
+ "tv_max": 0.018930543305809698,
+ "top1_agreement": "33/33",
+ "max_abs_logit_diff": 3.782719612121582,
+ "nonfinite": 0,
+ "top1_differences": [],
+ "reference": "e1-mi-types.g4lg",
+ "candidate": "e1-mi-types-prefill.g4lg"
+}

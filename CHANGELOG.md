@@ -15,4 +15,10 @@ First release.
 - No options. Image budget fixed at 1120 soft tokens. No drafting: the engine's
   drafter code is carried and unreachable.
 - No weights are shipped and nothing is downloaded.
-- GPU gates are not yet recorded: see `docs/QUALITY.md`.
+- The BF16 vocabulary head is computed for every row of a multi-row forward
+  (one BF16 GEMV per row); the vendored engine left such rows unwritten.
+- Measured on gfx1151 (`docs/QUALITY.md`): G3 decode parity passes on three
+  prompts; G4 prefill parity passes on two of three and fails on `e1-chads`
+  (mean KL 1.06e-02, top-1 identical); text and image requests through
+  `gufo serve llm`; about 52.5 GiB peak GPU-visible memory at a 131,072-token
+  context.
