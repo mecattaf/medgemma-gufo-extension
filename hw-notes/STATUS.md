@@ -3,7 +3,7 @@
 Working file: it names compute-host paths. It belongs under a top-level `hw-notes/` directory that the filer deletes
 before tagging; it is never published. Labels: written / compiled / cpu-tested / reference-captured / not run.
 
-Source head the payloads were written against: `304ba1857186e225e94a576485c772fa981c95c2` (main). Payload copies: branch `hw`,
+Payloads were written against `304ba18`; `main` now merges them (`hw` merged, docs and notices added). Payload copies: branch `hw`,
 `tools/hw/payloads/` (head recorded in the results file). Compute host paths: staged payloads `gpu-kit/payloads/med2-*.sh`,
 run files `/var/tmp/extension-tests/medgemma-gufo-extension.gpu/{r1,gpu,img,serve}`.
 
@@ -48,3 +48,27 @@ Probe: `medgemma_reference_probe --half-kv` (scalar CPU, FP32 activations) over 
 - Not captured: `e1-long` (not requested tonight; `IDS=e1-long` runs it from `tools/hw/e1-long.i32`).
 - A cold read of the 50.5 GB file is the dominant cost when the storage host disk is busy: warm the cache with one sequential
   `dd if=<file> of=/dev/null bs=16M` on compute-host before a GPU launch (done once tonight; it reached 51 GB in 3320 s at about 15 MB/s).
+
+## Integration (med-integrate, 2026-12-13)
+
+- Source head built, tested and installed: `3e02d015cab834e2c59f3ee7e1d2afe5537ae829` (main). The commit that records this
+  section follows it and changes only `hw-notes/STATUS.md`; the head on origin/main is in the results file
+  `/tmp/extension-work/results/medgemma-code-med-integrate.md` and in `git ls-remote`.
+- Staged at `/var/tmp/extension-tests/medgemma-gufo-extension` (identical to that head minus `.git`), build dir `.build`.
+- Build: all 30 manifest targets, `-j24`, MemoryMax=32G under build.lock, rc 0, no "skipping" lines
+  (`/var/tmp/extension-tests/medgemma-gufo-extension.logs/build-<stamp>.log`, newest).
+- CPU ctest (`-R '^medgemma\.'`, ref.lock, MemoryMax=16G, runtime-test, GPU hidden, `GUFO_MEDGEMMA_MODEL` = Library BF16 file):
+  13/13 passed, 0 failed, including `medgemma.artifact` and `medgemma.model_dir`
+  (`.logs/ctest-cpu-<stamp>.log`, newest).
+- Module install (CPU side, no model load): `gufo extension install` into an empty store succeeded;
+  `gufo diagnose --section extensions` lists `medgemma 0.1.0` and `provider medgemma2: available`
+  (`.logs/install-check.log`).
+- **Modules directory for `med2-gpu-1-load.sh`**: `/var/tmp/extension-tests/medgemma-gufo-extension.modules-1797128592`
+  (store under `store/`, HOME under `home/`). `medgemma-gufo-extension.modules-1` is a symlink to it, so the payload's default
+  `MODN=1` finds `store/medgemma` and skips the install; or pass `MODN=1797128592`.
+- Banned-construct check over the tree: no network or process launching, no `execute_process`/`FetchContent`, `getenv` only in
+  tests, no prebuilt binaries, only `<gufo/ext/...>` headers, no key or id owned by gemma4. Nothing to fix.
+- Scrub: the tree (outside `hw-notes/`) and every commit message are clean. The two "Strix Halo" donor strings were reworded
+  (VENDORED.md section 8).
+- R1 prompts available for the GPU parity step: `e1-genoa` and `e1-mi-types` (files in `.gpu/r1/`). `e1-chads.i32` exists but its
+  `.g4lg` and `.trace` are not there yet (job B unfinished when checked): parity on `e1-chads` is not possible until they appear.
