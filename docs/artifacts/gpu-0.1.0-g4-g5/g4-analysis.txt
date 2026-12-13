@@ -1,0 +1,230 @@
+== logits vs R1 (KL(R1||x) per row)
+gpu_prefill_0.1.0_run    mean 1.062e-02 max 2.847e-01 row23 6.050e-02 row24 2.847e-01 other-mean 1.713e-04 top1 33/33
+gpu_prefill              mean 1.062e-02 max 2.847e-01 row23 6.050e-02 row24 2.847e-01 other-mean 1.713e-04 top1 33/33
+gpu_prefill_repeat       mean 1.062e-02 max 2.847e-01 row23 6.050e-02 row24 2.847e-01 other-mean 1.713e-04 top1 33/33
+gpu_prefill16            mean 3.636e-07 max 2.502e-06 row23 4.886e-07 row24 1.492e-06 other-mean 3.232e-07 top1 33/33
+gpu_prefill8             mean 3.636e-07 max 2.502e-06 row23 4.886e-07 row24 1.492e-06 other-mean 3.232e-07 top1 33/33
+gpu_decode               mean 3.636e-07 max 2.502e-06 row23 4.886e-07 row24 1.492e-06 other-mean 3.232e-07 top1 33/33
+cpu_fp32_twin            mean 0.000e+00 max 0.000e+00 row23 0.000e+00 row24 0.000e+00 other-mean 0.000e+00 top1 33/33
+cpu_half_act             mean 4.188e-02 max 8.983e-01 row23 4.780e-03 row24 1.924e-01 other-mean 3.822e-02 top1 32/33
+KL(cpu_half_act || gpu_prefill): mean 4.587e-02 row23 5.881e-02 row24 3.325e-02 other-mean 4.586e-02
+one-call prefill repeat bitwise identical: True
+one-call prefill identical to the 0.1.0 parity run: True
+== residual after each layer: relative L2 difference from R1 (row23 / row24 / median other rows)
+layer gpu_prefill                   gpu_decode                    gpu_prefill16                 cpu_r1fp32                    cpu_r1half                   
+    0 9.95e-05/1.36e-04/1.50e-04     1.21e-06/1.04e-06/9.95e-07     1.21e-06/1.04e-06/9.95e-07     0.00e+00/0.00e+00/0.00e+00     8.97e-05/1.03e-04/1.27e-04    
+    1 1.43e-04/1.27e-04/1.69e-04     7.39e-06/6.06e-06/5.06e-06     7.39e-06/6.06e-06/5.06e-06     0.00e+00/0.00e+00/0.00e+00     1.21e-04/1.01e-04/1.33e-04    
+    2 3.33e-02/1.43e-04/1.92e-04     8.66e-06/9.34e-06/8.05e-06     8.66e-06/9.34e-06/8.05e-06     0.00e+00/0.00e+00/0.00e+00     1.01e-04/1.14e-04/1.47e-04    
+    3 3.52e-02/5.06e-03/2.26e-04     1.21e-05/1.28e-05/1.28e-05     1.21e-05/1.28e-05/1.28e-05     0.00e+00/0.00e+00/0.00e+00     1.07e-04/1.03e-04/1.52e-04    
+    4 3.74e-02/8.01e-03/2.45e-04     1.84e-05/1.93e-05/2.17e-05     1.84e-05/1.93e-05/2.17e-05     0.00e+00/0.00e+00/0.00e+00     1.39e-04/1.20e-04/1.63e-04    
+    5 2.65e-02/2.98e-02/2.39e-04     3.75e-05/3.81e-05/5.30e-05     3.75e-05/3.81e-05/5.30e-05     0.00e+00/0.00e+00/0.00e+00     1.06e-04/9.05e-05/1.39e-04    
+    6 1.97e-02/2.16e-02/2.61e-04     4.71e-05/5.00e-05/5.11e-05     4.71e-05/5.00e-05/5.11e-05     0.00e+00/0.00e+00/0.00e+00     1.53e-04/1.33e-04/1.94e-04    
+    7 1.44e-02/1.57e-02/3.22e-04     4.82e-05/5.01e-05/5.59e-05     4.82e-05/5.01e-05/5.59e-05     0.00e+00/0.00e+00/0.00e+00     1.68e-04/1.54e-04/2.10e-04    
+    8 3.47e-02/4.39e-02/3.75e-04     5.05e-05/5.50e-05/6.19e-05     5.05e-05/5.50e-05/6.19e-05     0.00e+00/0.00e+00/0.00e+00     1.59e-04/1.90e-04/2.30e-04    
+    9 2.33e-02/3.36e-02/3.15e-04     5.38e-05/4.82e-05/6.22e-05     5.38e-05/4.82e-05/6.22e-05     0.00e+00/0.00e+00/0.00e+00     1.96e-04/1.93e-04/2.38e-04    
+   10 1.81e-02/2.63e-02/3.48e-04     5.49e-05/5.21e-05/7.02e-05     5.49e-05/5.21e-05/7.02e-05     0.00e+00/0.00e+00/0.00e+00     1.94e-04/1.93e-04/2.49e-04    
+   11 1.31e-02/2.01e-02/3.12e-04     7.02e-05/7.39e-05/7.96e-05     7.02e-05/7.39e-05/7.96e-05     0.00e+00/0.00e+00/0.00e+00     1.81e-04/1.84e-04/2.34e-04    
+   12 9.80e-03/1.69e-02/3.15e-04     6.85e-05/6.91e-05/7.72e-05     6.85e-05/6.91e-05/7.72e-05     0.00e+00/0.00e+00/0.00e+00     2.07e-04/1.91e-04/2.48e-04    
+   13 8.77e-03/1.61e-02/3.54e-04     8.20e-05/7.89e-05/9.32e-05     8.20e-05/7.89e-05/9.32e-05     0.00e+00/0.00e+00/0.00e+00     2.50e-04/2.13e-04/2.74e-04    
+   14 7.79e-03/1.60e-02/3.94e-04     1.08e-04/1.00e-04/1.01e-04     1.08e-04/1.00e-04/1.01e-04     0.00e+00/0.00e+00/0.00e+00     2.94e-04/2.72e-04/2.75e-04    
+   15 2.92e-02/1.25e-02/3.76e-04     7.97e-05/7.86e-05/8.92e-05     7.97e-05/7.86e-05/8.92e-05     0.00e+00/0.00e+00/0.00e+00     2.89e-04/3.20e-04/5.18e-04    
+   16 2.27e-02/1.21e-02/3.70e-04     9.31e-05/9.10e-05/8.98e-05     9.31e-05/9.10e-05/8.98e-05     0.00e+00/0.00e+00/0.00e+00     4.18e-04/5.21e-04/5.17e-04    
+   17 1.95e-02/1.27e-02/4.21e-04     1.33e-04/1.79e-04/1.23e-04     1.33e-04/1.79e-04/1.23e-04     0.00e+00/0.00e+00/0.00e+00     5.60e-04/7.99e-04/6.58e-04    
+   18 4.61e-02/1.57e-02/5.00e-04     1.84e-04/2.29e-04/1.46e-04     1.84e-04/2.29e-04/1.46e-04     0.00e+00/0.00e+00/0.00e+00     3.06e-03/6.02e-03/1.07e-03    
+   19 3.01e-02/1.06e-02/4.29e-04     1.40e-04/1.77e-04/1.19e-04     1.40e-04/1.77e-04/1.19e-04     0.00e+00/0.00e+00/0.00e+00     4.00e-03/1.08e-02/1.49e-03    
+   20 2.67e-02/1.29e-02/4.90e-04     1.39e-04/2.07e-04/1.05e-04     1.39e-04/2.07e-04/1.05e-04     0.00e+00/0.00e+00/0.00e+00     6.07e-03/1.71e-02/1.65e-03    
+   21 2.19e-02/1.20e-02/5.33e-04     1.20e-04/1.93e-04/1.23e-04     1.20e-04/1.93e-04/1.23e-04     0.00e+00/0.00e+00/0.00e+00     7.24e-03/1.61e-02/2.00e-03    
+   22 2.04e-02/1.50e-02/5.28e-04     1.18e-04/2.07e-04/1.29e-04     1.18e-04/2.07e-04/1.29e-04     0.00e+00/0.00e+00/0.00e+00     8.54e-03/1.58e-02/2.41e-03    
+   23 1.90e-02/1.52e-02/6.28e-04     1.50e-04/2.32e-04/1.52e-04     1.50e-04/2.32e-04/1.52e-04     0.00e+00/0.00e+00/0.00e+00     8.20e-03/1.60e-02/3.14e-03    
+   24 1.95e-02/1.73e-02/6.69e-04     1.57e-04/2.48e-04/1.54e-04     1.57e-04/2.48e-04/1.54e-04     0.00e+00/0.00e+00/0.00e+00     4.51e-02/2.29e-02/3.30e-03    
+   25 7.89e-02/7.50e-02/6.45e-04     1.43e-04/2.58e-04/1.39e-04     1.43e-04/2.58e-04/1.39e-04     0.00e+00/0.00e+00/0.00e+00     3.84e-02/7.77e-02/3.67e-03    
+   26 9.57e-02/8.47e-02/7.33e-04     1.55e-04/3.12e-04/1.64e-04     1.55e-04/3.12e-04/1.64e-04     0.00e+00/0.00e+00/0.00e+00     6.30e-02/8.73e-02/3.74e-03    
+   27 8.19e-02/1.12e-01/7.52e-04     1.54e-04/3.25e-04/1.77e-04     1.54e-04/3.25e-04/1.77e-04     0.00e+00/0.00e+00/0.00e+00     5.50e-02/8.98e-02/4.46e-03    
+   28 8.18e-02/1.06e-01/8.63e-04     1.71e-04/3.35e-04/1.86e-04     1.71e-04/3.35e-04/1.86e-04     0.00e+00/0.00e+00/0.00e+00     5.45e-02/8.59e-02/5.12e-03    
+   29 1.05e-01/1.45e-01/8.58e-04     2.62e-04/3.49e-04/2.22e-04     2.62e-04/3.49e-04/2.22e-04     0.00e+00/0.00e+00/0.00e+00     3.06e-02/1.43e-01/5.62e-03    
+first layer where prefill rel > 3x decode rel and > every other row: {'23': 2, '24': 4}
+== replay: device layer output vs one CPU layer on the device's own input (relative L2)
+rp-prefill-fp32
+   0  row23 9.95e-05 row24 1.36e-04 median-other 1.50e-04 max-other 2.43e-04
+   1  row23 1.24e-04 row24 1.10e-04 median-other 1.27e-04 max-other 2.35e-04
+   2  row23 1.32e-04 row24 1.26e-04 median-other 1.45e-04 max-other 2.27e-04
+   3  row23 8.45e-05 row24 8.64e-05 median-other 1.09e-04 max-other 2.11e-04
+   4  row23 1.32e-04 row24 1.27e-04 median-other 1.29e-04 max-other 2.91e-04
+   5  row23 6.70e-05 row24 7.08e-05 median-other 1.02e-04 max-other 1.69e-04
+   6  row23 1.03e-04 row24 1.18e-04 median-other 1.32e-04 max-other 2.85e-04
+   7  row23 1.14e-04 row24 1.07e-04 median-other 1.58e-04 max-other 2.29e-04
+   8  row23 1.22e-04 row24 1.16e-04 median-other 1.25e-04 max-other 2.02e-04
+   9  row23 1.34e-04 row24 1.26e-04 median-other 1.35e-04 max-other 1.95e-04
+  10  row23 1.52e-04 row24 1.30e-04 median-other 1.25e-04 max-other 2.48e-04
+  11  row23 1.18e-04 row24 1.60e-04 median-other 1.30e-04 max-other 2.49e-04
+  12  row23 1.27e-04 row24 1.11e-04 median-other 1.32e-04 max-other 1.88e-04
+  13  row23 1.27e-04 row24 1.27e-04 median-other 1.26e-04 max-other 1.81e-04
+  14  row23 1.44e-04 row24 1.93e-04 median-other 1.42e-04 max-other 1.99e-04
+  15  row23 1.35e-04 row24 1.27e-04 median-other 1.36e-04 max-other 2.72e-04
+  16  row23 1.64e-04 row24 1.82e-04 median-other 1.56e-04 max-other 2.06e-04
+  17  row23 2.00e-04 row24 2.36e-04 median-other 1.73e-04 max-other 2.26e-04
+  18  row23 2.16e-04 row24 1.99e-04 median-other 1.73e-04 max-other 2.16e-04
+  19  row23 1.31e-04 row24 1.98e-04 median-other 1.62e-04 max-other 2.22e-04
+  20  row23 1.39e-04 row24 1.62e-04 median-other 1.42e-04 max-other 2.00e-04
+  21  row23 1.65e-04 row24 1.70e-04 median-other 1.65e-04 max-other 2.35e-04
+  22  row23 1.59e-04 row24 1.78e-04 median-other 1.53e-04 max-other 2.35e-04
+  23  row23 2.19e-04 row24 2.14e-04 median-other 1.72e-04 max-other 3.31e-04
+  24  row23 1.72e-04 row24 1.98e-04 median-other 1.72e-04 max-other 2.41e-04
+  25  row23 1.59e-04 row24 1.80e-04 median-other 1.78e-04 max-other 2.70e-04
+  26  row23 1.93e-04 row24 1.93e-04 median-other 1.99e-04 max-other 2.86e-04
+  27  row23 3.67e-04 row24 2.83e-04 median-other 2.15e-04 max-other 3.36e-04
+  28  row23 3.32e-04 row24 2.87e-04 median-other 2.74e-04 max-other 3.90e-04
+  29  row23 7.05e-04 row24 6.47e-04 median-other 4.45e-04 max-other 1.68e-01
+rp-prefill-half
+   0  row23 6.94e-05 row24 1.05e-04 median-other 1.20e-04 max-other 2.43e-04
+   1  row23 9.28e-05 row24 9.64e-05 median-other 1.07e-04 max-other 2.66e-04
+   2  row23 9.04e-05 row24 1.25e-04 median-other 1.19e-04 max-other 1.80e-04
+   3  row23 6.34e-05 row24 8.63e-05 median-other 1.07e-04 max-other 2.27e-04
+   4  row23 1.05e-04 row24 1.20e-04 median-other 1.08e-04 max-other 2.64e-04
+   5  row23 7.73e-05 row24 8.38e-05 median-other 1.11e-04 max-other 1.74e-04
+   6  row23 1.01e-04 row24 1.15e-04 median-other 1.25e-04 max-other 2.80e-04
+   7  row23 1.18e-04 row24 9.52e-05 median-other 1.41e-04 max-other 2.45e-04
+   8  row23 1.21e-04 row24 1.24e-04 median-other 1.23e-04 max-other 2.09e-04
+   9  row23 1.15e-04 row24 1.09e-04 median-other 1.25e-04 max-other 1.96e-04
+  10  row23 1.51e-04 row24 1.27e-04 median-other 1.28e-04 max-other 2.43e-04
+  11  row23 1.27e-04 row24 1.53e-04 median-other 1.36e-04 max-other 2.41e-04
+  12  row23 9.18e-05 row24 1.07e-04 median-other 1.10e-04 max-other 1.75e-04
+  13  row23 1.09e-04 row24 1.10e-04 median-other 1.05e-04 max-other 1.90e-04
+  14  row23 1.35e-04 row24 1.49e-04 median-other 1.30e-04 max-other 1.82e-04
+  15  row23 1.16e-04 row24 1.29e-04 median-other 1.28e-04 max-other 2.65e-04
+  16  row23 1.46e-04 row24 1.51e-04 median-other 1.43e-04 max-other 1.95e-04
+  17  row23 2.26e-04 row24 2.30e-04 median-other 1.76e-04 max-other 2.54e-04
+  18  row23 3.95e-02 row24 1.87e-04 median-other 1.62e-04 max-other 2.39e-04
+  19  row23 1.43e-04 row24 1.47e-04 median-other 1.28e-04 max-other 2.27e-04
+  20  row23 1.48e-04 row24 1.90e-04 median-other 1.37e-04 max-other 1.95e-04
+  21  row23 1.38e-04 row24 1.98e-04 median-other 1.49e-04 max-other 2.41e-04
+  22  row23 1.76e-04 row24 2.09e-04 median-other 1.37e-04 max-other 2.54e-04
+  23  row23 1.93e-04 row24 1.90e-04 median-other 1.89e-04 max-other 3.33e-04
+  24  row23 1.84e-04 row24 1.66e-04 median-other 1.61e-04 max-other 2.46e-04
+  25  row23 1.50e-04 row24 1.69e-04 median-other 1.74e-04 max-other 2.77e-04
+  26  row23 1.95e-04 row24 1.78e-04 median-other 1.83e-04 max-other 2.65e-04
+  27  row23 3.09e-04 row24 2.12e-04 median-other 1.83e-04 max-other 2.89e-04
+  28  row23 2.94e-04 row24 2.72e-04 median-other 2.52e-04 max-other 3.81e-04
+  29  row23 5.11e-04 row24 5.16e-04 median-other 3.90e-04 max-other 9.29e-04
+rp-decode-fp32
+   0  row23 1.21e-06 row24 1.04e-06 median-other 9.95e-07 max-other 2.89e-05
+   1  row23 3.71e-07 row24 2.50e-07 median-other 4.52e-07 max-other 4.23e-06
+   2  row23 5.58e-07 row24 4.77e-07 median-other 4.27e-07 max-other 1.72e-06
+   3  row23 1.15e-06 row24 1.04e-06 median-other 8.79e-07 max-other 5.12e-06
+   4  row23 7.27e-07 row24 6.54e-07 median-other 8.12e-07 max-other 3.87e-06
+   5  row23 3.62e-05 row24 3.69e-05 median-other 4.76e-05 max-other 7.56e-05
+   6  row23 1.51e-06 row24 7.54e-07 median-other 1.24e-06 max-other 6.07e-06
+   7  row23 1.73e-06 row24 1.14e-06 median-other 9.04e-07 max-other 5.63e-06
+   8  row23 1.13e-05 row24 8.15e-06 median-other 6.46e-06 max-other 1.47e-05
+   9  row23 2.49e-06 row24 1.99e-06 median-other 6.82e-07 max-other 5.06e-06
+  10  row23 2.15e-06 row24 2.81e-06 median-other 9.66e-07 max-other 1.29e-05
+  11  row23 4.64e-05 row24 6.73e-05 median-other 3.65e-05 max-other 8.02e-05
+  12  row23 1.04e-06 row24 6.78e-07 median-other 5.98e-07 max-other 6.48e-06
+  13  row23 9.27e-07 row24 6.96e-07 median-other 8.40e-07 max-other 3.53e-06
+  14  row23 2.15e-06 row24 1.04e-06 median-other 1.15e-06 max-other 3.87e-06
+  15  row23 6.70e-07 row24 1.12e-06 median-other 4.37e-07 max-other 2.17e-06
+  16  row23 1.52e-06 row24 6.48e-07 median-other 7.52e-07 max-other 3.06e-06
+  17  row23 8.06e-05 row24 1.28e-04 median-other 5.42e-05 max-other 1.34e-04
+  18  row23 1.83e-06 row24 1.47e-06 median-other 4.31e-07 max-other 2.34e-06
+  19  row23 8.98e-07 row24 4.58e-07 median-other 4.12e-07 max-other 1.55e-06
+  20  row23 5.61e-06 row24 6.40e-06 median-other 5.85e-07 max-other 3.51e-06
+  21  row23 6.19e-07 row24 4.34e-07 median-other 3.82e-07 max-other 2.18e-05
+  22  row23 2.48e-06 row24 3.87e-07 median-other 4.46e-07 max-other 1.94e-06
+  23  row23 7.98e-05 row24 4.44e-05 median-other 5.27e-05 max-other 1.42e-04
+  24  row23 1.07e-05 row24 5.00e-07 median-other 6.26e-07 max-other 9.58e-06
+  25  row23 2.95e-07 row24 2.81e-07 median-other 3.08e-07 max-other 2.57e-06
+  26  row23 8.66e-07 row24 3.64e-07 median-other 4.61e-07 max-other 9.24e-06
+  27  row23 5.91e-07 row24 1.17e-06 median-other 1.46e-06 max-other 2.44e-05
+  28  row23 3.25e-06 row24 2.82e-06 median-other 1.20e-06 max-other 5.36e-06
+  29  row23 2.07e-04 row24 2.79e-04 median-other 1.12e-04 max-other 4.31e-04
+== R1 router: 8th-vs-9th logit margin, rows 23/24 (smallest 6 layers each)
+  row 23 layer  2 margin 0.0002 (8th 2.7798, 9th expert 85 2.7796)
+  row 23 layer 25 margin 0.0010 (8th 2.8198, 9th expert 72 2.8188)
+  row 23 layer 29 margin 0.0052 (8th 1.1112, 9th expert 21 1.1060)
+  row 23 layer 24 margin 0.0071 (8th 2.3670, 9th expert 17 2.3598)
+  row 23 layer 18 margin 0.0087 (8th 1.8369, 9th expert 105 1.8282)
+  row 23 layer  8 margin 0.0090 (8th 2.4197, 9th expert 117 2.4106)
+  row 24 layer  8 margin 0.0007 (8th 2.4494, 9th expert 72 2.4488)
+  row 24 layer  5 margin 0.0018 (8th 2.7575, 9th expert 9 2.7556)
+  row 24 layer 21 margin 0.0045 (8th 3.0246, 9th expert 117 3.0201)
+  row 24 layer 29 margin 0.0059 (8th 0.9246, 9th expert 102 0.9187)
+  row 24 layer  2 margin 0.0086 (8th 2.5695, 9th expert 81 2.5609)
+  row 24 layer 19 margin 0.0106 (8th 2.6325, 9th expert 123 2.6219)
+expert-set differences vs R1 in r1half: 28
+    {'layer': 14, 'row': 14, 'r1_only': [13], 'other_only': [42], 'r1_margin': 0.0007865400000000022}
+    {'layer': 14, 'row': 27, 'r1_only': [30], 'other_only': [108], 'r1_margin': 0.00023746000000013368}
+    {'layer': 17, 'row': 18, 'r1_only': [117], 'other_only': [22], 'r1_margin': 0.001688010000000073}
+    {'layer': 18, 'row': 16, 'r1_only': [121], 'other_only': [56], 'r1_margin': 0.0005567099999996827}
+    {'layer': 18, 'row': 18, 'r1_only': [6], 'other_only': [122], 'r1_margin': 0.0018683600000000133}
+    {'layer': 19, 'row': 16, 'r1_only': [28], 'other_only': [68], 'r1_margin': 0.01588345000000002}
+    {'layer': 19, 'row': 18, 'r1_only': [39, 118], 'other_only': [7, 101], 'r1_margin': 0.029624699999999837}
+    {'layer': 20, 'row': 18, 'r1_only': [54], 'other_only': [73], 'r1_margin': 0.017899630000000055}
+    {'layer': 21, 'row': 18, 'r1_only': [63], 'other_only': [122], 'r1_margin': 0.01659251000000017}
+    {'layer': 21, 'row': 27, 'r1_only': [63], 'other_only': [30], 'r1_margin': 0.021475790000000217}
+    {'layer': 22, 'row': 18, 'r1_only': [8], 'other_only': [98], 'r1_margin': 0.0030462700000000176}
+    {'layer': 24, 'row': 18, 'r1_only': [13], 'other_only': [112], 'r1_margin': 0.06131125000000015}
+    {'layer': 24, 'row': 23, 'r1_only': [112], 'other_only': [17], 'r1_margin': 0.007144209999999873}
+    {'layer': 25, 'row': 24, 'r1_only': [7], 'other_only': [67], 'r1_margin': 0.013399119999999876}
+    {'layer': 26, 'row': 7, 'r1_only': [77], 'other_only': [64], 'r1_margin': 0.0006079699999999022}
+    {'layer': 26, 'row': 17, 'r1_only': [11], 'other_only': [83], 'r1_margin': 0.003719810000000212}
+    {'layer': 26, 'row': 23, 'r1_only': [100], 'other_only': [38], 'r1_margin': 0.026483299999999765}
+    {'layer': 26, 'row': 27, 'r1_only': [55], 'other_only': [36], 'r1_margin': 0.019371389999999877}
+    {'layer': 26, 'row': 31, 'r1_only': [24], 'other_only': [28], 'r1_margin': 0.00450420000000018}
+    {'layer': 27, 'row': 18, 'r1_only': [16], 'other_only': [68], 'r1_margin': 0.12033522000000008}
+expert-set differences vs R1 in rp-prefill-fp32: 31
+    {'layer': 2, 'row': 23, 'r1_only': [66], 'other_only': [85], 'r1_margin': 0.00018905999999985212}
+    {'layer': 3, 'row': 23, 'r1_only': [47], 'other_only': [111], 'r1_margin': 0.06513834000000007}
+    {'layer': 3, 'row': 31, 'r1_only': [103], 'other_only': [66], 'r1_margin': 0.0017340099999998415}
+    {'layer': 4, 'row': 23, 'r1_only': [77], 'other_only': [107], 'r1_margin': 0.03625965000000031}
+    {'layer': 5, 'row': 24, 'r1_only': [33], 'other_only': [9], 'r1_margin': 0.0018441700000000338}
+    {'layer': 8, 'row': 23, 'r1_only': [77], 'other_only': [117], 'r1_margin': 0.009035110000000124}
+    {'layer': 8, 'row': 24, 'r1_only': [78], 'other_only': [14], 'r1_margin': 0.000657560000000057}
+    {'layer': 9, 'row': 30, 'r1_only': [111], 'other_only': [92], 'r1_margin': 0.0006239399999996564}
+    {'layer': 10, 'row': 30, 'r1_only': [106], 'other_only': [64], 'r1_margin': 0.00015997999999983747}
+    {'layer': 14, 'row': 30, 'r1_only': [97, 108], 'other_only': [46, 60], 'r1_margin': 0.022080659999999863}
+    {'layer': 15, 'row': 23, 'r1_only': [127], 'other_only': [46], 'r1_margin': 0.012206790000000023}
+    {'layer': 16, 'row': 30, 'r1_only': [33], 'other_only': [113], 'r1_margin': 0.09132933000000021}
+    {'layer': 17, 'row': 30, 'r1_only': [94], 'other_only': [63], 'r1_margin': 0.026005510000000065}
+    {'layer': 18, 'row': 23, 'r1_only': [0], 'other_only': [105], 'r1_margin': 0.00868796999999999}
+    {'layer': 23, 'row': 30, 'r1_only': [90], 'other_only': [72], 'r1_margin': 0.019890310000000078}
+    {'layer': 25, 'row': 23, 'r1_only': [101], 'other_only': [72], 'r1_margin': 0.0009892000000002454}
+    {'layer': 25, 'row': 24, 'r1_only': [7], 'other_only': [67], 'r1_margin': 0.013399119999999876}
+    {'layer': 25, 'row': 27, 'r1_only': [59], 'other_only': [108], 'r1_margin': 0.0002212600000000009}
+    {'layer': 25, 'row': 30, 'r1_only': [67], 'other_only': [108], 'r1_margin': 0.11197424000000034}
+    {'layer': 26, 'row': 23, 'r1_only': [17], 'other_only': [38], 'r1_margin': 0.026483299999999765}
+expert-set differences vs R1 in rp-prefill-half: 29
+    {'layer': 2, 'row': 23, 'r1_only': [66], 'other_only': [85], 'r1_margin': 0.00018905999999985212}
+    {'layer': 3, 'row': 23, 'r1_only': [47], 'other_only': [111], 'r1_margin': 0.06513834000000007}
+    {'layer': 3, 'row': 31, 'r1_only': [103], 'other_only': [66], 'r1_margin': 0.0017340099999998415}
+    {'layer': 4, 'row': 23, 'r1_only': [77], 'other_only': [107], 'r1_margin': 0.03625965000000031}
+    {'layer': 5, 'row': 24, 'r1_only': [33], 'other_only': [9], 'r1_margin': 0.0018441700000000338}
+    {'layer': 8, 'row': 23, 'r1_only': [77], 'other_only': [117], 'r1_margin': 0.009035110000000124}
+    {'layer': 8, 'row': 24, 'r1_only': [78], 'other_only': [14], 'r1_margin': 0.000657560000000057}
+    {'layer': 9, 'row': 30, 'r1_only': [111], 'other_only': [92], 'r1_margin': 0.0006239399999996564}
+    {'layer': 10, 'row': 30, 'r1_only': [106], 'other_only': [64], 'r1_margin': 0.00015997999999983747}
+    {'layer': 14, 'row': 30, 'r1_only': [97, 108], 'other_only': [46, 60], 'r1_margin': 0.022080659999999863}
+    {'layer': 15, 'row': 23, 'r1_only': [127], 'other_only': [46], 'r1_margin': 0.012206790000000023}
+    {'layer': 16, 'row': 30, 'r1_only': [33], 'other_only': [113], 'r1_margin': 0.09132933000000021}
+    {'layer': 17, 'row': 30, 'r1_only': [94], 'other_only': [63], 'r1_margin': 0.026005510000000065}
+    {'layer': 23, 'row': 30, 'r1_only': [90], 'other_only': [72], 'r1_margin': 0.019890310000000078}
+    {'layer': 25, 'row': 23, 'r1_only': [101], 'other_only': [72], 'r1_margin': 0.0009892000000002454}
+    {'layer': 25, 'row': 24, 'r1_only': [7], 'other_only': [67], 'r1_margin': 0.013399119999999876}
+    {'layer': 25, 'row': 27, 'r1_only': [59], 'other_only': [108], 'r1_margin': 0.0002212600000000009}
+    {'layer': 25, 'row': 30, 'r1_only': [67], 'other_only': [108], 'r1_margin': 0.11197424000000034}
+    {'layer': 26, 'row': 23, 'r1_only': [17], 'other_only': [38], 'r1_margin': 0.026483299999999765}
+    {'layer': 26, 'row': 30, 'r1_only': [61, 79], 'other_only': [28, 68], 'r1_margin': 0.08150316000000002}
+expert-set differences vs R1 in rp-decode-fp32: 0
+== largest projection-input magnitudes in R1 (binary16 max 65504)
+  attn_out_in  other_rows  22.06 at {'layer': 23, 'row': 0, 'expert': -1}
+  attn_out_in  rows23_24   20.23 at {'layer': 5, 'row': 23, 'expert': -1}
+  exp_act_in   other_rows  314.7 at {'layer': 10, 'row': 1, 'expert': 63}
+  exp_act_in   rows23_24   5.298 at {'layer': 0, 'row': 24, 'expert': 92}
+  exp_in       other_rows  55.13 at {'layer': 16, 'row': 0, 'expert': -1}
+  exp_in       rows23_24   2.879 at {'layer': 22, 'row': 23, 'expert': -1}
+  ffn_down_in  other_rows  653.8 at {'layer': 0, 'row': 1, 'expert': -1}
+  ffn_down_in  rows23_24   54.32 at {'layer': 0, 'row': 24, 'expert': -1}
+  ffn_in       other_rows  212.7 at {'layer': 27, 'row': 4, 'expert': -1}
+  ffn_in       rows23_24   68.78 at {'layer': 27, 'row': 24, 'expert': -1}
+  qkv_in       other_rows  1649 at {'layer': 20, 'row': 1, 'expert': -1}
+  qkv_in       rows23_24   199.5 at {'layer': 0, 'row': 23, 'expert': -1}
+  values above 65504: 0

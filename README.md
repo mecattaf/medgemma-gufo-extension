@@ -46,8 +46,8 @@ gufo prompt --model <dir> -c 131072 --temperature 0 -n 128 -p "Describe pneumoni
 gufo serve llm --model <dir> --context 131072
 ```
 
-Only the `gufo serve llm` route was run on the device (see [docs/QUALITY.md](docs/QUALITY.md));
-`gufo prompt` uses the same runner but has not been run.
+Both routes were run on the device: `gufo serve llm` with a text and an image request, and
+`gufo prompt` with one text prompt (see [docs/QUALITY.md](docs/QUALITY.md)).
 
 The server speaks the OpenAI chat completion API. A text request:
 
@@ -81,6 +81,11 @@ server resident size of 1.45 GiB (details and output directories in
   engine this extension vendors and is unreachable.
 - BF16 only. Projections and experts are rewritten to binary16 at upload; the embedding stays
   BF16. The check of that rewrite is in the model card.
+- A forward of more than 16 rows (prompt prefill) feeds the projections binary16 activations;
+  decode keeps FP32 activations. In this mixture-of-experts model that difference can tip a
+  router near-tie, so a prompt prefilled in one forward may route a few tokens through other
+  experts than an FP32 reference does. G4 fails on one of three prompts for that reason; the
+  measurement is in [docs/QUALITY.md](docs/QUALITY.md#g4-on-e1-chads).
 - Volumes as 70-token slices, multi-image prompts and audio are not supported or not tested.
 
 ## Relation to the gemma4 extension

@@ -1,0 +1,19 @@
+2026-12-13 07:27:18 [INFO] [loader] event=vision_prepared resident_bytes=1195800768 identity_ms=10907.558112 upload_ms=251.506160 device_heap_free_bytes=76195201024 rss_mib=388 host_available_mib=70029
+2026-12-13 07:27:18 [INFO] [loader] event=load_phase phase=sessions rss_mib=1204 host_available_mib=70018
+2026-12-13 07:27:18 [INFO] [cache] schema=component-cache-v1 event=transfer_resources native_streams=2 event_leases=19 allocation=eager restore_engine=sdma
+2026-12-13 07:27:18 [INFO] [cache] schema=component-cache-v1 event=row_storage mode=backing
+2026-12-13 07:27:18 [INFO] [cache] schema=component-cache-v1 event=ram_admission requested_bytes=34359738368 host_ceiling_bytes=66858438656 owned_manifest_bytes=0 slot_pinned_bytes=0 staging_capacity_bytes=0 ledger_ram_bytes=28210 borrowable_bytes=0 proposed_grant_bytes=34359738368 additional_bytes=34359738368
+2026-12-13 07:27:19 [INFO] [cache] schema=component-cache-v1 event=backing_prepared committed_bytes=2280587264 long_term_pinned_bytes=0 capacity_bytes=30444290048 backing=host_pages prepare_ms=511
+2026-12-13 07:27:19 [INFO] [cache] schema=component-cache-v1 event=configured sessions=1 snapshot_entries=128 capacity_bytes=34359738368 staging_capacity_bytes=0 automatic_bytes=34359738368 max_bytes=66858438656 disk_capacity_bytes=0 disk_metadata_allowance_bytes=0 slot_pinned_bytes=0 owned_manifest_bytes=0 ram_cache=on disk_backing_bytes=0 borrowable_bytes=0 own_grant_bytes=34359738368
+2026-12-13 07:27:19 [INFO] [loader] event=structured_output_prepared vocabulary_tokens=262144 prepare_ms=80.3 rss_delta_kib=18764 rss_mib=3404 host_available_mib=65625
+Model loaded in 505.235 s
+2026-12-13 07:27:19 [INFO] [cache] schema=component-cache-v1 event=acquire reuse=none selected_tokens=0 restored_bytes=0 remapped_bytes=0
+2026-12-13 07:27:19 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=21 purpose=2 rank=3 unique_bytes_freed=0 ledger_bytes=2756333530
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=28 purpose=0 rank=0 unique_bytes_freed=0 ledger_bytes=2756349868
+
+[28 prompt tokens, 128 generated; prefill 84.464 tok/s, decode 26.2127 tok/s]
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=state_lending sheds=0
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=retention action=0 reason=0 tokens=156 purpose=2 rank=0 unique_bytes_freed=0 ledger_bytes=2756391320
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=21 purpose=2 rank=2 unique_bytes_freed=16254 ledger_bytes=2756350992
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=28 purpose=0 rank=3 unique_bytes_freed=16282 ledger_bytes=2756334710
+2026-12-13 07:27:24 [INFO] [cache] schema=component-cache-v1 event=retention action=2 reason=9 tokens=156 purpose=2 rank=0 unique_bytes_freed=33450 ledger_bytes=2756301260

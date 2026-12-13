@@ -1,0 +1,13 @@
+job med2-g4diag-b start 2026-12-13T06:18:59Z lane=cpu payload=<kit>/payloads/med2-g4diag.sh max=3000 need=2GiB wait=3600s
+waiting: both cpu slots busy (06:18:59Z)
+admitted: slot=cpu need=2GiB running cpu jobs=8GiB device share=54GiB at 06:21:49Z
+== rp-prefill-fp32 start 06:21:49
+== rp-prefill-fp32 rc=0 end 06:38:23 33 tokens in 992.566 s (replay)
+== rp-decode-fp32 start 06:38:23
+== rp-decode-fp32 rc=0 end 06:41:03 33 tokens in 159.022 s (replay)
+== rp-prefill-half start 06:41:03
+== rp-prefill-half rc=0 end 06:43:24 33 tokens in 140.293 s (binary16 projection inputs) (replay)
+== rp-p16-fp32 start 06:43:24
+Terminated                 env HIP_VISIBLE_DEVICES= ROCR_VISIBLE_DEVICES= OMP_NUM_THREADS=24 "$TIME" -v -o $D/out/$run/time.txt $D/g4diag --model $BF16 --tokens-in $T --out-dir $D/out/$run "${a[@]}" > $D/out/$run/log.txt 2>&1
+== rp-p16-fp32 rc=143 end 06:43:29 
+<diag>/run.sh: line 26: unexpected EOF while looking for matching `"'
