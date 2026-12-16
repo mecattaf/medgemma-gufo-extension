@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "models": {
+    "medgemma-2-26b-a4b-it": {
+      "weights": {
+        "source": {
+          "hf": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+          "revision": "81e8c820099d82ce84cdc907dcc9618f9749e976"
+        },
+        "include": [
+          "medgemma-2-26B-A4B-it-BF16.gguf",
+          "mmproj-medgemma-2-26B-A4B-it-BF16.gguf"
+        ],
+        "exclude": [],
+        "files": [
+          {
+            "path": "medgemma-2-26B-A4B-it-BF16.gguf",
+            "size": 50505136992,
+            "sha256": "e20d7cb85f94c773193719512fd0618dd260b81ff84cbec2075497ea2efb1eb5"
+          },
+          {
+            "path": "mmproj-medgemma-2-26B-A4B-it-BF16.gguf",
+            "size": 1194828000,
+            "sha256": "f773d51c2cfb97e63503b08d4d4854eb0391c46f393ef9bff2faa35b56ffbe8b"
+          }
+        ]
+      }
+    },
+    "medgemma-2-26b-a4b-it-q8_0": {
+      "weights": {
+        "source": {
+          "hf": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+          "revision": "81e8c820099d82ce84cdc907dcc9618f9749e976"
+        },
+        "include": [
+          "medgemma-2-26B-A4B-it-Q8_0.gguf",
+          "mmproj-medgemma-2-26B-A4B-it-BF16.gguf"
+        ],
+        "exclude": [],
+        "files": [
+          {
+            "path": "medgemma-2-26B-A4B-it-Q8_0.gguf",
+            "size": 26859860832,
+            "sha256": "277c033e71556639ad7bdb1d46af070a8b4c3b68bb2c0c130801b712b251b213"
+          },
+          {
+            "path": "mmproj-medgemma-2-26B-A4B-it-BF16.gguf",
+            "size": 1194828000,
+            "sha256": "f773d51c2cfb97e63503b08d4d4854eb0391c46f393ef9bff2faa35b56ffbe8b"
+          }
+        ]
+      }
+    }
+  }
+}

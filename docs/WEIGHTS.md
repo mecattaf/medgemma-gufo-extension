@@ -41,6 +41,16 @@ A directory that holds the Q8_0 sidecar fails to load with a message naming the 
 comparison below (1,014 of 1,014 tensors identical to Google's checkpoint) holds for the BF16
 files only; no such comparison was made for the Q8_0 file, whose matrices are quantized.
 
+## Gufo model catalogue
+
+After accepting the terms above, choose one of the two installation IDs.
+`medgemma-2-26b-a4b-it` selects BF16 and `medgemma-2-26b-a4b-it-q8_0`
+selects Q8_0. Each selects one text file and the same BF16 vision projector
+in its own directory. The [model lock](../models.lock.json) records the
+conversion revision, sizes and SHA-256 digests. The Q8_0 projector is excluded.
+To check the metadata offline, run `python3 tools/models/lock.py --check
+/path/to/medgemma-gufo-extension` from the Gufo source directory.
+
 ## Getting them
 
 Either use a conversion whose files hash as above, or convert Google's checkpoint with

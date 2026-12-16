@@ -18,6 +18,52 @@
       "entry": "medgemma_provider_register"
     }
   ],
+  "models": [
+    {
+      "id": "medgemma-2-26b-a4b-it",
+      "provider": "medgemma2",
+      "license": "HAI-DEF",
+      "description": "MedGemma 2 26B-A4B IT, BF16 text and BF16 vision projector",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+            "revision": "81e8c820099d82ce84cdc907dcc9618f9749e976"
+          },
+          "include": [
+            "medgemma-2-26B-A4B-it-BF16.gguf",
+            "mmproj-medgemma-2-26B-A4B-it-BF16.gguf"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medgemma-2-26b-a4b-it-q8_0",
+      "provider": "medgemma2",
+      "license": "HAI-DEF",
+      "description": "MedGemma 2 26B-A4B IT, Q8_0 text and BF16 vision projector",
+      "components": [
+        {
+          "role": "weights",
+          "option": "--model",
+          "install": "required",
+          "entry": ".",
+          "source": {
+            "hf": "ggml-org/medgemma-2-26B-A4B-it-GGUF",
+            "revision": "81e8c820099d82ce84cdc907dcc9618f9749e976"
+          },
+          "include": [
+            "medgemma-2-26B-A4B-it-Q8_0.gguf",
+            "mmproj-medgemma-2-26B-A4B-it-BF16.gguf"
+          ]
+        }
+      ]
+    }
+  ],
   "options": [],
   "targets": {
     "gufo_medgemma":                      {"requires": []},
