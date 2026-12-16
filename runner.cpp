@@ -42,23 +42,6 @@ using ext::TextRunnerToken;
 // ring) and its snapshots; forwards of different requests are serialized.
 constexpr std::string_view kStateAbi = "gemma4-rocm-session-v1";
 
-TokenId EngineToken(TextRunnerToken token) {
-  if (token >
-      static_cast<TextRunnerToken>(std::numeric_limits<std::int32_t>::max())) {
-    throw std::invalid_argument("Gemma 4 token ID exceeds engine range");
-  }
-  return static_cast<TokenId>(token);
-}
-
-std::vector<TokenId> EngineTokens(std::span<const TextRunnerToken> tokens) {
-  std::vector<TokenId> converted;
-  converted.reserve(tokens.size());
-  for (const auto token : tokens) {
-    converted.push_back(EngineToken(token));
-  }
-  return converted;
-}
-
 bool IsSha256Hex(std::string_view value) {
   return value.size() == 64 &&
          value.find_first_not_of("0123456789abcdef") == std::string_view::npos;
@@ -713,6 +696,19 @@ public:
   }
 
 private:
+  TokenId EngineToken(TextRunnerToken token) const {
+    return CheckedTokenId(token, model_->VocabSize());
+  }
+
+  std::vector<TokenId> EngineTokens(std::span<const TextRunnerToken> tokens) const {
+    const auto vocab = model_->VocabSize();
+    std::vector<TokenId> converted;
+    converted.reserve(tokens.size());
+    for (const auto token : tokens)
+      converted.push_back(CheckedTokenId(token, vocab));
+    return converted;
+  }
+
   static std::span<const ext::ChatTool> Tools(const ext::ChatRequest& request) {
     return request.tool_choice == ext::ChatRequest::ToolChoice::kNone
                ? std::span<const ext::ChatTool>{}

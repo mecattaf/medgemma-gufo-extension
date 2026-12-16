@@ -5,6 +5,7 @@
 #include "tests/check.hpp"
 #include "tests/gguf_builder.hpp"
 #include "weights.hpp"
+#include "tokenizer.hpp"
 
 namespace g4 = gufo::models::medgemma;
 using medgemma_test::BoolArray;
@@ -101,6 +102,18 @@ void CheckTarget() {
   Require(c->GlobalLayerCount() == 1, "global layer count");
 }
 
+void CheckRawTokens() {
+  Require(g4::CheckedTokenId(0, 3) == 0 && g4::CheckedTokenId(2, 3) == 2,
+          "first and last vocabulary entries");
+  for (const auto id : {3U, 4U, 0xffffffffU}) {
+    try {
+      (void)g4::CheckedTokenId(id, 3);
+      Require(false, "token beyond vocabulary accepted");
+    } catch (const std::invalid_argument&) {
+    }
+  }
+}
+
 void CheckRejections() {
   const Metadata valid = TargetMetadata();
   const auto reject = [&](const std::string& key, medgemma_test::MetaValue value,
@@ -110,6 +123,8 @@ void CheckRejections() {
     Require(!Parse(wrong).has_value(), what);
   };
   reject("general.architecture", std::string("qwen35"), "other architecture");
+  reject("gemma4.attention.head_count_kv", std::uint32_t{0}, "zero scalar KV heads");
+  reject("gemma4.attention.head_count_kv", I32Array{{2, 0}}, "zero per-layer KV heads");
   reject("gemma4.attention.head_count_kv", I32Array{{2}}, "short KV array");
   reject("gemma4.attention.head_count_kv", I32Array{{3, 1}},
          "KV heads not dividing query heads");
@@ -362,6 +377,7 @@ void CheckWeights() {
 int main() {
   return medgemma_test::Run([] {
     CheckTarget();
+    CheckRawTokens();
     CheckRejections();
     CheckExpertConfig();
     CheckWeights();

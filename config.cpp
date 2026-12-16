@@ -90,6 +90,10 @@ struct Reader {
       return {};
     }
     if (const auto scalar = gguf.GetMetadataUint32(key)) {
+      if (*scalar == 0) {
+        Fail(key + " has an invalid entry");
+        return {};
+      }
       return std::vector<std::uint32_t>(layers, *scalar);
     }
     const auto values = U64Array(suffix);

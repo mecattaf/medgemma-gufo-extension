@@ -4,11 +4,13 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <list>
 #include <memory>
 #include <mutex>
 #include <optional>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -23,6 +25,13 @@ class GgufReader;
 namespace gufo::models::medgemma {
 
 using TokenId = std::int32_t;
+
+// Raw token IDs from a host request can bypass the tokenizer.
+[[nodiscard]] inline TokenId CheckedTokenId(std::uint32_t token, std::uint32_t vocab) {
+  if (token >= vocab || token > static_cast<std::uint32_t>(std::numeric_limits<TokenId>::max()))
+    throw std::invalid_argument("Gemma 4 token ID outside the model vocabulary");
+  return static_cast<TokenId>(token);
+}
 
 /// GGUF `tokenizer.ggml.token_type` values.
 enum class TokenType : std::uint8_t {
