@@ -1,8 +1,13 @@
 {
   "schema": 1,
   "name": "medgemma",
-  "version": "0.2.0",
-  "api_version": ">= 0.3.76",
+  "version": "0.2.1",
+  "api_version": ">= 0.3.110, < 0.3.111",
+  "packages": [
+    {"nix": "icu"},
+    {"nix": "rocmPackages.hipblas"},
+    {"nix": "llvmPackages.openmp"}
+  ],
   "entry": "medgemma_register",
   "registration_target": "gufo_medgemma",
   "depends": [],

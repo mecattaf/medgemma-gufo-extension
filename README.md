@@ -8,11 +8,11 @@ This is an independent port. It is not affiliated with or endorsed by Google. It
 medical device and makes no clinical claim: Google's model card says the outputs are not
 intended to directly inform clinical diagnosis, patient management or treatment decisions.
 
-> **Status.** Version 0.2.0 (0.1.0 served BF16 only; 0.2.0 adds Q8_0). Everything here is labelled written, compiled, cpu-tested,
-> measured or assumed. The GPU results are in [docs/QUALITY.md](docs/QUALITY.md); a cell that
-> reads `not run` has not been run. Both forms were measured on the device. Only Linux x86-64
-> with gfx1151 and Gufo 0.41.0
-> (extension API 0.3.76) is targeted.
+> **0.2.1** checks raw token IDs and rejects zero KV head counts. Both GGUF variants and the projector
+> are pinned in [models.lock.json](models.lock.json). Use Gufo `e7b6c36e` with extension API 0.3.110
+> and HIP on gfx1151. The experimental headers require a new check before widening the API range.
+> The SDK build needs ICU and hipBLAS. The reference tool also uses OpenMP.
+> [Device results](docs/QUALITY.md) are from earlier releases on Gufo 0.41.0.
 
 ## Two forms
 
