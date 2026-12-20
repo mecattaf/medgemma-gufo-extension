@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.3
+
+Declares only the API floor (`>= 0.3.111`), so later Gufo revisions accept the extension. No code
+change. It includes Gufo experimental or family headers, which Gufo may change; if one breaks the
+build, a later release fixes it.
+
 ## 0.2.0
 
 Adds the Q8_0 form of MedGemma 2 26B-A4B-it beside BF16. BF16 is unchanged.
