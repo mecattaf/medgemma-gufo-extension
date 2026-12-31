@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+No code change. Adds measured benchmarks for MedGemma 2 26B-A4B-it Q8_0 on Gufo 0.46.0
+(`docs/benchmarks.json`, `docs/BENCHMARKS.md`).
+
 ## 0.2.3
 
 Declares only the API floor (`>= 0.3.111`), so later Gufo revisions accept the extension. No code

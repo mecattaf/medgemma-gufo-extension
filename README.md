@@ -8,7 +8,7 @@ This is an independent port. It is not affiliated with or endorsed by Google. It
 medical device and makes no clinical claim: Google's model card says the outputs are not
 intended to directly inform clinical diagnosis, patient management or treatment decisions.
 
-> **0.2.3** declares extension API 0.3.111 or later, with no upper bound, so later 0.3 Gufo revisions
+> **0.2.4** declares extension API 0.3.111 or later, with no upper bound, so later 0.3 Gufo revisions
 > accept it. The code is unchanged from 0.2.2, which checks raw token IDs and rejects zero KV head
 > counts. Both GGUF variants and the projector are pinned in [models.lock.json](models.lock.json).
 > It was last built and tested with Gufo `1669d55c` and HIP on gfx1151. It includes Gufo experimental
