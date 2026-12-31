@@ -1,6 +1,7 @@
 # Weights
 
-This extension ships no weights and downloads none. The weights are provided by Google under
+This extension ships no weights. `gufo model install` downloads the pinned ggml-org files below
+when the user asks for them. The weights are provided by Google under
 the Health AI Developer Foundations (HAI-DEF) terms, linked from the GGUF metadata:
 <https://developers.google.com/health-ai-developer-foundations/terms>. Accepting them is the
 user's step.

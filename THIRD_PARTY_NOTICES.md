@@ -15,7 +15,7 @@ its own licence; the texts are in `LICENSES/`.
 
 ## Model weights (not redistributed)
 
-No weights are in this repository, and the extension does not download them. The
+No weights are in this repository, and building or loading the extension does not download them; `gufo model install` does, on request. The
 weights are provided by Google under the Health AI Developer Foundations (HAI-DEF)
 terms of use and prohibited use policy:
 <https://developers.google.com/health-ai-developer-foundations/terms>. The terms

@@ -13,7 +13,8 @@ repository's Git source at the measured commit. The results are in
   the host's local NVMe disk. Every request is text only; the projector is
   loaded but no image is sent.
 - **Settings:** greedy (temperature 0), seed 1, `--think off`, one session
-  (`--sessions C` for the concurrency table), no drafter.
+  (one server with `--sessions 4` for every row of the concurrency table), no
+  drafter.
 - **Gufo:** v0.46.0 (`bfb658d4`, extension API 0.3.154), built with Nix, the
   extension added as a module by `withExtensionModules`. The extension needed
   no source change for this Gufo version.

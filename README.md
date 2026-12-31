@@ -11,7 +11,7 @@ intended to directly inform clinical diagnosis, patient management or treatment 
 > **0.2.4** declares extension API 0.3.111 or later, with no upper bound, so later 0.3 Gufo revisions
 > accept it. The code is unchanged from 0.2.2, which checks raw token IDs and rejects zero KV head
 > counts. Both GGUF variants and the projector are pinned in [models.lock.json](models.lock.json).
-> It was last built and tested with Gufo `1669d55c` and HIP on gfx1151. It includes Gufo experimental
+> It was built and [benchmarked](docs/BENCHMARKS.md) with Gufo 0.46.0 (API 0.3.154) on gfx1151. It includes Gufo experimental
 > headers, which Gufo may change. If one breaks the build, a later release fixes it.
 > The SDK build needs ICU and hipBLAS. The reference tool also uses OpenMP.
 > [Device results](docs/QUALITY.md) are from earlier releases on Gufo 0.41.0.
@@ -55,14 +55,16 @@ never claimed.
 
 ## Getting the weights
 
-The extension ships no weights and has no download recipe; nothing is downloaded. The weights
-are under Google's Health AI Developer Foundations terms. Accept them on Google's model page
-`google/medgemma-2-26B-A4B-it`, then either:
+The extension ships no weights. They are
+under Google's Health AI Developer Foundations terms. Accept them on Google's model page
+`google/medgemma-2-26B-A4B-it`, then do one of these:
 
-1. convert Google's files to a BF16 GGUF and a BF16 mmproj with llama.cpp's
+1. let Gufo download the pinned ggml-org files: `gufo model install medgemma-2-26b-a4b-it` (BF16)
+   or `gufo model install medgemma-2-26b-a4b-it-q8_0`,
+2. convert Google's files to a BF16 GGUF and a BF16 mmproj with llama.cpp's
    `convert_hf_to_gguf.py` (commands in
    [docs/models/medgemma-2-26b-a4b/README.md](docs/models/medgemma-2-26b-a4b/README.md#your-own-conversion)), or
-2. use a GGUF conversion whose sha256 values match [docs/WEIGHTS.md](docs/WEIGHTS.md), which
+3. use a GGUF conversion whose sha256 values match [docs/WEIGHTS.md](docs/WEIGHTS.md), which
    lists the BF16 pair and the Q8_0 text file.
 
 Put the text file and the BF16 sidecar in one directory. No Q8_0 recipe is given here and the
