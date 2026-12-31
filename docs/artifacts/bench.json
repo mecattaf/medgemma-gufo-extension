@@ -1,0 +1,129 @@
+{
+  "schema": "gufo-model-bench/1",
+  "category": "llm",
+  "model": {
+    "id": "medgemma-2-26b-a4b-it-q8_0",
+    "label": "MedGemma 2 26B-A4B-it Q8_0"
+  },
+  "files": {
+    "gguf": "the directory holding medgemma-2-26B-A4B-it-Q8_0.gguf and mmproj-medgemma-2-26B-A4B-it-BF16.gguf of ggml-org/medgemma-2-26B-A4B-it-GGUF at 81e8c820 (what `gufo model install medgemma-2-26b-a4b-it-q8_0` writes); `gufo serve llm --model` takes the directory and loads the BF16 vision sidecar itself"
+  },
+  "variants": {
+    "default": {
+      "label": "Q8_0",
+      "requires": [
+        "gguf"
+      ]
+    }
+  },
+  "sampling": {
+    "temperature": 0,
+    "seed": 1
+  },
+  "tables": {
+    "single-ar": {
+      "title": "Single user, autoregressive",
+      "per_variant": false,
+      "prompt_tokens": 2048,
+      "output_tokens": 128,
+      "depths": [
+        4096,
+        16384,
+        32768
+      ],
+      "context": 35456,
+      "depth_tolerance": 0.005,
+      "prefix": {
+        "generator": "synthetic-paragraphs",
+        "seed": 1
+      },
+      "repetitions": 1,
+      "metric": "tok/s",
+      "better": "higher"
+    },
+    "multi-ar": {
+      "title": "Multiple users, autoregressive",
+      "per_variant": false,
+      "modes": [
+        "ar"
+      ],
+      "corpus_layout": "homogeneous",
+      "concurrency": [
+        1,
+        2,
+        4
+      ],
+      "context": 4096,
+      "output_tokens": 128,
+      "cache_prompt": true,
+      "warmup": 1,
+      "repetitions": 1,
+      "metric": "tok/s",
+      "better": "higher",
+      "prompt_tokens": 2048,
+      "workload": "prose",
+      "prefill_first": true
+    },
+    "loading": {
+      "title": "Loading time",
+      "per_variant": false,
+      "sessions": 1,
+      "repetitions": 1,
+      "metric": "seconds",
+      "better": "lower",
+      "rows": "variants",
+      "context": 35456
+    },
+    "memory": {
+      "title": "Memory occupation",
+      "per_variant": false,
+      "context": 35456,
+      "workloads": [
+        {
+          "id": "pp2048 + tg128",
+          "depth": 0,
+          "prompt_tokens": 2048,
+          "output_tokens": 128
+        },
+        {
+          "id": "16K prefix, pp4096 + tg128",
+          "depth": 16384,
+          "prompt_tokens": 4096,
+          "output_tokens": 128
+        }
+      ],
+      "metric": "GiB",
+      "better": "lower",
+      "mode": "ar"
+    }
+  },
+  "gufo": {
+    "serve": [],
+    "llm": [
+      "--think",
+      "off",
+      "--max-pending-per-client",
+      "8"
+    ],
+    "readiness": "/ready"
+  },
+  "reference": {
+    "name": "llama.cpp",
+    "server": "llama-server",
+    "args": [
+      "-ngl",
+      "999",
+      "-fa",
+      "on",
+      "--cache-reuse",
+      "0",
+      "--jinja",
+      "--reasoning",
+      "off",
+      "--cache-ram",
+      "0"
+    ],
+    "endpoint_profile": "openai",
+    "readiness": "/health"
+  }
+}
